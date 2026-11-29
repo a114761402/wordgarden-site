@@ -9,7 +9,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta property="og:title" content="Word Garden Daily">
 <meta property="og:description" content="让背单词成为生活 · Learn words anywhere, any time">
-<meta property="og:image" content="https://wordgarden.nl/assets/en/poster-clean-v1.jpg?v=ee8944bc7be5">
+<meta property="og:image" content="https://wordgarden.nl/assets/en/poster-v2.jpg?v=v2">
 <meta property="og:url" content="https://wordgarden.nl/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://wordgarden.nl/">
@@ -64,8 +64,8 @@
       <h2 class="film-heading" data-i="watch">▶ 看介绍片</h2>
       <p class="film-copy" data-i="filmCopy">从听着背到随手查词，认识 Word Garden。</p></div>
   <div class="film reveal">
-    <video controls playsinline preload="metadata" poster="assets/zh/poster-clean-v1.jpg?v=ee8944bc7be5" data-src="film-clean-v1.mp4?v=ee8944bc7be5" data-poster="poster-clean-v1.jpg?v=ee8944bc7be5">
-      <source src="assets/zh/film-clean-v1.mp4?v=ee8944bc7be5" type="video/mp4">
+    <video controls playsinline preload="metadata" poster="assets/zh/poster-v2.jpg?v=v2" data-src="film-v2.mp4?v=v2" data-poster="poster-v2.jpg?v=v2">
+      <source src="assets/zh/film-v2.mp4?v=v2" type="video/mp4">
     </video>
   </div>
 <div class="phone-focus" aria-labelledby="phone-focus-title"><h2 id="phone-focus-title" data-i="phoneFocusTitle">先从 iPhone 开始</h2><p class="phone-swipe-hint" data-i="phoneFocusHint">左右滑动，看看四种用法</p><div class="phone-track" tabindex="0" role="group" aria-labelledby="phone-focus-title"><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-feature-study-thin-v1.png" data-alt-i="phoneStudyAlt" src="assets/zh/iphone-feature-study-thin-v1.png" alt="iPhone 词卡显示释义和例句" width="620" height="1247" loading="lazy" decoding="async"></div><figcaption data-i="phoneStudy">词卡学习</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-feature-listen-thin-v1.png" data-alt-i="phoneListenAlt" src="assets/zh/iphone-feature-listen-thin-v1.png" alt="iPhone 听着背和耳机答题选项" width="620" height="1247" loading="lazy" decoding="async"></div><figcaption data-i="phoneListen">听词与耳机</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-feature-lookup-thin-v1.png" data-alt-i="phoneLookupAlt" src="assets/zh/iphone-feature-lookup-thin-v1.png" alt="iPhone App 内查词和释义" width="620" height="1247" loading="lazy" decoding="async"></div><figcaption data-i="phoneLookup">随手查词</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-feature-ai-thin-v1.png" data-alt-i="phoneAIAlt" src="assets/zh/iphone-feature-ai-thin-v1.png" alt="iPhone App 内 AI 语言问答示例" width="620" height="1247" loading="lazy" decoding="async"></div><figcaption data-i="phoneAI">AI 问答</figcaption></figure></div></div>
@@ -338,7 +338,7 @@
   document.querySelectorAll('[data-i]').forEach(function (el) { zh[el.dataset.i] = el.innerHTML; });
   document.querySelectorAll('[data-alt-i]').forEach(function (el) { zh[el.dataset.altI] = el.alt; });
   T.zh = zh;
-  var availableImages = ["mac-home.png", "ipad-home.png", "ai-mac.jpg", "ai-phone.png", "card-got.png", "carplay.png", "home.png", "icon.png", "listen.png", "nod.png", "poster-clean-v1.jpg?v=ee8944bc7be5", "quick.png", "safari.png", "study-thin-v15.png", "watch.png", "widget-medium.png", "widget-small.png"];
+  var availableImages = ["mac-home.png", "ipad-home.png", "ai-mac.jpg", "ai-phone.png", "card-got.png", "carplay.png", "home.png", "icon.png", "listen.png", "nod.png", "poster-v2.jpg?v=v2", "quick.png", "safari.png", "study-thin-v15.png", "watch.png", "widget-medium.png", "widget-small.png"];
   availableImages = availableImages.concat(["running-film-still-v2-1920.webp"]).concat(["iphone-feature-study-thin-v1.png", "iphone-feature-listen-thin-v1.png", "iphone-feature-lookup-thin-v1.png", "iphone-feature-ai-thin-v1.png"]).concat(["notes-widget-preview-v19.webp"]).concat(["mac-widget-trio-desktop-v2.webp", "mac-widget-trio-mobile-v2.webp", "widget-mac-v16.webp", "widget-iphone-v16.webp", "widget-ipad-v16.webp"]).concat(["mac-study-detail-v14.webp","mac-home-detail-v14.webp", "ipad-study-detail-v14.webp", "ipad-safari-detail-v14.webp", "mac-widget-detail-v14.webp", "mac-ai-detail-v14.webp", "mac-ai-focus-v14.webp"]);
   var video = document.querySelector('video');
   var imageGeneration = 0;
@@ -365,13 +365,13 @@
       el.src = 'assets/' + lang + '/' + el.dataset.src;
     });
     document.querySelectorAll('picture source[data-src]').forEach(function (el) { el.srcset = 'assets/' + lang + '/' + el.dataset.src; });
-    var src = 'assets/' + lang + '/film-clean-v1.mp4?v=ee8944bc7be5', source = video.querySelector('source');
+    var src = 'assets/' + lang + '/film-v2.mp4?v=v2', source = video.querySelector('source');
     if (video.currentSrc.indexOf(src) < 0) {
       video.pause();
-      source.onerror = own ? null : function () { source.onerror = null; source.src = 'assets/en/film-clean-v1.mp4?v=ee8944bc7be5'; video.load(); };
+      source.onerror = own ? null : function () { source.onerror = null; source.src = 'assets/en/film-v2.mp4?v=v2'; video.load(); };
       source.src = src; video.load();
-      video.poster = 'assets/' + lang + '/poster-clean-v1.jpg?v=ee8944bc7be5';
-      if (!own) { var p = new Image(); p.onerror = function () { if (video.poster.indexOf('/' + lang + '/') >= 0) video.poster = 'assets/en/poster-clean-v1.jpg?v=ee8944bc7be5'; }; p.src = video.poster; }
+      video.poster = 'assets/' + lang + '/poster-v2.jpg?v=v2';
+      if (!own) { var p = new Image(); p.onerror = function () { if (video.poster.indexOf('/' + lang + '/') >= 0) video.poster = 'assets/en/poster-v2.jpg?v=v2'; }; p.src = video.poster; }
     }
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     document.getElementById('site-language-select').value = lang;
