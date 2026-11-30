@@ -64,8 +64,8 @@
       <h2 class="film-heading" data-i="watch">▶ 看介绍片</h2>
       <p class="film-copy" data-i="filmCopy">从听着背到随手查词，认识 Word Garden。</p></div>
   <div class="film reveal">
-    <video controls playsinline preload="metadata" poster="assets/zh/poster-v2.jpg?v=v2" data-src="film-v21.mp4?v=v21" data-poster="poster-v2.jpg?v=v2">
-      <source src="assets/zh/film-v21.mp4?v=v21" type="video/mp4">
+    <video controls playsinline preload="metadata" poster="assets/zh/poster-v2.jpg?v=v2" data-src="film-v22.mp4?v=v22" data-poster="poster-v2.jpg?v=v2">
+      <source src="assets/zh/film-v22.mp4?v=v22" type="video/mp4">
     </video>
   </div>
 <div class="phone-focus" aria-labelledby="phone-focus-title"><h2 id="phone-focus-title" data-i="phoneFocusTitle">先从 iPhone 开始</h2><p class="phone-swipe-hint" data-i="phoneFocusHint">左右滑动，看看四种用法</p><div class="phone-track" tabindex="0" role="group" aria-labelledby="phone-focus-title"><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-feature-study-thin-v1.png" data-alt-i="phoneStudyAlt" src="assets/zh/iphone-feature-study-thin-v1.png" alt="iPhone 词卡显示释义和例句" width="620" height="1247" loading="lazy" decoding="async"></div><figcaption data-i="phoneStudy">词卡学习</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-feature-listen-thin-v1.png" data-alt-i="phoneListenAlt" src="assets/zh/iphone-feature-listen-thin-v1.png" alt="iPhone 听着背和耳机答题选项" width="620" height="1247" loading="lazy" decoding="async"></div><figcaption data-i="phoneListen">听词与耳机</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-feature-lookup-thin-v1.png" data-alt-i="phoneLookupAlt" src="assets/zh/iphone-feature-lookup-thin-v1.png" alt="iPhone App 内查词和释义" width="620" height="1247" loading="lazy" decoding="async"></div><figcaption data-i="phoneLookup">随手查词</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-feature-ai-thin-v1.png" data-alt-i="phoneAIAlt" src="assets/zh/iphone-feature-ai-thin-v1.png" alt="iPhone App 内 AI 语言问答示例" width="620" height="1247" loading="lazy" decoding="async"></div><figcaption data-i="phoneAI">AI 问答</figcaption></figure></div></div>
@@ -365,10 +365,10 @@
       el.src = 'assets/' + lang + '/' + el.dataset.src;
     });
     document.querySelectorAll('picture source[data-src]').forEach(function (el) { el.srcset = 'assets/' + lang + '/' + el.dataset.src; });
-    var src = 'assets/' + lang + '/film-v21.mp4?v=v21', source = video.querySelector('source');
+    var src = 'assets/' + lang + '/film-v22.mp4?v=v22', source = video.querySelector('source');
     if (video.currentSrc.indexOf(src) < 0) {
       video.pause();
-      source.onerror = own ? null : function () { source.onerror = null; source.src = 'assets/en/film-v21.mp4?v=v21'; video.load(); };
+      source.onerror = own ? null : function () { source.onerror = null; source.src = 'assets/en/film-v22.mp4?v=v22'; video.load(); };
       source.src = src; video.load();
       video.poster = 'assets/' + lang + '/poster-v2.jpg?v=v2';
       if (!own) { var p = new Image(); p.onerror = function () { if (video.poster.indexOf('/' + lang + '/') >= 0) video.poster = 'assets/en/poster-v2.jpg?v=v2'; }; p.src = video.poster; }
