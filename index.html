@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="assets/zh/icon.png">
 <link rel="apple-touch-icon" href="assets/zh/icon.png">
 <link rel="stylesheet" href="light.css">
-<link rel="stylesheet" href="responsive-v26.css?v=ab1e5d28eaf3">
+<link rel="stylesheet" href="responsive-v26.css?v=4c637ea7d143">
 </head>
 <body>
 <nav>
@@ -50,6 +50,7 @@
     <a class="btn btn-ghost" href="#film" data-i="watch">▶ 看介绍片</a>
   </div>
   <p class="free-note" data-i="allFree">所有功能免费</p>
+  <p class="release-note" data-i="releaseStatus">本站展示 1.2 版功能。App Store 目前提供较早版本。</p>
   </div>
   <figure class="ecosystem-photo"><picture>
       <source media="(min-width:701px)" data-src="family-desktop-v1.webp" srcset="assets/zh/family-desktop-v1.webp" width="2400" height="1100">
@@ -95,7 +96,7 @@
         <p class="note" data-i="f2n">云端 AI 需要联网，你输入的内容会发送给 Anthropic 处理。</p>
       </div>
       <figure class="platform-shot mac-ai-showcase">
-        <img class="official-device" data-src="mac-ai-chat-v1.webp" src="assets/zh/mac-ai-chat-v1.webp" alt="Mac AI: navigation, history and conversation" loading="lazy" width="1958" height="1200" decoding="async" style="display:block;width:100%;height:auto">
+        <img class="official-device" data-src="mac-ai-chat-v1.webp" src="assets/zh/mac-ai-chat-v1.webp" alt="Mac 上的 AI 对话、会话列表及导航侧栏。" data-alt-i="macAIAlt" loading="lazy" width="1958" height="1200" decoding="async" style="display:block;width:100%;height:auto">
         <figcaption data-i="macAIlabel">Mac · AI 对话与历史记录</figcaption>
       </figure>
 
@@ -111,7 +112,18 @@
         </ul>
       </div>
       <div class="mac-showcase">
-        <figure class="platform-shot mac-desktop-scene"><div class="device-macbook"><div class="mac-screen"><picture><img data-src="mac-widget-trio-desktop-v2.webp" src="assets/zh/mac-widget-trio-desktop-v2.webp" data-alt-i="macHomeAlt" alt="Mac 深色桌面组件界面示意。上方学习组件显示单词、音标、词义、例句和答题按钮，并显示学习进度。下方是查词和笔记组件。" loading="lazy" width="1800" height="1080" decoding="async"></picture></div><div class="mac-base" aria-hidden="true"></div></div><figcaption data-i="macHomeLabel">Mac · 学习、查词与笔记组件 · 界面示意<br>点查词组件后，在独立浮窗中输入。<br>笔记组件 · 新功能预览</figcaption></figure>
+        <figure class="platform-shot">
+          <img data-src="mac-widget-study-v3.webp" src="assets/zh/mac-widget-study-v3.webp" alt="" width="1000" height="620" loading="lazy" decoding="async">
+          <figcaption data-i="study">在桌面复习生词</figcaption>
+        </figure>
+        <figure class="platform-shot">
+          <img data-src="mac-widget-lookup-v3.webp" src="assets/zh/mac-widget-lookup-v3.webp" alt="" width="1000" height="620" loading="lazy" decoding="async">
+          <figcaption data-i="lookup">点一下组件，打开查词浮窗</figcaption>
+        </figure>
+        <figure class="platform-shot">
+          <img data-src="mac-widget-notes-v3.webp" src="assets/zh/mac-widget-notes-v3.webp" alt="" width="1000" height="620" loading="lazy" decoding="async">
+          <figcaption data-i="notes">在桌面查看最近一条笔记</figcaption>
+        </figure>
       </div>
     </div><div class="feature reveal platform-wide" id="widgets">
       <div class="copy">
@@ -138,7 +150,8 @@
     </div><div class="chat-words-section"><figure class="platform-shot chat-words-concept" id="chat-words" aria-labelledby="chat-words-title">
         <div class="conversation-art">
           <p class="eyebrow" data-i="chatConceptTag">对话示意</p>
-          <h2 id="chat-words-title" data-i="chatConceptTitle">自动识别对话中的重点单词和句子</h2>
+          <h2 id="chat-words-title" data-i="chatTitle">把 AI 聊天里的生词带进词表</h2>
+          <p class="chat-intro" data-i="chatCopy">连接 ChatGPT 或 Claude 后，聊天里保存的生词和例句会自动进入词表。</p>
           <div class="conversation-cards">
             <div class="conversation-card"><h3>ChatGPT</h3><p class="conversation-prompt" data-i="chatConceptPrompt">教我一句自然的英语。</p><p class="conversation-answer" data-i="chatConceptAnswer">I was <mark>reluctant</mark>, but <mark>I went there yesterday.</mark></p></div>
             <div class="conversation-card"><h3><img src="assets/zh/icon.png" alt="" width="28" height="28"> Word Garden</h3>
@@ -157,17 +170,17 @@
           <li data-i="f5b">短语查不到时，逐词给出意思</li>
         </ul>
       </div>
-      <figure class="stage tablet-safari"><span class="safari-window"><img data-src="ipad-study-v1.webp" src="assets/zh/ipad-study-v1.webp" alt="iPad study card" loading="lazy" width="1072" height="1400" decoding="async"></span><figcaption>iPad</figcaption></figure>
+      <figure class="stage tablet-safari"><span class="safari-window"><img data-src="ipad-study-v1.webp" src="assets/zh/ipad-study-v1.webp" alt="iPad 上的学习词卡。" data-alt-i="ipadAlt" loading="lazy" width="1072" height="1400" decoding="async"></span><figcaption data-i="ipadCaption">iPad · 词卡学习</figcaption></figure>
     </div></article><article class="secondary-device-group carplay-group"><div class="feature reveal carplay-overview" id="carplay">
       <div class="copy"><h2 data-i="ct">CarPlay</h2><p data-i="cp">开车时只听不看：在「正在播放」点 ✓ 记得、✗ 想不起；方向盘下一首是下一个词，上一首是再听一遍。</p></div>
-      <div class="stage"><img class="carplay-shot" data-src="carplay.png" src="assets/zh/carplay.png" alt="CarPlay"></div>
+      <figure class="stage carplay-stage"><img class="carplay-shot" src="assets/carplay-film-v1.webp" data-alt-i="carplayAlt" alt="CarPlay 的「正在播放」界面示意，显示学习词卡与播放控件。" width="984" height="618" loading="lazy" decoding="async"><figcaption data-i="carplayCaption">CarPlay 界面示意 · 英语学习示例</figcaption></figure>
     </div></article><article class="secondary-device-group watch-group"><div class="feature flip reveal watch-overview" id="apple-watch">
       <div class="copy">
         <p class="eyebrow" data-i="wt">Apple Watch</p>
         <h2 data-i="watchTitle">手腕上，也能背词</h2>
         <p data-i="wp">手机放兜里，在手表上背。离线可用，连着 AirPods 也能听着背。</p>
       </div>
-      <div class="stage"><img class="watch-shot" data-src="watch-study-v1.webp" src="assets/zh/watch-study-v1.webp" alt="Apple Watch"></div>
+      <div class="stage"><img class="watch-shot" data-src="watch-study-v1.webp" src="assets/zh/watch-study-v1.webp" alt="Apple Watch 上的学习词卡。" data-alt-i="watchAlt" loading="lazy" decoding="async"></div>
     </div></article></div></div></section>  <section class="reveal">
     <div class="wrap sec-head tight">
       <p class="eyebrow" data-i="le">Languages</p>
@@ -198,12 +211,13 @@
 
 <footer>
   <div class="wrap">
-    <p data-i="foot1">CarPlay 和桌面画面为示意图。请在安全的情况下使用。</p>
+    <p data-i="foot1">请在安全的情况下使用。</p>
     <p data-i="foot2">Apple、iPhone、iPad、Mac、Apple Watch、AirPods、CarPlay 是 Apple Inc. 的商标。</p>
     <div class="footer-links">
       <a href="privacy.html#zh" data-page="privacy.html" data-i="privacy">隐私政策</a>
       <a href="support.html#zh" data-page="support.html" data-i="support">支持</a>
       <a href="open-data.html" data-query-page="open-data.html" data-i="openData">开放数据</a>
+      <a href="press/?lang=zh" data-query-page="press/" data-i="press">媒体资料</a>
       <span class="copyright">© 2026 Word Garden</span>
     </div>
   </div>
@@ -235,7 +249,7 @@
       s1: 'Today’s garden', s2: 'Word cards', s3: 'Listen & learn', s4: 'Ask AI',
       le: 'Languages', lt: 'Learn in many languages', ll: 'Learn', lu: 'App language', lp: '400,000+ dictionary entries across all languages, all offline.',
       ft: 'A little every day,<br>and your garden grows', fp: 'All features are free. Start today.',
-      foot1: 'CarPlay and desktop scenes are illustrations. Use only when it is safe to do so.',
+      foot1: 'Use only when it is safe to do so.',
       foot2: 'Apple, iPhone, iPad, Mac, Apple Watch, AirPods and CarPlay are trademarks of Apple Inc.'
     },
     // Dutch interface, learning Chinese (zh-nl)
@@ -261,7 +275,7 @@
       s1: 'De tuin van vandaag', s2: 'Woordkaarten', s3: 'Luisteren en leren', s4: 'Vraag het AI',
       le: 'Talen', lt: 'Leer in meerdere talen', ll: 'Leren', lu: 'Apptaal', lp: 'Ruim 400.000 woordenboekitems in alle talen samen, ook offline.',
       ft: 'Elke dag een beetje,<br>en je tuin groeit', fp: 'Alle functies zijn gratis. Begin vandaag.',
-      foot1: 'CarPlay- en bureaubladbeelden zijn illustraties. Gebruik de app alleen als het veilig is.',
+      foot1: 'Gebruik de app alleen als het veilig is.',
       foot2: 'Apple, iPhone, iPad, Mac, Apple Watch, AirPods en CarPlay zijn handelsmerken van Apple Inc.'
     },
     // Spanish interface, learning Dutch (nl-es)
@@ -287,7 +301,7 @@
       s1: 'El jardín de hoy', s2: 'Tarjetas', s3: 'Escucha y aprende', s4: 'Pregunta a la IA',
       le: 'Idiomas', lt: 'Aprende en varios idiomas', ll: 'Aprender', lu: 'Idioma de la app', lp: 'Más de 400.000 entradas de diccionario entre todos los idiomas, también sin conexión.',
       ft: 'Un poco cada día,<br>y tu jardín crece', fp: 'Todas las funciones son gratis. Empieza hoy.',
-      foot1: 'Las escenas de CarPlay y del escritorio son ilustraciones. Úsala solo cuando sea seguro.',
+      foot1: 'Usa la app solo cuando sea seguro.',
       foot2: 'Apple, iPhone, iPad, Mac, Apple Watch, AirPods y CarPlay son marcas comerciales de Apple Inc.'
     }
   };
@@ -312,9 +326,9 @@
   Object.assign(T.en,{"macOverview": "Learn and look up words on your Mac, or answer directly from a desktop widget.", "watchTitle": "Learn right on your wrist"});
   Object.assign(T.nl,{"macOverview": "Leer en zoek woorden op je Mac, of antwoord direct via een bureaubladwidget.", "watchTitle": "Leren, gewoon op je pols"});
   Object.assign(T.es,{"macOverview": "Aprende y busca palabras en el Mac, o responde desde un widget del escritorio.", "watchTitle": "Aprende desde tu muñeca"});
-  Object.assign(T.en,{"allFree": "All features are free", "macHomeLabel": "Mac · Study, Look Up and Notes widgets · Interface illustration<br>Click the Look Up widget, then type in the separate floating window.<br>Notes widget · Feature preview", "macQuickLabel": "Mac · Quick lookup", "macAIlabel": "Mac · AI conversations and history", "macWidgetLabel": "Mac desktop widget", "phoneWidgetLabel": "iPhone Home Screen widget", "galleryMac": "Mac · Learn at your desk", "galleryIpad": "iPad · A bigger word card", "galleryPhone": "iPhone · Learn on the go", "galleryWatch": "Apple Watch · Learn on your wrist", "ipadWidgetLabel": "iPad · Large widget preview", "macHomeAlt": "Illustrated dark Mac desktop widgets. The Study widget shows words, pronunciation, meanings, examples and answer controls alongside progress. Look Up and Notes are below."});
-  Object.assign(T.nl,{"allFree": "Alle functies zijn gratis", "macHomeLabel": "Mac · Widgets voor leren, opzoeken en notities · Interface ter illustratie<br>Klik op de zoekwidget en typ in het aparte zwevende venster.<br>Notitiewidget · Voorproefje", "macQuickLabel": "Mac · Snel opzoeken", "macAIlabel": "Mac · AI-gesprekken en geschiedenis", "macWidgetLabel": "Mac-bureaubladwidget", "phoneWidgetLabel": "Widget op je iPhone-beginscherm", "galleryMac": "Mac · Leren aan je bureau", "galleryIpad": "iPad · Woordkaarten op groot scherm", "galleryPhone": "iPhone · Onderweg leren", "galleryWatch": "Apple Watch · Leren op je pols", "ipadWidgetLabel": "iPad · Voorbeeld van grote widget", "macHomeAlt": "Illustratie van donkere Mac-desktopwidgets. De studiewidget toont woorden, uitspraak, betekenissen, voorbeelden en antwoordknoppen naast de voortgang. Opzoeken en Notities staan eronder."});
-  Object.assign(T.es,{"allFree": "Todas las funciones son gratis", "macHomeLabel": "Mac · Widgets de estudio, búsqueda y notas · Interfaz ilustrativa<br>Haz clic en el widget Buscar y escribe en la ventana flotante independiente.<br>Widget de notas · Vista previa de la función", "macQuickLabel": "Mac · Consulta rápida", "macAIlabel": "Mac · Conversaciones e historial de IA", "macWidgetLabel": "Widget del escritorio del Mac", "phoneWidgetLabel": "Widget del inicio del iPhone", "galleryMac": "Mac · Aprende en tu escritorio", "galleryIpad": "iPad · Tarjetas en pantalla grande", "galleryPhone": "iPhone · Aprende donde estés", "galleryWatch": "Apple Watch · Aprende en tu muñeca", "ipadWidgetLabel": "iPad · Vista previa del widget grande", "macHomeAlt": "Ilustración de widgets oscuros del escritorio del Mac. El widget de estudio muestra palabras, pronunciación, significados, ejemplos y botones junto al progreso. Debajo están Buscar y Notas."});
+  Object.assign(T.en,{"allFree": "All features are free", "macQuickLabel": "Mac · Quick lookup", "macAIlabel": "Mac · AI conversations and history", "macWidgetLabel": "Mac desktop widget", "phoneWidgetLabel": "iPhone Home Screen widget", "galleryMac": "Mac · Learn at your desk", "galleryIpad": "iPad · A bigger word card", "galleryPhone": "iPhone · Learn on the go", "galleryWatch": "Apple Watch · Learn on your wrist", "ipadWidgetLabel": "iPad · Large widget preview"});
+  Object.assign(T.nl,{"allFree": "Alle functies zijn gratis", "macQuickLabel": "Mac · Snel opzoeken", "macAIlabel": "Mac · AI-gesprekken en geschiedenis", "macWidgetLabel": "Mac-bureaubladwidget", "phoneWidgetLabel": "Widget op je iPhone-beginscherm", "galleryMac": "Mac · Leren aan je bureau", "galleryIpad": "iPad · Woordkaarten op groot scherm", "galleryPhone": "iPhone · Onderweg leren", "galleryWatch": "Apple Watch · Leren op je pols", "ipadWidgetLabel": "iPad · Voorbeeld van grote widget"});
+  Object.assign(T.es,{"allFree": "Todas las funciones son gratis", "macQuickLabel": "Mac · Consulta rápida", "macAIlabel": "Mac · Conversaciones e historial de IA", "macWidgetLabel": "Widget del escritorio del Mac", "phoneWidgetLabel": "Widget del inicio del iPhone", "galleryMac": "Mac · Aprende en tu escritorio", "galleryIpad": "iPad · Tarjetas en pantalla grande", "galleryPhone": "iPhone · Aprende donde estés", "galleryWatch": "Apple Watch · Aprende en tu muñeca", "ipadWidgetLabel": "iPad · Vista previa del widget grande"});
   Object.assign(T.en,{"notesPreviewLabel": "Feature preview · Offscreen render of the Mac Notes widget"});
   Object.assign(T.nl,{"notesPreviewLabel": "Voorproefje · Offscreen-render van de Mac-widget voor notities"});
   Object.assign(T.es,{"notesPreviewLabel": "Vista previa de la función · Renderizado fuera de pantalla del widget de notas para Mac"});
@@ -331,15 +345,19 @@
   Object.assign(T.nl,{"runningStillAlt": "Beeld uit de promotiefilm: iemand met AirPods luistert op de loopband naar woorden, naast een woordkaart met ‘Ken ik’.", "runningStillCaption": "Beeld uit de promotiefilm. Luister tijdens het hardlopen naar woorden en knik om te antwoorden."});
   Object.assign(T.es,{"runningStillAlt": "Imagen del vídeo promocional: una persona con AirPods escucha palabras en la cinta, junto a una tarjeta «Lo sé».", "runningStillCaption": "Imagen del vídeo promocional. Escucha palabras mientras corres y asiente para responder."});
   var HTML_LANG = { zh: 'zh-Hans', en: 'en', nl: 'nl', es: 'es' };
-  Object.assign(T.en,{"chatConceptTag": "Conversation illustration", "chatConceptTitle": "Automatically identify key words and sentences in your conversations", "chatConceptPrompt": "Teach me a natural Dutch sentence.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Key word", "chatWord": "gezellig", "chatWordMeaning": "cosy and sociable", "chatSentenceLabel": "Key sentence", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "I’m going out to clear my head."});
-  Object.assign(T.nl,{"chatConceptTag": "Gespreksillustratie", "chatConceptTitle": "Herken automatisch belangrijke woorden en zinnen in je gesprekken", "chatConceptPrompt": "Leer me een natuurlijke Chinese zin.", "chatConceptAnswer": "<mark>开心</mark> · blij.<br><mark>今天我很开心。</mark>", "chatWordLabel": "Belangrijk woord", "chatWord": "开心", "chatWordMeaning": "blij", "chatSentenceLabel": "Belangrijke zin", "chatSentence": "今天我很开心。", "chatSentenceMeaning": "Vandaag ben ik heel blij."});
-  Object.assign(T.es,{"chatConceptTag": "Conversación ilustrativa", "chatConceptTitle": "Identifica automáticamente palabras y frases clave en tus conversaciones", "chatConceptPrompt": "Enséñame una frase natural en neerlandés.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Palabra clave", "chatWord": "gezellig", "chatWordMeaning": "acogedor y agradable", "chatSentenceLabel": "Frase clave", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "Voy a salir a despejarme."});
+  Object.assign(T.en,{"chatConceptTag": "Conversation illustration", "chatConceptPrompt": "Teach me a natural Dutch sentence.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Key word", "chatWord": "gezellig", "chatWordMeaning": "cosy and sociable", "chatSentenceLabel": "Key sentence", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "I’m going out to clear my head."});
+  Object.assign(T.nl,{"chatConceptTag": "Gespreksillustratie", "chatConceptPrompt": "Leer me een natuurlijke Chinese zin.", "chatConceptAnswer": "<mark>开心</mark> · blij.<br><mark>今天我很开心。</mark>", "chatWordLabel": "Belangrijk woord", "chatWord": "开心", "chatWordMeaning": "blij", "chatSentenceLabel": "Belangrijke zin", "chatSentence": "今天我很开心。", "chatSentenceMeaning": "Vandaag ben ik heel blij."});
+  Object.assign(T.es,{"chatConceptTag": "Conversación ilustrativa", "chatConceptPrompt": "Enséñame una frase natural en neerlandés.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Palabra clave", "chatWord": "gezellig", "chatWordMeaning": "acogedor y agradable", "chatSentenceLabel": "Frase clave", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "Voy a salir a despejarme."});
+  Object.assign(T.en, {"releaseStatus": "This site previews version 1.2. The App Store currently offers an earlier version.", "press": "Press kit", "chatTitle": "Bring vocabulary from AI chats into Word Garden", "chatCopy": "Once you connect ChatGPT or Claude, the words and example sentences you save in chats appear automatically in your word lists.", "study": "Review words on your desktop", "lookup": "Open the look-up window from a widget", "notes": "See your latest note on your desktop", "carplayCaption": "CarPlay illustration · English with Chinese definitions", "carplayAlt": "Illustration of the CarPlay Now Playing screen with a study card and playback controls.", "macAIAlt": "AI conversation, conversation history and sidebar on Mac.", "ipadAlt": "A vocabulary study card on iPad.", "ipadCaption": "iPad · Study cards", "watchAlt": "A vocabulary study card on Apple Watch."});
+  Object.assign(T.nl, {"releaseStatus": "Deze site laat versie 1.2 zien. In de App Store staat momenteel een eerdere versie.", "press": "Perskit", "chatTitle": "Neem nieuwe woorden uit AI-chats mee naar Word Garden", "chatCopy": "Koppel ChatGPT of Claude. Woorden en voorbeeldzinnen die je in je chats bewaart, verschijnen daarna automatisch in je woordenlijsten.", "study": "Herhaal woorden op je bureaublad", "lookup": "Open het zoekvenster vanuit een widget", "notes": "Bekijk je laatste notitie op je bureaublad", "carplayCaption": "CarPlay-illustratie · Engels met Chinese betekenissen", "carplayAlt": "Illustratie van het CarPlay-scherm ‘Huidige’ met een leerkaart en afspeelknoppen.", "macAIAlt": "AI-gesprek, gespreksgeschiedenis en navigatiekolom op de Mac.", "ipadAlt": "Een leerkaart op de iPad.", "ipadCaption": "iPad · Leerkaarten", "watchAlt": "Een leerkaart op de Apple Watch."});
+  Object.assign(T.es, {"releaseStatus": "Esta web muestra un adelanto de la versión 1.2. La App Store ofrece actualmente una versión anterior.", "press": "Kit de prensa", "chatTitle": "Lleva el vocabulario de tus chats con IA a Word Garden", "chatCopy": "Una vez que conectes ChatGPT o Claude, las palabras y frases de ejemplo que guardes en tus chats aparecerán automáticamente en tus listas.", "study": "Repasa palabras en el escritorio", "lookup": "Abre la ventana de búsqueda desde el widget", "notes": "Consulta tu última nota en el escritorio", "carplayCaption": "Ilustración de CarPlay · inglés con definiciones en chino", "carplayAlt": "Ilustración de la pantalla «En reproducción» de CarPlay con una ficha de estudio y los controles de reproducción.", "macAIAlt": "Conversación con IA, historial y barra lateral en el Mac.", "ipadAlt": "Una ficha de vocabulario en el iPad.", "ipadCaption": "iPad · Fichas de estudio", "watchAlt": "Una ficha de vocabulario en el Apple Watch."});
   var zh = {};
   document.querySelectorAll('[data-i]').forEach(function (el) { zh[el.dataset.i] = el.innerHTML; });
   document.querySelectorAll('[data-alt-i]').forEach(function (el) { zh[el.dataset.altI] = el.alt; });
   T.zh = zh;
   var availableImages = ["mac-home.png", "ipad-home.png", "ai-mac.jpg", "ai-phone.png", "card-got.png", "carplay.png", "home.png", "icon.png", "listen.png", "nod.png", "poster-v2.jpg?v=v2", "quick.png", "safari.png", "study-thin-v15.png", "watch.png", "widget-medium.png", "widget-small.png"];
   availableImages = availableImages.concat(["running-film-still-v3-1920.webp", "family-desktop-v1.webp", "family-mobile-v1.webp", "iphone-study-v1.webp", "iphone-listen-v1.webp", "iphone-lookup-v1.webp", "iphone-ai-chat-v1.webp", "mac-ai-chat-v1.webp", "ipad-study-v1.webp", "watch-study-v1.webp", "airpods-gesture-nod-v2.webp", "airpods-gesture-shake-v2.webp"]).concat(["iphone-feature-study-thin-v1.png", "iphone-feature-listen-thin-v1.png", "iphone-feature-lookup-thin-v1.png", "iphone-feature-ai-thin-v1.png"]).concat(["notes-widget-preview-v19.webp"]).concat(["mac-widget-trio-desktop-v2.webp", "mac-widget-trio-mobile-v2.webp", "widget-mac-v16.webp", "widget-iphone-v16.webp", "widget-ipad-v16.webp"]).concat(["mac-study-detail-v14.webp","mac-home-detail-v14.webp", "ipad-study-detail-v14.webp", "ipad-safari-detail-v14.webp", "mac-widget-detail-v14.webp", "mac-ai-detail-v14.webp", "mac-ai-focus-v14.webp"]);
+  availableImages = availableImages.concat(["mac-widget-study-v3.webp", "mac-widget-lookup-v3.webp", "mac-widget-notes-v3.webp"]);
   var video = document.querySelector('video');
   var imageGeneration = 0;
   function setLang(lang) {

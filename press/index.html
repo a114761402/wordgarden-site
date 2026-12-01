@@ -21,7 +21,8 @@
   nav { position: sticky; top: 0; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); z-index: 5; }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); text-decoration: none; }
-  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .brand { white-space: nowrap; }
+  .brand img { flex: none; width: 30px; height: 30px; border-radius: 8px; }
   .lang { display: flex; background: var(--seg); border-radius: 999px; padding: 3px; }
   .lang button { border: 0; background: none; font: inherit; font-size: 13px; color: var(--muted); padding: 5px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
   .lang button[aria-pressed="true"] { background: var(--seg-on); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
@@ -51,6 +52,7 @@
   footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
   @media (max-width: 520px) {
     .wrap { padding: 0 16px; }
+    nav .wrap { height: auto; min-height: 60px; flex-wrap: wrap; gap: 8px; padding-block: 8px; }
     header.wrap { padding-top: 40px; padding-bottom: 28px; }
     .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .asset .thumb { height: 120px; }
@@ -62,7 +64,7 @@
 <body>
 <nav>
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/en/icon.png" alt=""><span>Word Garden Daily</span></a>
+    <a class="brand" href="../?lang=en"><img src="../assets/en/icon.png" alt=""><span>Word Garden Daily</span></a>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="nl">NL</button><button data-lang="es">ES</button>
     </div>
@@ -96,6 +98,7 @@
 
   <section>
     <h2 data-i="featH"></h2>
+    <p data-i="releaseStatus">This site previews version 1.2. The App Store currently offers an earlier version.</p>
     <ul class="feat">
       <li data-i="f1"></li><li data-i="f2"></li><li data-i="f3"></li><li data-i="f4"></li><li data-i="f5"></li><li data-i="f6"></li><li data-i="f7"></li>
     </ul>
@@ -116,12 +119,12 @@
     <h2 data-i="imgH"></h2>
     <div class="grid">
       <div class="asset"><div class="thumb"><img data-src="icon.png" alt=""></div><span data-i="aIcon"></span><a data-href="icon.png" download data-i="dl"></a></div>
-      <div class="asset"><div class="thumb"><img data-src="nod.png" alt=""></div><span data-i="aNod"></span><a data-href="nod.png" download data-i="dl"></a></div>
-      <div class="asset"><div class="thumb"><img data-src="watch.png" alt=""></div><span data-i="aWatch"></span><a data-href="watch.png" download data-i="dl"></a></div>
-      <div class="asset"><div class="thumb"><img data-src="ai-phone.png" alt=""></div><span data-i="aAi"></span><a data-href="ai-phone.png" download data-i="dl"></a></div>
-      <div class="asset"><div class="thumb"><img data-src="ai-mac.jpg" alt=""></div><span data-i="aMac"></span><a data-href="ai-mac.jpg" download data-i="dl"></a></div>
-      <div class="asset"><div class="thumb"><img data-src="widget-medium.png" alt=""></div><span data-i="aWidget"></span><a data-href="widget-medium.png" download data-i="dl"></a></div>
-      <div class="asset"><div class="thumb"><img data-src="study.png" alt=""></div><span data-i="aStudy"></span><a data-href="study.png" download data-i="dl"></a></div>
+      <div class="asset"><div class="thumb"><img data-src="airpods-gesture-nod-v2.webp" alt=""></div><span data-i="aNod"></span><a data-href="airpods-gesture-nod-v2.webp" download data-i="dl"></a></div>
+      <div class="asset"><div class="thumb"><img data-src="watch-study-v1.webp" alt=""></div><span data-i="aWatch"></span><a data-href="watch-study-v1.webp" download data-i="dl"></a></div>
+      <div class="asset"><div class="thumb"><img data-src="iphone-ai-chat-v1.webp" alt=""></div><span data-i="aAi"></span><a data-href="iphone-ai-chat-v1.webp" download data-i="dl"></a></div>
+      <div class="asset"><div class="thumb"><img data-src="mac-ai-chat-v1.webp" alt=""></div><span data-i="aMac"></span><a data-href="mac-ai-chat-v1.webp" download data-i="dl"></a></div>
+      <div class="asset"><div class="thumb"><img data-src="mac-widget-notes-v3.webp" alt=""></div><span data-i="aWidget"></span><a data-href="mac-widget-notes-v3.webp" download data-i="dl"></a></div>
+      <div class="asset"><div class="thumb"><img data-src="iphone-study-v1.webp" alt=""></div><span data-i="aStudy"></span><a data-href="iphone-study-v1.webp" download data-i="dl"></a></div>
       <div class="asset"><div class="thumb"><img data-src="safari.png" alt=""></div><span data-i="aSafari"></span><a data-href="safari.png" download data-i="dl"></a></div>
     </div>
   </section>
@@ -138,6 +141,7 @@
   <p>© 2026 Word Garden</p>
 </footer>
 
+<script src="../language.js"></script>
 <script>
 var T = {
   en: {
@@ -149,6 +153,7 @@ var T = {
     storyH: 'Why I made it',
     s1: 'I live in the Netherlands and learn languages the way most adults do: in the gaps. The time I actually had was on the treadmill, on walks, while cooking. My hands were busy and my eyes were somewhere else, and every vocabulary app I tried wanted both.',
     s2: 'So I built one that only needs your ears. A word plays in your AirPods, you nod or shake your head, and the next one comes. Version 1.2 is where that idea grew into something you can use all day, on every Apple device you own. — Chuang',
+    releaseStatus: "This site previews version 1.2. The App Store currently offers an earlier version.",
     featH: 'What’s in 1.2',
     f1: '<strong>Nod or shake your head.</strong> With AirPods that support head tracking, a nod means “I know it” and a shake means “Not yet”. Motion mode filters out the bounce of walking and running, and it keeps going with the screen locked.',
     f2: '<strong>Double tap on Apple Watch.</strong> On Series 9 and later, Ultra 2 and later, and SE 3, tap two fingers together to keep going without touching the screen.',
@@ -157,9 +162,9 @@ var T = {
     f5: '<strong>Less common language pairs.</strong> Eight directions between Chinese, English, Dutch, Swedish and Spanish, so a Chinese speaker can learn Dutch or Swedish directly.',
     f6: '<strong>Works offline.</strong> Offline dictionaries with 400,000+ entries and natural voices, so studying and look-up work without a connection.',
     f7: '<strong>Private by design.</strong> Free, no account, no ads. Head movement stays on the device. AI is optional and asks for consent for each use.',
-    filmH: 'Film', filmP: 'A short film about the app (1080p, about 1 minute 48 seconds).', filmDl: 'Download film (MP4)',
+    filmH: 'Film', filmP: 'A short film about the app (1080p, about 1 minute 24 seconds).', filmDl: 'Download film (MP4)',
     imgH: 'Images', dl: 'Download',
-    aIcon: 'App icon', aNod: 'Answer by nodding', aWatch: 'Apple Watch', aAi: 'AI assistant (iPhone)', aMac: 'AI assistant (Mac)', aWidget: 'Widget', aStudy: 'Study card', aSafari: 'Look up words in Safari',
+    aIcon: 'App icon', aNod: 'Answer by nodding', aWatch: 'Apple Watch', aAi: 'AI assistant (iPhone)', aMac: 'AI assistant (Mac)', aWidget: 'Mac notes widget', aStudy: 'Study card', aSafari: 'Look up words in Safari',
     contactH: 'Contact', privacy: 'Privacy policy',
     foot: 'Images and film may be used for coverage of Word Garden Daily. Apple, iPhone, iPad, Mac, Apple Watch, AirPods and CarPlay are trademarks of Apple Inc.'
   },
@@ -172,6 +177,7 @@ var T = {
     storyH: '我为什么做它',
     s1: '我住在荷兰，跟大多数成年人一样，只能见缝插针地学语言。真正空出来的时间是在跑步机上、散步时、做饭时。那时手占着，眼睛也看着别处，可我试过的背单词 App 都要用手、要看屏幕。',
     s2: '所以我做了一个只用耳朵的。AirPods 里念出一个词，你点头或摇头，下一个就来了。1.2 版让这个想法长成了一整天都能用、在你所有 Apple 设备上都能用的东西。—— Chuang',
+    releaseStatus: "本站展示 1.2 版功能。App Store 目前提供较早版本。",
     featH: '1.2 里有什么',
     f1: '<strong>点头、摇头作答。</strong>戴着支持头部追踪的 AirPods，点头是“记得”，摇头是“想不起”。运动模式会过滤走路、跑步时的晃动，锁屏后也能继续。',
     f2: '<strong>Apple Watch 双指轻碰。</strong>在 Series 9 及以后、Ultra 2 及以后和 SE 3 上，双指轻碰两下就能接着背，不用碰屏幕。',
@@ -180,9 +186,9 @@ var T = {
     f5: '<strong>少见的学习方向。</strong>中文、英语、荷兰语、瑞典语、西班牙语之间 8 个方向，比如直接用中文学荷兰语、学瑞典语。',
     f6: '<strong>离线可用。</strong>离线词典 40 多万词条，配自然语音，不联网也能背、也能查。',
     f7: '<strong>保护隐私。</strong>免费，不用注册，没有广告。头部动作只留在设备上。AI 是可选的，每种用途都先征得同意。',
-    filmH: '宣传片', filmP: 'App 介绍短片（1080p，约 1 分 48 秒）。', filmDl: '下载宣传片（MP4）',
+    filmH: '宣传片', filmP: 'App 介绍短片（1080p，约 1 分 24 秒）。', filmDl: '下载宣传片（MP4）',
     imgH: '图片', dl: '下载',
-    aIcon: 'App 图标', aNod: '点头作答', aWatch: 'Apple Watch', aAi: 'AI 助手（iPhone）', aMac: 'AI 助手（Mac）', aWidget: '小组件', aStudy: '学习卡', aSafari: 'Safari 里查词',
+    aIcon: 'App 图标', aNod: '点头作答', aWatch: 'Apple Watch', aAi: 'AI 助手（iPhone）', aMac: 'AI 助手（Mac）', aWidget: 'Mac 笔记组件', aStudy: '学习卡', aSafari: 'Safari 里查词',
     contactH: '联系', privacy: '隐私政策',
     foot: '图片和宣传片可用于报道单词花园（Word Garden Daily）。Apple、iPhone、iPad、Mac、Apple Watch、AirPods、CarPlay 是 Apple Inc. 的商标。'
   },
@@ -195,6 +201,7 @@ var T = {
     storyH: 'Waarom ik het maakte',
     s1: 'Ik woon in Nederland en leer talen zoals de meeste volwassenen: tussendoor. De tijd die ik echt had, was op de loopband, tijdens wandelingen en bij het koken. Mijn handen waren bezig en mijn ogen ergens anders, en elke woordenapp die ik probeerde wilde allebei.',
     s2: 'Dus maakte ik er een die alleen je oren nodig heeft. Er klinkt een woord in je AirPods, je knikt of schudt, en het volgende komt. In versie 1.2 is dat idee uitgegroeid tot iets wat je de hele dag gebruikt, op al je Apple-apparaten. — Chuang',
+    releaseStatus: "Deze site laat versie 1.2 zien. In de App Store staat momenteel een eerdere versie.",
     featH: 'Wat zit er in 1.2',
     f1: '<strong>Knikken of schudden.</strong> Met AirPods met hoofdtracking betekent knikken ‘Ken ik’ en schudden ‘Nog niet’. De bewegingsmodus filtert het schudden van wandelen en hardlopen weg, en gaat door als het scherm vergrendeld is.',
     f2: '<strong>Dubbeltik op Apple Watch.</strong> Op Series 9 en nieuwer, Ultra 2 en nieuwer en SE 3 tik je twee vingers tegen elkaar om door te gaan zonder het scherm aan te raken.',
@@ -203,9 +210,9 @@ var T = {
     f5: '<strong>Minder gangbare taalparen.</strong> Acht richtingen tussen Chinees, Engels, Nederlands, Zweeds en Spaans, zodat iemand die Chinees spreekt direct Nederlands of Zweeds kan leren.',
     f6: '<strong>Werkt offline.</strong> Offline woordenboeken met ruim 400.000 items en natuurlijke stemmen, dus leren en opzoeken werken zonder verbinding.',
     f7: '<strong>Privacy vanaf het begin.</strong> Gratis, geen account, geen advertenties. Hoofdbewegingen blijven op het apparaat. AI is optioneel en vraagt per doel om toestemming.',
-    filmH: 'Film', filmP: 'Een korte film over de app (1080p, ongeveer 1 minuut 48 seconden).', filmDl: 'Film downloaden (MP4)',
+    filmH: 'Film', filmP: 'Een korte film over de app (1080p, ongeveer 1 minuut 24 seconden).', filmDl: 'Film downloaden (MP4)',
     imgH: 'Afbeeldingen', dl: 'Downloaden',
-    aIcon: 'App-icoon', aNod: 'Antwoorden met knikken', aWatch: 'Apple Watch', aAi: 'AI-assistent (iPhone)', aMac: 'AI-assistent (Mac)', aWidget: 'Widget', aStudy: 'Leerkaart', aSafari: 'Woorden opzoeken in Safari',
+    aIcon: 'App-icoon', aNod: 'Antwoorden met knikken', aWatch: 'Apple Watch', aAi: 'AI-assistent (iPhone)', aMac: 'AI-assistent (Mac)', aWidget: 'Notitiewidget op de Mac', aStudy: 'Leerkaart', aSafari: 'Woorden opzoeken in Safari',
     contactH: 'Contact', privacy: 'Privacyverklaring',
     foot: 'Afbeeldingen en film mogen worden gebruikt voor berichtgeving over Word Garden Daily. Apple, iPhone, iPad, Mac, Apple Watch, AirPods en CarPlay zijn handelsmerken van Apple Inc.'
   },
@@ -218,6 +225,7 @@ var T = {
     storyH: 'Por qué la hice',
     s1: 'Vivo en los Países Bajos y aprendo idiomas como casi todos los adultos: en los huecos. El tiempo que de verdad tenía era en la cinta de correr, paseando, cocinando. Tenía las manos ocupadas y la vista en otra parte, y todas las apps de vocabulario que probé pedían las dos cosas.',
     s2: 'Así que hice una que solo necesita tus oídos. Suena una palabra en tus AirPods, asientes o niegas, y llega la siguiente. Con la versión 1.2 esa idea se ha convertido en algo que puedes usar todo el día, en todos tus dispositivos Apple. — Chuang',
+    releaseStatus: "Esta web muestra un adelanto de la versión 1.2. La App Store ofrece actualmente una versión anterior.",
     featH: 'Qué trae la 1.2',
     f1: '<strong>Asiente o niega con la cabeza.</strong> Con AirPods con seguimiento de la cabeza, asentir es «Lo sé» y negar es «Todavía no». El modo movimiento filtra el vaivén al caminar o correr, y sigue funcionando con la pantalla bloqueada.',
     f2: '<strong>Doble toque en el Apple Watch.</strong> En Series 9 y posteriores, Ultra 2 y posteriores y SE 3, junta dos veces el índice y el pulgar para seguir sin tocar la pantalla.',
@@ -226,9 +234,9 @@ var T = {
     f5: '<strong>Combinaciones de idiomas poco habituales.</strong> Ocho direcciones entre chino, inglés, neerlandés, sueco y español; por ejemplo, un hablante de chino puede aprender neerlandés o sueco directamente.',
     f6: '<strong>Funciona sin conexión.</strong> Diccionarios sin conexión con más de 400.000 entradas y voces naturales, para estudiar y buscar sin internet.',
     f7: '<strong>Privacidad desde el diseño.</strong> Gratis, sin cuenta, sin anuncios. Los movimientos de la cabeza se quedan en el dispositivo. La IA es opcional y pide permiso para cada uso.',
-    filmH: 'Vídeo', filmP: 'Un vídeo corto sobre la app (1080p, aprox. 1 minuto 48 segundos).', filmDl: 'Descargar vídeo (MP4)',
+    filmH: 'Vídeo', filmP: 'Un vídeo corto sobre la app (1080p, aprox. 1 minuto 24 segundos).', filmDl: 'Descargar vídeo (MP4)',
     imgH: 'Imágenes', dl: 'Descargar',
-    aIcon: 'Icono de la app', aNod: 'Responder asintiendo', aWatch: 'Apple Watch', aAi: 'Asistente de IA (iPhone)', aMac: 'Asistente de IA (Mac)', aWidget: 'Widget', aStudy: 'Tarjeta de estudio', aSafari: 'Buscar palabras en Safari',
+    aIcon: 'Icono de la app', aNod: 'Responder asintiendo', aWatch: 'Apple Watch', aAi: 'Asistente de IA (iPhone)', aMac: 'Asistente de IA (Mac)', aWidget: 'Widget de notas en el Mac', aStudy: 'Tarjeta de estudio', aSafari: 'Buscar palabras en Safari',
     contactH: 'Contacto', privacy: 'Política de privacidad',
     foot: 'Las imágenes y el vídeo pueden usarse para informar sobre Word Garden Daily. Apple, iPhone, iPad, Mac, Apple Watch, AirPods y CarPlay son marcas comerciales de Apple Inc.'
   }
@@ -241,15 +249,24 @@ function setLang(lang) {
   document.querySelectorAll('img[data-src]').forEach(function (el) { el.src = '../assets/' + lang + '/' + el.dataset.src; });
   document.querySelectorAll('a[data-href]').forEach(function (el) { el.href = '../assets/' + lang + '/' + el.dataset.href; });
   document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
-  try { localStorage.setItem('wg.site.lang', lang); } catch (e) {}
-  var href = '../privacy.html#' + (lang === 'zh' ? 'zh' : lang);
-  document.querySelector('[data-i="privacy"]').href = href;
+  document.querySelector('nav .brand').href = '../?lang=' + lang;
+  document.querySelector('[data-i="privacy"]').href = '../privacy.html#' + lang;
 }
-document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
-var q = new URLSearchParams(location.search).get('lang'), saved = null;
-try { saved = localStorage.getItem('wg.site.lang'); } catch (e) {}
-var nav = (navigator.language || '').slice(0, 2).toLowerCase();
-setLang(T[q] ? q : T[saved] ? saved : T[nav] ? nav : 'nl');
+document.querySelectorAll('.lang button').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var lang = button.dataset.lang;
+    WordGardenLanguage.remember(lang);
+    var url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    try { history.replaceState(null, '', url); } catch (e) {}
+    setLang(lang);
+  });
+});
+setLang(WordGardenLanguage.resolve({
+  query: new URLSearchParams(location.search).get('lang'),
+  saved: WordGardenLanguage.readSaved(),
+  language: navigator.language
+}));
 </script>
 </body>
 </html>

@@ -351,3 +351,22 @@
  .conversation-pick strong { font-size:22px; }
 }
 
+
+.hero .release-note {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+.mac-showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mac-showcase figure { min-width: 0; }
+.mac-showcase img { display: block; width: 100%; height: auto; }
+.chat-intro { color: var(--muted); line-height: 1.65; }
+.secondary-device-group .carplay-stage { margin: 0; gap: 12px; }
+.secondary-device-group .carplay-shot { border: 0; padding: 0; background: none; }
+.carplay-stage figcaption { color: var(--muted); font-size: 14px; text-align: center; }
+.secondary-device-group .tablet-safari .safari-window { border: 0; border-radius: 0; }
+@media (max-width: 700px) {
+  .hero .release-note { order: 6; }
+  .mac-showcase { grid-template-columns: minmax(0, 1fr); }
+}
