@@ -263,9 +263,13 @@
 @media(min-width:701px){.chat-words-section{padding:42px 0}.scene-hero .hero-copy .btn-ghost{font-size:15px}}
 @media(max-width:700px){.hero.scene-hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:27px 20px 30px}.scene-hero .hero-copy{display:contents}.scene-hero h1{order:1;font-size:clamp(35px,8.5vw,46px);margin:0 0 10px}.scene-hero .lead{order:2;margin:0 0 16px;font-size:16px}.gesture-scene{order:3;margin-bottom:17px;border-radius:16px}.run-poster{aspect-ratio:1.68}.run-card{border-radius:12px}.scene-hero .cta{order:4}.scene-hero .free-note{order:5;margin:10px 0 0}.device-family{max-width:300px}#floating-window.scene-feature,#chat-words.scene-feature{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.chat-words-section{padding:28px 0}.reading-stage{min-height:210px}.chat-demo,.float-demo{padding:13px}.scene-hero h1 br{display:none}}
 
+.film-first { padding-block: clamp(12px, 2vw, 24px); scroll-margin-top: 72px; }
+.film-first .wrap { max-width: 960px; gap: 8px; }
+.film-first .film-heading { margin: 0; font-size: clamp(18px, 2vw, 24px); }
+.film-first video { display: block; }
 </style>
 </head>
-<body>
+<body id="top">
 <nav>
   <div class="wrap">
     <a class="brand" href="#top"><img src="/assets/zh/icon.png" alt=""><span>Word Garden Daily</span></a>
@@ -283,7 +287,20 @@
   </div>
 </nav>
 
-<header class="hero wrap scene-hero" id="top">
+  <section class="film-section film-first" id="film" aria-labelledby="film-title">
+    <div class="wrap">
+      <div class="film-intro">
+      <h2 id="film-title" class="film-heading" data-i="watch">▶ 看介绍片</h2>
+      </div>
+  <div class="film">
+    <video controls playsinline preload="none" poster="/assets/zh/poster-v2.jpg?v=v2" data-src="film-v22.mp4?v=v22" data-poster="poster-v2.jpg?v=v2">
+      <source src="/assets/zh/film-v22.mp4?v=v22" type="video/mp4">
+    </video>
+  </div>
+    </div>
+  </section>
+
+<header class="hero wrap scene-hero">
   <div class="hero-copy">
   
   <h1 id="gesture-title" data-i="sceneTitle">边走边背，点头就答。</h1>
@@ -390,16 +407,9 @@
         <button type="button" class="scene-button" id="chat-save" aria-controls="chat-result" aria-expanded="false" data-i="trySave">试着收藏</button></div>
         <div id="chat-result" aria-live="polite"><div class="inbox-example" hidden><h3><img src="/assets/zh/icon.png" alt="">Word Garden</h3><strong id="inbox-term"></strong><p id="inbox-meaning"></p><small data-i="exampleKept">单词和例句已加入示例词表</small><p id="inbox-line"></p></div></div>
       </div>
-    </div></div></div>  <section class="film-section" id="film">
+    </div></div></div>
+  <section class="film-section" aria-labelledby="phone-focus-title">
     <div class="wrap">
-      <div class="film-intro">
-      <h2 class="film-heading" data-i="watch">▶ 看介绍片</h2>
-      </div>
-  <div class="film reveal">
-    <video controls playsinline preload="none" poster="/assets/zh/poster-v2.jpg?v=v2" data-src="film-v22.mp4?v=v22" data-poster="poster-v2.jpg?v=v2">
-      <source src="/assets/zh/film-v22.mp4?v=v22" type="video/mp4">
-    </video>
-  </div>
 <div class="phone-focus" aria-labelledby="phone-focus-title"><h2 id="phone-focus-title" data-i="phoneGalleryTitle">iPhone 上的四种用法</h2><p class="phone-swipe-hint" data-i="phoneFocusHint">左右滑动查看</p><div class="phone-track" tabindex="0" role="group" aria-labelledby="phone-focus-title"><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-study-v1.webp" data-alt-i="phoneStudyAlt" src="/assets/zh/iphone-study-v1.webp" alt="iPhone 词卡显示释义和例句" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneStudy">词卡学习</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-listen-v1.webp" data-alt-i="phoneListenAlt" src="/assets/zh/iphone-listen-v1.webp" alt="iPhone 听着背和耳机答题选项" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneListen">听词与耳机</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-lookup-v1.webp" data-alt-i="phoneLookupAlt" src="/assets/zh/iphone-lookup-v1.webp" alt="iPhone App 内查词和释义" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneLookup">随手查词</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-ai-chat-v1.webp" data-alt-i="phoneAIAlt" src="/assets/zh/iphone-ai-chat-v1.webp" alt="iPhone App 内 AI 语言问答示例" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneAI">AI 问答</figcaption></figure></div></div>
     </div>
   </section>
