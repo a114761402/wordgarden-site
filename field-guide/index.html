@@ -53,6 +53,54 @@ html[lang^="zh"] .mac-widget-art.study {
 .mac-widget-art.notes {
   --widget-outline: inset(26.55% 9.45% 29.35% 7.95% round 4.8cqw);
 }
+
+.shortcut-demo, .shortcut-keys, .practice-top, .practice-actions, .dictionary-entry {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.shortcut-demo { flex-wrap: wrap; color: var(--muted); font-size: .95rem; }
+.shortcut-keys { gap: .3rem; }
+.shortcut-keys kbd {
+  padding: .3rem .6rem;
+  font: 600 1rem var(--font);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 7px;
+  background: white;
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.practice-demo, .dictionary-demo {
+  box-sizing: border-box;
+  width: min(100%, 22rem);
+  margin-top: 1rem;
+  border: 1px solid #d5e0d7;
+  border-radius: 16px;
+  color: var(--ink);
+  background: white;
+}
+.practice-demo { padding: 1rem 1.15rem; background: linear-gradient(140deg, #f1f7f1, white 80%); }
+.practice-top { justify-content: space-between; color: var(--green); font-size: .86rem; font-weight: 600; }
+.practice-word { display: grid; align-content: center; min-height: 5.3rem; gap: .1rem; }
+.practice-word strong { font-size: 1.65rem; line-height: 1.2; }
+.practice-word span, .dictionary-entry div span { color: var(--muted); }
+.practice-demo button, .dictionary-entry button {
+  min-height: 44px; padding: .45rem .8rem; font: inherit; font-size: .94rem;
+  border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); cursor: pointer;
+}
+.practice-actions button { flex: 1; }
+#practice-known, #dictionary-save[aria-pressed="true"] { background: var(--green-soft); color: #205438; border-color: #b7cfbd; }
+.practice-demo [hidden] { display: none; }
+.dictionary-demo summary { padding: .85rem 1rem; cursor: pointer; min-height: 44px; box-sizing: border-box; }
+.dictionary-demo summary::marker { color: var(--green); }
+.dictionary-demo mark { background: var(--green-soft); color: #205438; font-weight: 650; border-bottom: 1px solid var(--green); }
+.dictionary-entry { padding: .7rem 1rem; border-top: 1px solid var(--line); justify-content: space-between; }
+.dictionary-entry div { display: grid; gap: .2rem; }
+.practice-demo button:focus-visible, .dictionary-demo :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -111,8 +159,6 @@ html[lang^="zh"] .mac-widget-art.study {
       <div class="copy">
         <p class="eyebrow" data-i="f1e">AirPods</p>
         <h2 data-i="f1t">点头记得，<br>摇头想不起</h2>
-        <p data-i="f1p">手机放口袋里，答完自动播放下一个词。</p>
-
       </div>
       <figure class="platform-shot listening-scene"><img data-src="running-film-still-v3-1920.webp" data-alt-i="runningStillAlt" src="/assets/zh/running-film-still-v3-1920.webp" alt="宣传片画面：一位跑者戴着 AirPods 在跑步机上听词，旁边是「记得」词卡。" width="1920" height="1080" loading="lazy" decoding="async"><figcaption data-i="runningStillCaption">跑步时听词</figcaption></figure><div class="gesture-pair" aria-describedby="gesture-requirement"><figure><img data-src="airpods-gesture-nod-v2.webp" src="/assets/zh/airpods-gesture-nod-v2.webp" data-alt-i="gestureNodAlt" alt="点头 = 认识" width="695" height="690" loading="lazy" decoding="async"><figcaption data-i="gestureNod">点头 = 认识</figcaption></figure><figure><img data-src="airpods-gesture-shake-v2.webp" src="/assets/zh/airpods-gesture-shake-v2.webp" data-alt-i="gestureShakeAlt" alt="摇头 = 还不会" width="695" height="690" loading="lazy" decoding="async"><figcaption data-i="gestureShake">摇头 = 还不会</figcaption></figure></div>
     <p class="note gesture-requirement" id="gesture-requirement" data-i="f1n">头部手势需要支持头部追踪的 AirPods。</p>
@@ -133,7 +179,10 @@ html[lang^="zh"] .mac-widget-art.study {
         <p class="eyebrow" data-i="f3e">Mac</p>
         <h2 data-i="f3t">任何 App 里，<br>一键查词</h2>
         
-        <p data-i="f3p">按 ⇧ ⌥ 空格离线查词，打开过的词会自动存入生词本。</p>
+        <div class="shortcut-demo">
+          <span class="shortcut-keys"><kbd><span aria-hidden="true">⇧</span><span class="visually-hidden">Shift</span></kbd><kbd><span aria-hidden="true">⌥</span><span class="visually-hidden">Option</span></kbd><kbd data-i="spaceKey">空格</kbd></span>
+          <span aria-hidden="true">→</span><span data-i="offlineLookup">离线查词</span>
+        </div>
       </div>
       <div class="mac-showcase">
         <figure class="platform-shot">
@@ -153,7 +202,15 @@ html[lang^="zh"] .mac-widget-art.study {
       <div class="copy">
         <p class="eyebrow" data-i="f4e">Widgets</p>
         <h2 data-i="f4t">不打开 App，<br>也能背</h2>
-        <p data-i="f4p">在 iPhone 主屏或 Mac 桌面点 ✓ 或 ✗，就能复习一个词。</p>
+        <div class="practice-demo">
+          <div class="practice-top"><span data-i="wordReview">单词复习</span><span id="practice-count"></span></div>
+          <div class="practice-word" aria-live="polite" aria-atomic="true"><strong id="practice-term"></strong><span id="practice-meaning"></span></div>
+          <div class="practice-actions" id="practice-actions">
+            <button type="button" id="practice-again"><span aria-hidden="true">↻</span> <span data-i="againWord">再练一次</span></button>
+            <button type="button" id="practice-known"><span aria-hidden="true">✓</span> <span data-i="knownWord">记得了</span></button>
+          </div>
+          <button type="button" id="practice-reset" hidden data-i="restart">再来一轮</button>
+        </div>
       </div>
 
     </div><div class="feature text-feature reveal" id="floating-window">
@@ -180,7 +237,13 @@ html[lang^="zh"] .mac-widget-art.study {
       <div class="copy">
         <p class="eyebrow" data-i="f5e">Safari</p>
         <h2 data-i="f5t">网页上的生词，<br>选中就懂</h2>
-        <p data-i="f5p">选中单词即可离线查释义、听发音，点 ☆ 收藏。</p>
+        <details class="dictionary-demo">
+          <summary><span id="lookup-sentence" data-i="sampleSentence" lang="en">We walked through the <mark>garden</mark>.</span></summary>
+          <div class="dictionary-entry">
+            <div><strong id="dictionary-word" lang="en">garden</strong><span data-i="lookupMeaning">花园</span></div>
+            <button type="button" id="dictionary-save" aria-pressed="false"><span aria-hidden="true">☆</span> <span data-i="saveWord">收藏</span></button>
+          </div>
+        </details>
       </div>
       <figure class="stage tablet-safari"><span class="safari-window"><img data-src="ipad-study-v1.webp" src="/assets/zh/ipad-study-v1.webp" alt="iPad 上的学习词卡。" data-alt-i="ipadAlt" loading="lazy" width="1072" height="1400" decoding="async"></span><figcaption data-i="ipadCaption">iPad · 词卡学习</figcaption></figure>
     </div></article><article class="secondary-device-group carplay-group"><div class="feature reveal carplay-overview" id="carplay">
@@ -367,10 +430,72 @@ html[lang^="zh"] .mac-widget-art.study {
   document.querySelectorAll('[data-i]').forEach(function (el) { zh[el.dataset.i] = el.innerHTML; });
   document.querySelectorAll('[data-alt-i]').forEach(function (el) { zh[el.dataset.altI] = el.alt; });
   T.zh = zh;
+  Object.assign(T.en, {"repeatRound": "Another round?", "spaceKey": "Space", "offlineLookup": "Offline lookup", "wordReview": "Word review", "againWord": "Review again", "knownWord": "Got it", "restart": "Start again", "sampleSentence": "We lopen door de <mark>tuin</mark>.", "lookupMeaning": "garden", "saveWord": "Save", "savedWord": "Saved", "reviewComplete": "Review complete"});
+  Object.assign(T.nl, {"repeatRound": "Nog een ronde?", "spaceKey": "Spatie", "offlineLookup": "Offline opzoeken", "wordReview": "Woorden oefenen", "againWord": "Nog eens", "knownWord": "Ken ik", "restart": "Opnieuw", "sampleSentence": "我们走进了<mark>花园</mark>。", "lookupMeaning": "tuin", "saveWord": "Bewaar", "savedWord": "Bewaard", "reviewComplete": "Ronde voltooid"});
+  Object.assign(T.es, {"repeatRound": "¿Otra ronda?", "spaceKey": "Espacio", "offlineLookup": "Diccionario sin conexión", "wordReview": "Repasar palabras", "againWord": "Otra vez", "knownWord": "Lo sé", "restart": "Volver a empezar", "sampleSentence": "We lopen door de <mark>tuin</mark>.", "lookupMeaning": "jardín", "saveWord": "Guardar", "savedWord": "Guardado", "reviewComplete": "Repaso completado"});
+  Object.assign(T.zh, {"repeatRound": "再练一轮？", "spaceKey": "空格", "offlineLookup": "离线查词", "wordReview": "单词复习", "againWord": "再练一次", "knownWord": "记得了", "restart": "再来一轮", "sampleSentence": "We walked through the <mark>garden</mark>.", "lookupMeaning": "花园", "saveWord": "收藏", "savedWord": "已收藏", "reviewComplete": "复习完成"});
   var availableImages = ["mac-home.png", "ipad-home.png", "ai-mac.jpg", "ai-phone.png", "card-got.png", "carplay.png", "home.png", "icon.png", "listen.png", "nod.png", "poster-v2.jpg?v=v2", "quick.png", "safari.png", "study-thin-v15.png", "watch.png", "widget-medium.png", "widget-small.png"];
   availableImages = availableImages.concat(["running-film-still-v3-1920.webp", "family-desktop-v1.webp", "family-mobile-v1.webp", "iphone-study-v1.webp", "iphone-listen-v1.webp", "iphone-lookup-v1.webp", "iphone-ai-chat-v1.webp", "mac-ai-chat-v1.webp", "ipad-study-v1.webp", "watch-study-v1.webp", "airpods-gesture-nod-v2.webp", "airpods-gesture-shake-v2.webp"]).concat(["iphone-feature-study-thin-v1.png", "iphone-feature-listen-thin-v1.png", "iphone-feature-lookup-thin-v1.png", "iphone-feature-ai-thin-v1.png"]).concat(["notes-widget-preview-v19.webp"]).concat(["mac-widget-trio-desktop-v2.webp", "mac-widget-trio-mobile-v2.webp", "widget-mac-v16.webp", "widget-iphone-v16.webp", "widget-ipad-v16.webp"]).concat(["mac-study-detail-v14.webp","mac-home-detail-v14.webp", "ipad-study-detail-v14.webp", "ipad-safari-detail-v14.webp", "mac-widget-detail-v14.webp", "mac-ai-detail-v14.webp", "mac-ai-focus-v14.webp"]);
   availableImages = availableImages.concat(["mac-widget-study-v3.webp", "mac-widget-lookup-v3.webp", "mac-widget-notes-v3.webp"]);
   var video = document.querySelector('video');
+
+  var decks = {
+    en: { language: 'nl', words: [['tuin', 'garden'], ['blad', 'leaf'], ['bloem', 'flower']] },
+    nl: { language: 'zh-Hans', words: [['花园', 'tuin'], ['叶子', 'blad'], ['花', 'bloem']] },
+    es: { language: 'nl', words: [['tuin', 'jardín'], ['blad', 'hoja'], ['bloem', 'flor']] },
+    zh: { language: 'en', words: [['garden', '花园'], ['leaf', '叶子'], ['flower', '花']] }
+  };
+  var demoLang, remainingWords, repeatWords;
+  var practiceTerm = document.getElementById('practice-term');
+  var practiceActions = document.getElementById('practice-actions');
+  var restartButton = document.getElementById('practice-reset');
+  var saveButton = document.getElementById('dictionary-save');
+
+  function showPracticeWord() {
+    var deck = decks[demoLang];
+    var next = remainingWords[0];
+    var waiting = repeatWords.length > 0;
+    document.getElementById('practice-count').textContent =
+      (deck.words.length - remainingWords.length - repeatWords.length) + ' / ' + deck.words.length;
+    practiceTerm.lang = next ? deck.language : HTML_LANG[demoLang];
+    practiceTerm.textContent = next ? next[0] : (waiting ? T[demoLang].repeatRound : T[demoLang].reviewComplete);
+    document.getElementById('practice-meaning').textContent = next ? next[1] : '';
+    practiceActions.hidden = !next;
+    restartButton.hidden = !!next;
+    restartButton.textContent = waiting ? T[demoLang].againWord : T[demoLang].restart;
+  }
+  function resetPractice() {
+    repeatWords = [];
+    remainingWords = decks[demoLang].words.slice();
+    showPracticeWord();
+  }
+  function setSaved(saved) {
+    saveButton.setAttribute('aria-pressed', String(saved));
+    saveButton.firstElementChild.textContent = saved ? '★' : '☆';
+    saveButton.lastElementChild.textContent = saved ? T[demoLang].savedWord : T[demoLang].saveWord;
+  }
+  practiceActions.addEventListener('click', function (event) {
+    var button = event.target.closest('button');
+    if (!button || !remainingWords.length) return;
+    var word = remainingWords.shift();
+    if (button.id === 'practice-again') repeatWords.push(word);
+    showPracticeWord();
+    if (!remainingWords.length) restartButton.focus();
+  });
+  restartButton.addEventListener('click', function () {
+    if (repeatWords.length) {
+      remainingWords = repeatWords;
+      repeatWords = [];
+      showPracticeWord();
+    } else {
+      resetPractice();
+    }
+    document.getElementById('practice-again').focus();
+  });
+  saveButton.addEventListener('click', function () {
+    setSaved(saveButton.getAttribute('aria-pressed') !== 'true');
+  });
+
   var imageGeneration = 0;
   function setLang(lang) {
     var generation = ++imageGeneration;
@@ -405,6 +530,14 @@ html[lang^="zh"] .mac-widget-art.study {
     }
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     document.getElementById('site-language-select').value = lang;
+    demoLang = lang;
+    resetPractice();
+    document.querySelector('.dictionary-demo').open = true;
+    document.getElementById('lookup-sentence').lang = decks[lang].language;
+    var dictionaryWord = document.getElementById('dictionary-word');
+    dictionaryWord.textContent = decks[lang].words[0][0];
+    dictionaryWord.lang = decks[lang].language;
+    setSaved(false);
 
   }
   var selected = WordGardenLanguage.resolve({
