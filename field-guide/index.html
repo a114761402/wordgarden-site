@@ -140,6 +140,44 @@ html[lang^="zh"] .mac-widget-art.study {
 .claude-fallback[open] summary::after { transform: rotate(225deg); }
 .claude-fallback summary:focus-visible { outline: 2px solid var(--green); outline-offset: -3px; }
 #ai .claude-fallback p { margin: 0; padding: 0 1rem .85rem; font-size: .9rem; line-height: 1.5; }
+
+/* One outline for the device card and one column for its image and content. */
+.secondary-device-group { border-color: var(--line); }
+.ipad-group { padding: clamp(16px, 2vw, 24px); }
+.ipad-group #safari {
+  scroll-margin-top: 6rem;
+  width: min(100%, 15rem);
+  margin-inline: auto;
+  align-items: stretch;
+  gap: 1.15rem;
+}
+.ipad-group #safari .tablet-safari {
+  height: auto;
+  min-height: 0;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+}
+.ipad-group #safari .safari-window,
+.ipad-group #safari .dictionary-demo { width: 100%; }
+.ipad-group .tablet-safari figcaption {
+  align-self: stretch;
+  margin: 0;
+  text-align: start;
+}
+.ipad-group .dictionary-demo {
+  border: 0;
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+}
+.ipad-group .dictionary-demo summary,
+.ipad-group .dictionary-entry { padding-inline: 0; }
+@media (max-width: 900px) {
+  .ipad-group #safari { width: min(100%, 20rem); }
+  .ipad-group { border-radius: 32px; }
+}
 </style>
 </head>
 <body>
