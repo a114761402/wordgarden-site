@@ -101,6 +101,45 @@ html[lang^="zh"] .mac-widget-art.study {
 .dictionary-entry { padding: .7rem 1rem; border-top: 1px solid var(--line); justify-content: space-between; }
 .dictionary-entry div { display: grid; gap: .2rem; }
 .practice-demo button:focus-visible, .dictionary-demo :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+.sentence-demo {
+  max-width: 29rem;
+  margin-top: 1rem;
+  overflow: hidden;
+  border: 1px solid #d5e0d7;
+  border-radius: 16px;
+  background: white;
+}
+.sentence-example { padding: .9rem 1rem; background: var(--green-soft); }
+.sentence-label { font-size: .85rem; font-weight: 600; color: var(--green); }
+.sentence-edit { margin-top: .35rem; font-size: 1.15rem; line-height: 1.5; }
+.sentence-edit del { color: #82504d; }
+.sentence-edit ins { color: #205438; font-weight: 650; }
+.provider-row, .claude-fallback summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: .7rem 1rem;
+  border-top: 1px solid #d5e0d7;
+  line-height: 1.4;
+}
+.provider-row span, .claude-fallback summary span {
+  grid-column: 1;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.claude-fallback summary { cursor: pointer; list-style: none; }
+.claude-fallback summary::-webkit-details-marker { display: none; }
+.claude-fallback summary::after {
+  content: "";
+  grid-column: 2; grid-row: 1 / 3;
+  width: .45rem; height: .45rem;
+  border: solid var(--green); border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.claude-fallback[open] summary::after { transform: rotate(225deg); }
+.claude-fallback summary:focus-visible { outline: 2px solid var(--green); outline-offset: -3px; }
+#ai .claude-fallback p { margin: 0; padding: 0 1rem .85rem; font-size: .9rem; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -166,8 +205,21 @@ html[lang^="zh"] .mac-widget-art.study {
       <div class="copy">
         <p class="eyebrow" data-i="f2e">AI</p>
         <h2 data-i="f2t">不会的，<br>直接问 AI</h2>
-        <p data-i="f2p">问个说法，改个句子，把生词存下来。</p>
-        <p class="note" data-i="f2n">云端 AI 需要联网，输入内容会发送给 Anthropic。</p>
+        <div class="sentence-demo">
+          <div class="sentence-example">
+            <span class="sentence-label" data-i="correctionLabel">例句修改</span>
+            <div class="sentence-edit" data-i="editedSentence" aria-hidden="true" lang="en">Yesterday I <del>go</del> <ins>went</ins> for a walk.</div>
+            <span class="visually-hidden" data-i="readCorrection">把 go 改为 went。</span>
+          </div>
+          <div class="provider-row">
+            <strong>Apple Intelligence</strong>
+            <span data-i="localFirst">优先在支持的设备上处理</span>
+          </div>
+          <details class="claude-fallback">
+            <summary><strong>Claude</strong><span data-i="cloudWhen">设备无法作答时，经你允许使用</span></summary>
+            <p data-i="cloudSentence">启用云端回答后，单词花园可以通过网络将句子发送给 Anthropic 修改。</p>
+          </details>
+        </div>
       </div>
       <figure class="platform-shot mac-ai-showcase">
         <img class="official-device" data-src="mac-ai-chat-v1.webp" src="/assets/zh/mac-ai-chat-v1.webp" alt="Mac 上的 AI 对话、会话列表及导航侧栏。" data-alt-i="macAIAlt" loading="lazy" width="1958" height="1200" decoding="async" style="display:block;width:100%;height:auto">
@@ -434,6 +486,10 @@ html[lang^="zh"] .mac-widget-art.study {
   Object.assign(T.nl, {"repeatRound": "Nog een ronde?", "spaceKey": "Spatie", "offlineLookup": "Offline opzoeken", "wordReview": "Woorden oefenen", "againWord": "Nog eens", "knownWord": "Ken ik", "restart": "Opnieuw", "sampleSentence": "我们走进了<mark>花园</mark>。", "lookupMeaning": "tuin", "saveWord": "Bewaar", "savedWord": "Bewaard", "reviewComplete": "Ronde voltooid"});
   Object.assign(T.es, {"repeatRound": "¿Otra ronda?", "spaceKey": "Espacio", "offlineLookup": "Diccionario sin conexión", "wordReview": "Repasar palabras", "againWord": "Otra vez", "knownWord": "Lo sé", "restart": "Volver a empezar", "sampleSentence": "We lopen door de <mark>tuin</mark>.", "lookupMeaning": "jardín", "saveWord": "Guardar", "savedWord": "Guardado", "reviewComplete": "Repaso completado"});
   Object.assign(T.zh, {"repeatRound": "再练一轮？", "spaceKey": "空格", "offlineLookup": "离线查词", "wordReview": "单词复习", "againWord": "再练一次", "knownWord": "记得了", "restart": "再来一轮", "sampleSentence": "We walked through the <mark>garden</mark>.", "lookupMeaning": "花园", "saveWord": "收藏", "savedWord": "已收藏", "reviewComplete": "复习完成"});
+  Object.assign(T.en, {"correctionLabel": "Sentence correction", "localFirst": "First, on supported devices", "cloudWhen": "If needed, with your permission", "cloudSentence": "If your device can’t correct the sentence and you allow cloud answers, Word Garden can send it to Anthropic. This requires internet access.", "editedSentence": "Yesterday I <del>go</del> <ins>went</ins> for a walk.", "readCorrection": "Change “go” to “went”: Yesterday I went for a walk."});
+  Object.assign(T.zh, {"correctionLabel": "例句修改", "localFirst": "优先在支持的设备上处理", "cloudWhen": "设备无法作答时，经你允许使用", "cloudSentence": "如果设备无法修改这句话，而且你已允许云端回答，单词花园可以联网将句子发送给 Anthropic。", "editedSentence": "Yesterday I <del>go</del> <ins>went</ins> for a walk.", "readCorrection": "把 go 改为 went。改好的句子是 Yesterday I went for a walk."});
+  Object.assign(T.nl, {"correctionLabel": "Zinscorrectie", "localFirst": "Eerst op je apparaat, als het dit ondersteunt", "cloudWhen": "Zo nodig, met jouw toestemming", "cloudSentence": "Kan je apparaat de zin niet verbeteren en sta je cloudantwoorden toe? Dan kan Word Garden de zin via internet naar Anthropic sturen.", "editedSentence": "Gisteren <del>loop</del> <ins>liep</ins> ik naar huis.", "readCorrection": "Vervang “loop” door “liep”. Gisteren liep ik naar huis."});
+  Object.assign(T.es, {"correctionLabel": "Corrección de frases", "localFirst": "Primero en dispositivos compatibles", "cloudWhen": "Si hace falta, con tu permiso", "cloudSentence": "Si tu dispositivo no puede corregir la frase y permites las respuestas en la nube, Word Garden puede enviarla a Anthropic. Requiere internet.", "editedSentence": "Ayer <del>salgo</del> <ins>salí</ins> a caminar.", "readCorrection": "Cambia «salgo» por «salí». Ayer salí a caminar."});
   var availableImages = ["mac-home.png", "ipad-home.png", "ai-mac.jpg", "ai-phone.png", "card-got.png", "carplay.png", "home.png", "icon.png", "listen.png", "nod.png", "poster-v2.jpg?v=v2", "quick.png", "safari.png", "study-thin-v15.png", "watch.png", "widget-medium.png", "widget-small.png"];
   availableImages = availableImages.concat(["running-film-still-v3-1920.webp", "family-desktop-v1.webp", "family-mobile-v1.webp", "iphone-study-v1.webp", "iphone-listen-v1.webp", "iphone-lookup-v1.webp", "iphone-ai-chat-v1.webp", "mac-ai-chat-v1.webp", "ipad-study-v1.webp", "watch-study-v1.webp", "airpods-gesture-nod-v2.webp", "airpods-gesture-shake-v2.webp"]).concat(["iphone-feature-study-thin-v1.png", "iphone-feature-listen-thin-v1.png", "iphone-feature-lookup-thin-v1.png", "iphone-feature-ai-thin-v1.png"]).concat(["notes-widget-preview-v19.webp"]).concat(["mac-widget-trio-desktop-v2.webp", "mac-widget-trio-mobile-v2.webp", "widget-mac-v16.webp", "widget-iphone-v16.webp", "widget-ipad-v16.webp"]).concat(["mac-study-detail-v14.webp","mac-home-detail-v14.webp", "ipad-study-detail-v14.webp", "ipad-safari-detail-v14.webp", "mac-widget-detail-v14.webp", "mac-ai-detail-v14.webp", "mac-ai-focus-v14.webp"]);
   availableImages = availableImages.concat(["mac-widget-study-v3.webp", "mac-widget-lookup-v3.webp", "mac-widget-notes-v3.webp"]);
@@ -530,6 +586,8 @@ html[lang^="zh"] .mac-widget-art.study {
     }
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     document.getElementById('site-language-select').value = lang;
+    document.querySelector('.sentence-edit').lang = lang === 'zh' ? 'en' : lang;
+    document.querySelector('.claude-fallback').open = false;
     demoLang = lang;
     resetPractice();
     document.querySelector('.dictionary-demo').open = true;
