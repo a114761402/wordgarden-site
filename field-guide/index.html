@@ -21,37 +21,25 @@
 <link rel="stylesheet" href="/responsive-v26.css?v=4c637ea7d143">
 
 <style>
-/* The desktop captures include a strip of their old wallpaper outside the widget corners. */
-.mac-widget-art {
-  position: relative;
-  container-type: inline-size;
-  overflow: hidden;
-  border-radius: 18px;
+/* Keep the original app pixels and transparent corners visible. */
+.mac-native-art {
+  aspect-ratio: 1.58;
+  display: grid;
+  place-items: center;
+  background: #f1f3ed;
+  border-radius: 16px;
+  padding: clamp(12px, 2vw, 24px);
 }
-html:not([lang^="zh"]) .mac-widget-art::before,
-.mac-widget-art.study::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  /* Stretch the unobstructed wallpaper margins. The middle sits behind the widget. */
-  border-image: url("/assets/en/mac-widget-lookup-v3.webp") 160 80 165 80 fill / 35% 18%;
+.mac-showcase .mac-native-art img {
+  width: 100%; height: 100%; min-height: 0; object-fit: contain;
+  max-width: 100%; max-height: 100%;
 }
-html:not([lang^="zh"]) .mac-widget-art img,
-.mac-widget-art.study img {
-  /* Percentages follow the widget outline within its 1000 × 620 capture. */
-  clip-path: var(--widget-outline);
+.ipad-group .tablet-safari .safari-window {
+  aspect-ratio: auto;
+  background: transparent;
 }
-.mac-widget-art.study {
-  --widget-outline: inset(19.3% 3.65% 22% 2.3% round 2.8cqw);
-}
-html[lang^="zh"] .mac-widget-art.study {
-  --widget-outline: inset(20.65% 7.35% 25.35% 5.95% round 2.7cqw);
-}
-.mac-widget-art.lookup {
-  --widget-outline: inset(27.85% 8.7% 28.55% 9.9% round 4.8cqw);
-}
-.mac-widget-art.notes {
-  --widget-outline: inset(26.55% 9.45% 29.35% 7.95% round 4.8cqw);
+.ipad-group .tablet-safari .safari-window img {
+  position: static; display: block; width: 100%; height: auto;
 }
 
 .shortcut-demo, .shortcut-keys, .practice-top, .practice-actions, .dictionary-entry {
@@ -353,15 +341,15 @@ html[lang^="zh"] .mac-widget-art.study {
       </div>
       <div class="mac-showcase">
         <figure class="platform-shot">
-          <div class="mac-widget-art study"><img data-src="mac-widget-study-v3.webp" src="/assets/zh/mac-widget-study-v3.webp" alt="" width="1000" height="620" loading="lazy" decoding="async"></div>
+          <div class="mac-native-art"><img data-native="study" src="/field-guide/hardware/zh-study.webp" alt="" width="1000" height="620" loading="lazy" decoding="async"></div>
           <figcaption data-i="study">复习生词</figcaption>
         </figure>
         <figure class="platform-shot">
-          <div class="mac-widget-art lookup"><img data-src="mac-widget-lookup-v3.webp" src="/assets/zh/mac-widget-lookup-v3.webp" alt="" width="1000" height="620" loading="lazy" decoding="async"></div>
+          <div class="mac-native-art"><img data-native="lookup" src="/field-guide/hardware/zh-lookup.webp" alt="" width="1000" height="620" loading="lazy" decoding="async"></div>
           <figcaption data-i="lookup">快速查词</figcaption>
         </figure>
         <figure class="platform-shot">
-          <div class="mac-widget-art notes"><img data-src="mac-widget-notes-v3.webp" src="/assets/zh/mac-widget-notes-v3.webp" alt="" width="1000" height="620" loading="lazy" decoding="async"></div>
+          <div class="mac-native-art"><img data-native="notes" src="/field-guide/hardware/zh-notes.webp" alt="" width="1000" height="620" loading="lazy" decoding="async"></div>
           <figcaption data-i="notes">查看最新笔记</figcaption>
         </figure>
       </div>
@@ -414,7 +402,7 @@ html[lang^="zh"] .mac-widget-art.study {
           </div>
         </details>
       </div>
-      <figure class="stage tablet-safari"><span class="safari-window"><img data-src="ipad-study-v1.webp" src="/assets/zh/ipad-study-v1.webp" alt="iPad 上的学习词卡。" data-alt-i="ipadAlt" loading="lazy" width="1072" height="1400" decoding="async"></span><figcaption data-i="ipadCaption">iPad · 词卡学习</figcaption></figure>
+      <figure class="stage tablet-safari"><span class="safari-window"><img data-native="safari" src="/field-guide/hardware/zh-safari.webp" alt="iPad 上选中网页单词后打开的查词浮窗。" data-alt-i="safariCaptureAlt" loading="lazy" width="1072" height="1400" decoding="async"></span><figcaption data-i="safariCaptureCaption">iPad · Safari 查词</figcaption></figure>
     </div></article><article class="secondary-device-group carplay-group"><div class="feature reveal carplay-overview" id="carplay">
       <div class="copy"><h2 data-i="ct">CarPlay</h2><p data-i="cp">开车时听词，用方向盘按键切到下一个词或重听。</p></div>
       <figure class="stage carplay-stage"><img class="carplay-shot" src="/assets/carplay-film-v1.webp" data-alt-i="carplayAlt" alt="CarPlay 的「正在播放」界面示意，显示学习词卡与播放控件。" width="984" height="618" loading="lazy" decoding="async"><figcaption data-i="carplayCaption">CarPlay 界面示意 · 英语学习示例</figcaption></figure>
@@ -424,7 +412,7 @@ html[lang^="zh"] .mac-widget-art.study {
         <h2 data-i="watchTitle">手腕上，也能背词</h2>
         <p data-i="wp">手表上可离线复习，也能连 AirPods 听词。</p>
       </div>
-      <div class="stage"><img class="watch-shot" data-src="watch-study-v1.webp" src="/assets/zh/watch-study-v1.webp" alt="Apple Watch 上的学习词卡。" data-alt-i="watchAlt" loading="lazy" decoding="async"></div>
+      <div class="stage"><img class="watch-shot" data-native="watch" src="/field-guide/hardware/zh-watch.webp" alt="Apple Watch 上的学习词卡。" data-alt-i="watchAlt" loading="lazy" decoding="async"></div>
     </div></article></div></div></section>  <section class="reveal">
     <div class="wrap sec-head tight">
       <p class="eyebrow" data-i="le">Languages</p>
@@ -669,10 +657,17 @@ html[lang^="zh"] .mac-widget-art.study {
     setSaved(saveButton.getAttribute('aria-pressed') !== 'true');
   });
 
+  Object.assign(T.zh, {safariCaptureCaption:'iPad · Safari 查词',safariCaptureAlt:'iPad 上选中网页单词后打开的查词浮窗。'});
+  Object.assign(T.en, {safariCaptureCaption:'iPad · Safari lookup',safariCaptureAlt:'A selected word and its dictionary entry in Safari on iPad.'});
+  Object.assign(T.es, {safariCaptureCaption:'iPad · Consulta en Safari',safariCaptureAlt:'Una palabra seleccionada y su definición en Safari en el iPad.'});
+  Object.assign(T.nl, {safariCaptureCaption:'iPad · Opzoeken in Safari',safariCaptureAlt:'Een geselecteerd woord en de betekenis ervan in Safari op de iPad.'});
   var imageGeneration = 0;
   function setLang(lang) {
     var generation = ++imageGeneration;
     var t = T[lang];
+    document.querySelectorAll('img[data-native]').forEach(function (image) {
+      image.src = '/field-guide/hardware/' + lang + '-' + image.dataset.native + '.webp';
+    });
     document.documentElement.lang = HTML_LANG[lang];
     document.querySelectorAll('[data-i]').forEach(function (el) { if (t[el.dataset.i] != null) el.innerHTML = t[el.dataset.i]; });
     document.querySelectorAll('[data-alt-i]').forEach(function (el) { if (t[el.dataset.altI] != null) el.alt = t[el.dataset.altI]; });
