@@ -229,7 +229,9 @@
     border-radius: 0;
   }
   .secondary-device-grid .watch-shot { max-height: 170px; }
-  .secondary-device-grid .carplay-shot { width: 100%; }
+  .secondary-device-grid #carplay {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr);
+  }
 }
 @media (max-width: 759px) {
   #widgets .copy h2 { margin-bottom: 0; }
@@ -300,6 +302,46 @@
 .device-family picture { display: block; overflow: hidden; border-radius: clamp(16px, 2vw, 24px); }
 .device-family img { width: 100%; height: auto; }
 .device-family figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.lineup-artwork { position: relative; }
+.lineup-carplay-bezel {
+  position: absolute;
+  inset: 16.7% auto auto 75.25%;
+  width: 23.375%;
+  height: 25.1%;
+  border: clamp(1px, .24vw, 3px) solid #24282b;
+  border-top-color: #666b70;
+  border-bottom-color: #191b1d;
+  border-radius: 5.2% / 10.6%;
+  box-shadow: 0 1px 3px #10131855, inset 0 0 0 1px #bfc6cc45;
+  pointer-events: none;
+}
+
+.carplay-frame {
+  display: block;
+  width: 100%;
+  padding: clamp(5px, .8vw, 9px);
+  border: 1px solid #4b5054;
+  border-radius: clamp(13px, 1.6vw, 21px);
+  background: linear-gradient(155deg, #555b60, #222629 30%, #121417 72%, #393e42);
+  box-shadow: 0 9px 18px -8px #11182050;
+}
+.carplay-display {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 920 / 552;
+  border-radius: clamp(8px, 1.1vw, 13px);
+  background: #161617;
+}
+.carplay-display img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 107%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
 
 .phone-gallery .phone-focus { padding-top: 0; }
 .phone-gallery { padding-block: clamp(26px, 4vw, 54px); }
@@ -328,6 +370,12 @@
 }
 @media (max-width: 700px) {
   .device-family { max-width: 460px; }
+  .lineup-carplay-bezel {
+    inset: 3.67% auto auto 51.06%;
+    width: 38.625%;
+    height: 17%;
+    border-radius: 5.4% / 11%;
+  }
   .film-first .wrap { gap: 16px; }
 }
 @media (max-width: 480px) {
@@ -386,10 +434,13 @@
   <section class="ecosystem-showcase wrap" id="airpods" aria-labelledby="ecosystem">
     <h2 id="ecosystem" data-i="ecosystemTitle">在 Apple 设备上背单词</h2>
     <figure class="device-family">
-      <picture>
-        <source media="(min-width:701px)" srcset="/assets/ecosystem-eight-keyboard-desktop-1200.webp 1200w, /assets/ecosystem-eight-keyboard-desktop-2400.webp 2400w" sizes="(max-width:1200px) calc(100vw - 48px), 1152px" width="2400" height="1100">
-        <img src="/assets/ecosystem-eight-keyboard-mobile-800.webp" srcset="/assets/ecosystem-eight-keyboard-mobile-800.webp 800w, /assets/ecosystem-eight-keyboard-mobile-1600.webp 1600w" sizes="(max-width:508px) calc(100vw - 48px), 460px" width="1600" height="1800" data-alt-i="heroAlt" alt="单词花园的八设备合照，包含 MacBook、iPad、两台 iPhone、两款 Apple Watch、AirPods 和 CarPlay。" decoding="async">
-      </picture>
+      <div class="lineup-artwork">
+        <picture>
+          <source media="(min-width:701px)" srcset="/assets/ecosystem-eight-keyboard-desktop-1200.webp 1200w, /assets/ecosystem-eight-keyboard-desktop-2400.webp 2400w" sizes="(max-width:1200px) calc(100vw - 48px), 1152px" width="2400" height="1100">
+          <img src="/assets/ecosystem-eight-keyboard-mobile-800.webp" srcset="/assets/ecosystem-eight-keyboard-mobile-800.webp 800w, /assets/ecosystem-eight-keyboard-mobile-1600.webp 1600w" sizes="(max-width:508px) calc(100vw - 48px), 460px" width="1600" height="1800" data-alt-i="heroAlt" alt="单词花园的八设备合照，包含 MacBook、iPad、两台 iPhone、两款 Apple Watch、AirPods 和 CarPlay。" decoding="async">
+        </picture>
+        <span class="lineup-carplay-bezel" aria-hidden="true"></span>
+      </div>
       <figcaption data-i="heroArtNote">设备示意。iPhone Duo 内屏为界面示意。</figcaption>
     </figure>
   </section>
@@ -517,7 +568,14 @@
       <figure class="stage tablet-safari"><span class="safari-window"><img data-native="safari" src="/field-guide/hardware/zh-safari.webp" alt="iPad 上选中网页单词后打开的查词浮窗。" data-alt-i="safariCaptureAlt" loading="lazy" width="1072" height="1400" decoding="async"></span><figcaption data-i="safariCaptureCaption">iPad · Safari 查词</figcaption></figure>
     </div></article><article class="secondary-device-group carplay-group"><div class="feature reveal carplay-overview" id="carplay">
       <div class="copy"><h2 data-i="ct">CarPlay</h2><p data-i="cp">开车时听词，用方向盘按键切到下一个词或重听。</p></div>
-      <figure class="stage carplay-stage"><img class="carplay-shot" src="/assets/carplay-film-v1.webp" data-alt-i="carplayAlt" alt="CarPlay 的「正在播放」界面示意，显示学习词卡与播放控件。" width="984" height="618" loading="lazy" decoding="async"><figcaption data-i="carplayCaption">CarPlay 界面示意 · 英语学习示例</figcaption></figure>
+      <figure class="stage carplay-stage">
+        <div class="carplay-frame">
+          <div class="carplay-display">
+            <img src="/assets/carplay-film-v1.webp" data-alt-i="carplayAlt" alt="CarPlay 的「正在播放」界面示意，显示学习词卡与播放控件。" width="984" height="618" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption data-i="carplayCaption">CarPlay 界面示意 · 英语学习示例</figcaption>
+      </figure>
     </div></article><article class="secondary-device-group watch-group"><div class="feature flip reveal watch-overview" id="apple-watch">
       <div class="copy">
         <p class="eyebrow" data-i="wt">Apple Watch</p>
