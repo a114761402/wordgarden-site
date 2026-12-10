@@ -420,7 +420,7 @@
         <p class="free-note" data-i="allFree">所有功能免费</p>
       </div>
       <div class="film">
-        <video controls playsinline preload="none" poster="/assets/zh/poster-v2.jpg?v=v2" data-src="film-solid-card-v1.mp4" data-poster="poster-v2.jpg?v=v2">
+        <video controls playsinline preload="none" poster="/assets/zh/poster-v2.jpg?v=v2" data-src="film-solid-card-v1.mp4" data-nl-src="film-nl-zh-v1.mp4" data-poster="poster-v2.jpg?v=v2">
           <source src="/assets/zh/film-solid-card-v1.mp4" type="video/mp4">
         </video>
       </div>
@@ -922,13 +922,13 @@
       el.src = '/assets/' + lang + '/' + el.dataset.src;
     });
     document.querySelectorAll('picture source[data-src]').forEach(function (el) { el.srcset = '/assets/' + lang + '/' + el.dataset.src; });
-    var src = '/assets/' + lang + '/' + video.dataset.src, source = video.querySelector('source');
+    var film = lang === 'nl' ? video.dataset.nlSrc : video.dataset.src;
+    var src = '/assets/' + lang + '/' + film, source = video.querySelector('source');
     if (source.getAttribute('src') !== src) {
       video.pause();
-      source.onerror = lang === 'nl' ? function () { source.onerror = null; source.src = '/assets/en/' + video.dataset.src; video.load(); } : null;
       source.src = src; video.load();
       video.poster = '/assets/' + lang + '/poster-v2.jpg?v=v2';
-      if (!own) { var p = new Image(); p.onerror = function () { if (video.poster.indexOf('/' + lang + '/') >= 0) video.poster = '/assets/en/poster-v2.jpg?v=v2'; }; p.src = video.poster; }
+      if (lang === 'es') { var p = new Image(); p.onerror = function () { if (video.poster.indexOf('/' + lang + '/') >= 0) video.poster = '/assets/en/poster-v2.jpg?v=v2'; }; p.src = video.poster; }
     }
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     document.getElementById('site-language-select').value = lang;
