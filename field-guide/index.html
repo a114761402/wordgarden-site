@@ -36,6 +36,8 @@
 }
 .ipad-group .tablet-safari .safari-window {
   aspect-ratio: auto;
+  overflow: visible;
+  border-radius: 0;
   background: transparent;
 }
 .ipad-group .tablet-safari .safari-window img {
@@ -436,12 +438,12 @@
     <figure class="device-family">
       <div class="lineup-artwork">
         <picture>
-          <source media="(min-width:701px)" srcset="/assets/ecosystem-eight-keyboard-desktop-1200.webp 1200w, /assets/ecosystem-eight-keyboard-desktop-2400.webp 2400w" sizes="(max-width:1200px) calc(100vw - 48px), 1152px" width="2400" height="1100">
-          <img src="/assets/ecosystem-eight-keyboard-mobile-800.webp" srcset="/assets/ecosystem-eight-keyboard-mobile-800.webp 800w, /assets/ecosystem-eight-keyboard-mobile-1600.webp 1600w" sizes="(max-width:508px) calc(100vw - 48px), 460px" width="1600" height="1800" data-alt-i="heroAlt" alt="单词花园的八设备合照，包含 MacBook、iPad、两台 iPhone、两款 Apple Watch、AirPods 和 CarPlay。" decoding="async">
+          <source media="(min-width:701px)" srcset="/assets/ecosystem-eight-frames-desktop-1200.webp 1200w, /assets/ecosystem-eight-frames-desktop-2400.webp 2400w" sizes="(max-width:1200px) calc(100vw - 48px), 1152px" width="2400" height="1100">
+          <img src="/assets/ecosystem-eight-frames-mobile-800.webp" srcset="/assets/ecosystem-eight-frames-mobile-800.webp 800w, /assets/ecosystem-eight-frames-mobile-1600.webp 1600w" sizes="(max-width:508px) calc(100vw - 48px), 460px" width="1600" height="1800" data-alt-i="heroAlt" alt="单词花园八设备合照，包含 iPad Pro、MacBook Pro、iPhone、展开的 iPhone Duo、两款 Apple Watch、AirPods 和 CarPlay。" decoding="async">
         </picture>
         <span class="lineup-carplay-bezel" aria-hidden="true"></span>
       </div>
-      <figcaption data-i="heroArtNote">设备示意。iPhone Duo 内屏为界面示意。</figcaption>
+      <figcaption data-i="heroArtNote">iPhone Duo 的展开内屏上，左侧是词卡，右侧是例句。</figcaption>
     </figure>
   </section>
 
@@ -724,9 +726,9 @@
   Object.assign(T.en,{"phoneFocusTitle": "Start on iPhone", "phoneFocusHint": "Swipe to explore", "phoneStudy": "Word cards", "phoneListen": "Listen with AirPods", "phoneLookup": "Quick lookup", "phoneAI": "Ask AI", "secondaryTitle": "Learn on these devices, too", "phoneStudyAlt": "iPhone flashcard with its definition and example", "phoneListenAlt": "iPhone Listen & learn and headphone-answer options", "phoneLookupAlt": "In-app dictionary results on iPhone", "phoneAIAlt": "Example of an in-app AI language conversation on iPhone"});
   Object.assign(T.nl,{"phoneFocusTitle": "Begin op je iPhone", "phoneFocusHint": "Veeg voor meer", "phoneStudy": "Woordkaarten", "phoneListen": "Leren met AirPods", "phoneLookup": "Snel opzoeken", "phoneAI": "Vraag AI", "secondaryTitle": "Leer ook op deze apparaten", "phoneStudyAlt": "Woordkaart met betekenis en voorbeeldzin op iPhone", "phoneListenAlt": "Luisterend leren en antwoorden met koptelefoon op iPhone", "phoneLookupAlt": "Zoekresultaten in de iPhone-app", "phoneAIAlt": "Voorbeeld van een AI-taalgesprek in de iPhone-app"});
   Object.assign(T.es,{"phoneFocusTitle": "Empieza en el iPhone", "phoneFocusHint": "Desliza para ver más", "phoneStudy": "Tarjetas", "phoneListen": "Aprende con AirPods", "phoneLookup": "Busca palabras", "phoneAI": "Pregunta a la IA", "secondaryTitle": "Aprende también en estos dispositivos", "phoneStudyAlt": "Tarjeta de estudio con definición y ejemplo en el iPhone", "phoneListenAlt": "Escucha y aprende con las opciones de auriculares en el iPhone", "phoneLookupAlt": "Resultados del diccionario en la app del iPhone", "phoneAIAlt": "Ejemplo de consulta de idiomas con IA en la app del iPhone"});
-  Object.assign(T.en,{"heroAlt": "Word Garden on eight devices, including a MacBook, an iPad, two iPhones, two Apple Watches, AirPods and CarPlay.", "heroArtNote": "Device illustration. The iPhone Duo inner screen is illustrative."});
-  Object.assign(T.nl,{"heroAlt": "Word Garden op acht apparaten, met een MacBook, een iPad, twee iPhones, twee Apple Watches, AirPods en CarPlay.", "heroArtNote": "Apparaatillustratie. Het binnenscherm van de iPhone Duo is ter illustratie."});
-  Object.assign(T.es,{"heroAlt": "Word Garden en ocho dispositivos, con un MacBook, un iPad, dos iPhone, dos Apple Watch, AirPods y CarPlay.", "heroArtNote": "Ilustración de los dispositivos. La pantalla interior del iPhone Duo es ilustrativa."});
+  Object.assign(T.en,{"heroAlt": "Word Garden on iPad Pro, MacBook Pro, iPhone, an open iPhone Duo, two Apple Watches, AirPods and CarPlay.", "heroArtNote": "The open iPhone Duo shows the flashcard on the left and the example sentence on the right."});
+  Object.assign(T.nl,{"heroAlt": "Word Garden op iPad Pro, MacBook Pro, iPhone, een opengeklapte iPhone Duo, twee Apple Watches, AirPods en CarPlay.", "heroArtNote": "Op de opengeklapte iPhone Duo staat links de woordkaart en rechts de voorbeeldzin."});
+  Object.assign(T.es,{"heroAlt": "Word Garden en iPad Pro, MacBook Pro, iPhone, un iPhone Duo abierto, dos Apple Watch, AirPods y CarPlay.", "heroArtNote": "El iPhone Duo abierto muestra la tarjeta a la izquierda y la frase de ejemplo a la derecha."});
   var HTML_LANG = { zh: 'zh-Hans', en: 'en', nl: 'nl', es: 'es' };
   Object.assign(T.en,{"chatConceptTag": "Conversation illustration", "chatConceptPrompt": "Teach me a natural Dutch sentence.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Key word", "chatWord": "gezellig", "chatWordMeaning": "cosy and sociable", "chatSentenceLabel": "Key sentence", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "I’m going out to clear my head."});
   Object.assign(T.nl,{"chatConceptTag": "Gespreksillustratie", "chatConceptPrompt": "Leer me een natuurlijke Chinese zin.", "chatConceptAnswer": "<mark>开心</mark> · blij.<br><mark>今天我很开心。</mark>", "chatWordLabel": "Belangrijk woord", "chatWord": "开心", "chatWordMeaning": "blij", "chatSentenceLabel": "Belangrijke zin", "chatSentence": "今天我很开心。", "chatSentenceMeaning": "Vandaag ben ik heel blij."});
