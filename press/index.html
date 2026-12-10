@@ -110,7 +110,7 @@
       <img data-src="poster-v2.jpg" alt="">
       <div>
         <p data-i="filmP"></p>
-        <a data-href="film-v22.mp4" data-es-href="film-es-handoff-v1.mp4" download data-i="filmDl"></a>
+        <a data-href="film-solid-card-v1.mp4" download data-i="filmDl"></a>
       </div>
     </div>
   </section>
@@ -248,8 +248,7 @@ function setLang(lang) {
   document.querySelectorAll('[data-i]').forEach(function (el) { var v = t[el.dataset.i]; if (v != null) el.innerHTML = v; });
   document.querySelectorAll('img[data-src]').forEach(function (el) { el.src = '../assets/' + lang + '/' + el.dataset.src; });
   document.querySelectorAll('a[data-href]').forEach(function (el) {
-    var file = lang === 'es' && el.dataset.esHref ? el.dataset.esHref : el.dataset.href;
-    el.href = '../assets/' + lang + '/' + file;
+    el.href = '../assets/' + lang + '/' + el.dataset.href;
   });
   document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
   document.querySelector('nav .brand').href = '../?lang=' + lang;
