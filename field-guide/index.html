@@ -421,8 +421,8 @@
         <p class="free-note" data-i="allFree">所有功能免费</p>
       </div>
       <div class="film">
-        <video controls playsinline preload="none" poster="/assets/zh/poster-v2.jpg?v=v2" data-src="film-solid-card-v1.mp4" data-nl-src="film-nl-zh-v1.mp4" data-poster="poster-v2.jpg?v=v2">
-          <source src="/assets/zh/film-solid-card-v1.mp4" type="video/mp4">
+        <video controls playsinline preload="none" poster="/assets/zh/poster-v2.jpg?v=v2" data-src="film-duo-unfold-v1.mp4" data-poster="poster-v2.jpg?v=v2">
+          <source src="/assets/zh/film-duo-unfold-v1.mp4" type="video/mp4">
         </video>
       </div>
     </div>
@@ -923,8 +923,7 @@
       el.src = '/assets/' + lang + '/' + el.dataset.src;
     });
     document.querySelectorAll('picture source[data-src]').forEach(function (el) { el.srcset = '/assets/' + lang + '/' + el.dataset.src; });
-    var film = lang === 'nl' ? video.dataset.nlSrc : video.dataset.src;
-    var src = '/assets/' + lang + '/' + film, source = video.querySelector('source');
+    var src = '/assets/' + lang + '/' + video.dataset.src, source = video.querySelector('source');
     if (source.getAttribute('src') !== src) {
       video.pause();
       source.src = src; video.load();

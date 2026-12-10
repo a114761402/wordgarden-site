@@ -110,7 +110,7 @@
       <img data-src="poster-v2.jpg" alt="">
       <div>
         <p data-i="filmP"></p>
-        <a data-href="film-solid-card-v1.mp4" data-nl-href="film-nl-zh-v1.mp4" download data-i="filmDl"></a>
+        <a data-href="film-duo-unfold-v1.mp4" download data-i="filmDl"></a>
       </div>
     </div>
   </section>
@@ -162,7 +162,7 @@ var T = {
     f5: '<strong>Less common language pairs.</strong> Eight directions between Chinese, English, Dutch, Swedish and Spanish, so a Chinese speaker can learn Dutch or Swedish directly.',
     f6: '<strong>Works offline.</strong> Offline dictionaries with 400,000+ entries and natural voices, so studying and look-up work without a connection.',
     f7: '<strong>Private by design.</strong> Free, no account, no ads. Head movement stays on the device. AI is optional and asks for consent for each use.',
-    filmH: 'Film', filmP: 'A short film about the app (1080p, about 1 minute 24 seconds).', filmDl: 'Download film (MP4)',
+    filmH: 'Film', filmP: 'A short film about the app (1080p, about 1 minute 31 seconds).', filmDl: 'Download film (MP4)',
     imgH: 'Images', dl: 'Download',
     aIcon: 'App icon', aNod: 'Answer by nodding', aWatch: 'Apple Watch', aAi: 'AI assistant (iPhone)', aMac: 'AI assistant (Mac)', aWidget: 'Mac notes widget', aStudy: 'Study card', aSafari: 'Look up words in Safari',
     contactH: 'Contact', privacy: 'Privacy policy',
@@ -186,7 +186,7 @@ var T = {
     f5: '<strong>少见的学习方向。</strong>中文、英语、荷兰语、瑞典语、西班牙语之间 8 个方向，比如直接用中文学荷兰语、学瑞典语。',
     f6: '<strong>离线可用。</strong>离线词典 40 多万词条，配自然语音，不联网也能背、也能查。',
     f7: '<strong>保护隐私。</strong>免费，不用注册，没有广告。头部动作只留在设备上。AI 是可选的，每种用途都先征得同意。',
-    filmH: '宣传片', filmP: 'App 介绍短片（1080p，约 1 分 24 秒）。', filmDl: '下载宣传片（MP4）',
+    filmH: '宣传片', filmP: 'App 介绍短片（1080p，约 1 分 31 秒）。', filmDl: '下载宣传片（MP4）',
     imgH: '图片', dl: '下载',
     aIcon: 'App 图标', aNod: '点头作答', aWatch: 'Apple Watch', aAi: 'AI 助手（iPhone）', aMac: 'AI 助手（Mac）', aWidget: 'Mac 笔记组件', aStudy: '学习卡', aSafari: 'Safari 里查词',
     contactH: '联系', privacy: '隐私政策',
@@ -210,7 +210,7 @@ var T = {
     f5: '<strong>Minder gangbare taalparen.</strong> Acht richtingen tussen Chinees, Engels, Nederlands, Zweeds en Spaans, zodat iemand die Chinees spreekt direct Nederlands of Zweeds kan leren.',
     f6: '<strong>Werkt offline.</strong> Offline woordenboeken met ruim 400.000 items en natuurlijke stemmen, dus leren en opzoeken werken zonder verbinding.',
     f7: '<strong>Privacy vanaf het begin.</strong> Gratis, geen account, geen advertenties. Hoofdbewegingen blijven op het apparaat. AI is optioneel en vraagt per doel om toestemming.',
-    filmH: 'Film', filmP: 'Een korte film over de app (1080p, ongeveer 1 minuut 24 seconden).', filmDl: 'Film downloaden (MP4)',
+    filmH: 'Film', filmP: 'Een korte film over de app (1080p, ongeveer 1 minuut 31 seconden).', filmDl: 'Film downloaden (MP4)',
     imgH: 'Afbeeldingen', dl: 'Downloaden',
     aIcon: 'App-icoon', aNod: 'Antwoorden met knikken', aWatch: 'Apple Watch', aAi: 'AI-assistent (iPhone)', aMac: 'AI-assistent (Mac)', aWidget: 'Notitiewidget op de Mac', aStudy: 'Leerkaart', aSafari: 'Woorden opzoeken in Safari',
     contactH: 'Contact', privacy: 'Privacyverklaring',
@@ -234,7 +234,7 @@ var T = {
     f5: '<strong>Combinaciones de idiomas poco habituales.</strong> Ocho direcciones entre chino, inglés, neerlandés, sueco y español; por ejemplo, un hablante de chino puede aprender neerlandés o sueco directamente.',
     f6: '<strong>Funciona sin conexión.</strong> Diccionarios sin conexión con más de 400.000 entradas y voces naturales, para estudiar y buscar sin internet.',
     f7: '<strong>Privacidad desde el diseño.</strong> Gratis, sin cuenta, sin anuncios. Los movimientos de la cabeza se quedan en el dispositivo. La IA es opcional y pide permiso para cada uso.',
-    filmH: 'Vídeo', filmP: 'Un vídeo corto sobre la app (1080p, aprox. 1 minuto 24 segundos).', filmDl: 'Descargar vídeo (MP4)',
+    filmH: 'Vídeo', filmP: 'Un vídeo corto sobre la app (1080p, aprox. 1 minuto 31 segundos).', filmDl: 'Descargar vídeo (MP4)',
     imgH: 'Imágenes', dl: 'Descargar',
     aIcon: 'Icono de la app', aNod: 'Responder asintiendo', aWatch: 'Apple Watch', aAi: 'Asistente de IA (iPhone)', aMac: 'Asistente de IA (Mac)', aWidget: 'Widget de notas en el Mac', aStudy: 'Tarjeta de estudio', aSafari: 'Buscar palabras en Safari',
     contactH: 'Contacto', privacy: 'Política de privacidad',
@@ -248,8 +248,7 @@ function setLang(lang) {
   document.querySelectorAll('[data-i]').forEach(function (el) { var v = t[el.dataset.i]; if (v != null) el.innerHTML = v; });
   document.querySelectorAll('img[data-src]').forEach(function (el) { el.src = '../assets/' + lang + '/' + el.dataset.src; });
   document.querySelectorAll('a[data-href]').forEach(function (el) {
-    var file = lang === 'nl' && el.dataset.nlHref ? el.dataset.nlHref : el.dataset.href;
-    el.href = '../assets/' + lang + '/' + file;
+    el.href = '../assets/' + lang + '/' + el.dataset.href;
   });
   document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
   document.querySelector('nav .brand').href = '../?lang=' + lang;
