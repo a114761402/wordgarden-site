@@ -246,13 +246,22 @@
 /* The first scene and its controls share a single, reserved layout. */
 .hero.scene-hero{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(24px,4vw,70px);align-items:center;text-align:left;width:min(1280px,100%);margin:auto;padding:clamp(36px,6vw,84px) clamp(20px,5vw,68px)}
 .scene-hero .hero-copy{display:block;margin:0;max-width:100%}.scene-hero h1{font-size:clamp(38px,4.35vw,64px);line-height:1.07;letter-spacing:-.043em;margin:0 0 16px}.scene-hero .lead{margin:0 0 24px;max-width:29em;font-size:clamp(16px,1.45vw,20px);line-height:1.45}.scene-hero .cta{justify-content:flex-start}.scene-hero .free-note{text-align:left}
-.gesture-scene{min-width:0;margin:0;scroll-margin-top:78px;border-radius:22px;overflow:hidden;background:#e6eee0;color:#163f31}
-.run-poster{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.83;background:radial-gradient(ellipse at 82% 30%,#edf0d9 2%,transparent 60%),linear-gradient(120deg,#cadccd,#e6eddc 75%)}
-.run-poster::before{content:"";position:absolute;inset:auto -12% -80% -12%;height:100%;border-radius:50%;background:#c1d9bf;transform:rotate(-9deg)}
-.run-poster img{position:absolute;right:-3%;bottom:-1%;width:61%;height:98%;object-fit:contain;object-position:bottom right}
-.run-card{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:43%;min-height:54%;padding:clamp(13px,1.8vw,23px);border-radius:16px;background:#fffef9;box-shadow:0 5px 16px #284d3515;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.run-card strong{font-size:clamp(25px,3.8vw,54px);line-height:1.12;letter-spacing:-.05em;overflow-wrap:anywhere}.run-card .term-meaning{font-size:clamp(14px,1.55vw,20px);color:#516459}.run-card .reaction{margin-top:8px;font-size:clamp(12px,1.2vw,15px);font-weight:650;color:#386143}
-.gesture-controls{display:flex;align-items:stretch;gap:8px;padding:10px;background:#f0f4eb}.scene-button{appearance:none;cursor:pointer;border:1px solid #b5c5b7;border-radius:12px;background:white;color:#1b4235;font:inherit;font-weight:600;line-height:1.2;padding:10px 15px;min-height:44px}.gesture-controls .scene-button{flex:1;font-size:clamp(14px,1.35vw,17px)}.gesture-controls .scene-button:first-child{background:#215a40;color:white;border-color:#215a40}.scene-button:focus-visible,.scene-link:focus-visible{outline:3px solid #276b9a;outline-offset:2px}.scene-button:hover{filter:brightness(.96)}
+.scene-button{appearance:none;cursor:pointer;border:1px solid #b5c5b7;border-radius:12px;background:white;color:#1b4235;font:inherit;font-weight:600;line-height:1.2;padding:10px 15px;min-height:44px}
+.scene-button:focus-visible,.scene-link:focus-visible{outline:3px solid #276b9a;outline-offset:3px}.scene-button:hover{filter:brightness(.96)}
+.gesture-scene{min-width:0;margin:0;scroll-margin-top:78px;border:1px solid #cfddd4;border-radius:22px;background:#eaf1ec;color:#183d31;padding:clamp(10px,1.7vw,22px)}
+.run-card{border:1px solid #dfe5dc;border-radius:14px;background:#fffef9;padding:clamp(14px,2vw,24px);margin-bottom:10px}
+.gesture-progress{display:flex;justify-content:space-between;align-items:center;color:#476355;font-size:.84rem;font-weight:650}
+.run-word{margin:.5rem 0 .24rem;line-height:1.18}
+.run-word strong{font-size:clamp(25px,3vw,40px);font-weight:680;letter-spacing:-.035em;overflow-wrap:anywhere}
+.run-word .term-meaning{display:inline-block;margin-inline-start:.6rem;color:#486153;font-size:clamp(15px,1.6vw,20px)}
+.run-word .term-meaning:empty{display:none}.reaction{color:#486153;font-size:.92rem;line-height:1.45}
+.gesture-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gesture-choice{display:grid;align-content:start;grid-template-rows:auto 1fr;align-items:center;min-width:0;overflow:hidden;padding:0;border-color:#c4d2cc;background:#fff;color:#245840}
+.gesture-choice .gesture-art{display:block;width:100%;aspect-ratio:694/600;overflow:hidden;background:#d7e6f0}
+.gesture-art img{display:block;width:100%;height:auto}.gesture-choice .gesture-label{display:block;padding:9px 5px;font-size:clamp(.86rem,1.2vw,1.05rem);line-height:1.25}
+#run-shake{color:#853c35}.gesture-scene[data-last-gesture="nod"] #run-nod{border-color:#367752;box-shadow:0 0 0 1px #367752}.gesture-scene[data-last-gesture="shake"] #run-shake{border-color:#ac554b;box-shadow:0 0 0 1px #ac554b}
+.gesture-choice:disabled{cursor:default;filter:none}
+#gesture-reset{margin-top:.7rem}.gesture-scene [hidden]{display:none}
 .device-family{margin:0 auto 32px;width:min(100%,760px)}.device-family img{width:100%;height:auto;display:block}
 #floating-window.scene-feature,#chat-words.scene-feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,5vw,72px);scroll-margin-top:78px}
 .scene-feature h2{margin:0;font-size:clamp(27px,3vw,44px);line-height:1.12;letter-spacing:-.035em}.scene-feature .eyebrow{margin-bottom:10px}
@@ -278,7 +287,7 @@
 .chat-demo .chat-feedback { margin: 10px 0 0; font-size: .9rem; color: #38533f; }
 .chat-demo .chat-feedback:empty { margin: 0; }
 @media(min-width:701px){.chat-words-section{padding:42px 0}.scene-hero .hero-copy .btn-ghost{font-size:15px}}
-@media(max-width:700px){.hero.scene-hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:27px 20px 30px}.scene-hero .hero-copy{display:contents}.scene-hero h1{order:1;font-size:clamp(35px,8.5vw,46px);margin:0 0 10px}.scene-hero .lead{order:2;margin:0 0 16px;font-size:16px}.gesture-scene{order:3;margin-bottom:17px;border-radius:16px}.run-poster{aspect-ratio:1.68}.run-card{border-radius:12px}.scene-hero .cta{order:4}.scene-hero .free-note{order:5;margin:10px 0 0}.device-family{max-width:300px}#floating-window.scene-feature,#chat-words.scene-feature{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.chat-words-section{padding:28px 0}.reading-stage{min-height:210px}.chat-demo,.float-demo{padding:13px}.scene-hero h1 br{display:none}}
+@media(max-width:700px){.hero.scene-hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:27px 20px 30px}.scene-hero .hero-copy{display:contents}.scene-hero h1{order:1;font-size:clamp(35px,8.5vw,46px);margin:0 0 10px}.scene-hero .lead{order:2;margin:0 0 16px;font-size:16px}.gesture-scene{order:3;margin-bottom:17px;border-radius:16px}.scene-hero .cta{order:4}.scene-hero .free-note{order:5;margin:10px 0 0}.device-family{max-width:300px}#floating-window.scene-feature,#chat-words.scene-feature{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.chat-words-section{padding:28px 0}.reading-stage{min-height:210px}.chat-demo,.float-demo{padding:13px}.scene-hero h1 br{display:none}}
 
 .film-first { padding-block: clamp(12px, 2vw, 24px); scroll-margin-top: 72px; }
 .film-first .wrap { max-width: 960px; gap: 8px; }
@@ -321,7 +330,7 @@
   <div class="hero-copy">
   
   <h1 id="gesture-title" data-i="sceneTitle">边走边背，点头就答。</h1>
-  <p class="lead" data-i="sceneLead">戴上支持头部追踪的 AirPods。</p>
+  <p class="lead" data-i="sceneLead">戴上支持头部追踪的 AirPods 听单词。记得就点头，想不起就摇头，稍后再练。</p>
   <div class="cta">
     <a class="btn btn-store store-link" href="https://apps.apple.com/app/id6821732641">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.73c.02 2.4 2.1 3.2 2.13 3.2-.02.06-.33 1.14-1.1 2.26-.66.97-1.35 1.94-2.43 1.96-1.06.02-1.4-.63-2.62-.63-1.21 0-1.6.61-2.6.65-1.05.04-1.84-1.05-2.51-2.02-1.37-1.97-2.41-5.58-1.01-8.01.7-1.21 1.94-1.97 3.28-1.99 1.03-.02 2 .69 2.62.69.63 0 1.81-.86 3.05-.73.52.02 1.98.21 2.92 1.58-.08.05-1.74 1.02-1.73 3.04ZM14.36 5.1c.55-.67.93-1.6.82-2.53-.8.03-1.77.53-2.34 1.2-.51.59-.96 1.54-.84 2.45.89.07 1.81-.45 2.36-1.12Z"/></svg>
@@ -333,12 +342,23 @@
 
   </div>
   <figure class="gesture-scene" id="airpods" aria-labelledby="gesture-title">
-    <div class="run-poster"><img src="/field-guide/scenes/airpods-runner.webp" width="840" height="810" srcset="/field-guide/scenes/airpods-runner-480.webp 480w, /field-guide/scenes/airpods-runner.webp 840w" sizes="(max-width: 700px) 57vw, 35vw" fetchpriority="high" alt="">
-      <div class="run-card" aria-live="polite" aria-atomic="true"><strong id="run-term" lang="en">garden</strong><span class="term-meaning" id="run-meaning">花园</span><span class="reaction" id="run-reaction">点按体验</span></div>
+    <div class="run-card">
+      <div class="gesture-progress"><span data-i="wordReview">单词复习</span><span id="gesture-count">0 / 3</span></div>
+      <div id="run-status" aria-live="polite" aria-atomic="true">
+        <p class="run-word"><strong id="run-term" lang="en">garden</strong><span class="term-meaning" id="run-meaning">花园</span></p>
+        <span class="reaction" id="run-reaction">点一下下方手势，试着回答。</span>
+      </div>
+      <button type="button" class="scene-button" id="gesture-reset" hidden>再来一轮</button>
     </div>
     <div class="gesture-controls">
-      <button type="button" class="scene-button" id="run-nod"><span aria-hidden="true">↕</span> <span data-i="tryNod">点头 · 记得</span></button>
-      <button type="button" class="scene-button" id="run-shake"><span aria-hidden="true">↔</span> <span data-i="tryShake">摇头 · 想不起</span></button>
+      <button type="button" class="scene-button gesture-choice" id="run-nod" aria-controls="run-status">
+        <span class="gesture-art"><img data-src="airpods-gesture-nod-v2.webp" src="/assets/zh/airpods-gesture-nod-v2.webp" width="694" height="690" alt="" decoding="async"></span>
+        <span class="gesture-label" data-i="tryNod">点头 · 记得</span>
+      </button>
+      <button type="button" class="scene-button gesture-choice" id="run-shake" aria-controls="run-status">
+        <span class="gesture-art"><img data-src="airpods-gesture-shake-v2.webp" src="/assets/zh/airpods-gesture-shake-v2.webp" width="694" height="690" alt="" decoding="async"></span>
+        <span class="gesture-label" data-i="tryShake">摇头 · 想不起</span>
+      </button>
     </div>
   </figure>
 </header>
@@ -637,9 +657,6 @@
   Object.assign(T.en,{"heroAlt": "Word Garden showing the same study card on MacBook Pro, iPad Pro, iPhone and Apple Watch.", "heroArtNote": "Device illustration."});
   Object.assign(T.nl,{"heroAlt": "Word Garden met dezelfde leerkaart op MacBook Pro, iPad Pro, iPhone en Apple Watch.", "heroArtNote": "Apparaatillustratie."});
   Object.assign(T.es,{"heroAlt": "Word Garden con la misma tarjeta de estudio en MacBook Pro, iPad Pro, iPhone y Apple Watch.", "heroArtNote": "Ilustración de los dispositivos."});
-  Object.assign(T.en,{"runningStillAlt": "From the promotional film: a runner wearing AirPods listens to words on a treadmill, next to an “I know it” study card.", "runningStillCaption": "Hands-free practice on a run"});
-  Object.assign(T.nl,{"runningStillAlt": "Beeld uit de promotiefilm: iemand met AirPods luistert op de loopband naar woorden, naast een woordkaart met ‘Ken ik’.", "runningStillCaption": "Handsfree oefenen tijdens het hardlopen"});
-  Object.assign(T.es,{"runningStillAlt": "Imagen del vídeo promocional: una persona con AirPods escucha palabras en la cinta, junto a una tarjeta «Lo sé».", "runningStillCaption": "Repasa mientras corres"});
   var HTML_LANG = { zh: 'zh-Hans', en: 'en', nl: 'nl', es: 'es' };
   Object.assign(T.en,{"chatConceptTag": "Conversation illustration", "chatConceptPrompt": "Teach me a natural Dutch sentence.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Key word", "chatWord": "gezellig", "chatWordMeaning": "cosy and sociable", "chatSentenceLabel": "Key sentence", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "I’m going out to clear my head."});
   Object.assign(T.nl,{"chatConceptTag": "Gespreksillustratie", "chatConceptPrompt": "Leer me een natuurlijke Chinese zin.", "chatConceptAnswer": "<mark>开心</mark> · blij.<br><mark>今天我很开心。</mark>", "chatWordLabel": "Belangrijk woord", "chatWord": "开心", "chatWordMeaning": "blij", "chatSentenceLabel": "Belangrijke zin", "chatSentence": "今天我很开心。", "chatSentenceMeaning": "Vandaag ben ik heel blij."});
@@ -660,7 +677,7 @@
   Object.assign(T.nl, {"correctionLabel": "Zinscorrectie", "localFirst": "Eerst op je apparaat, als het dit ondersteunt", "cloudWhen": "Zo nodig, met jouw toestemming", "cloudSentence": "Kan je apparaat de zin niet verbeteren en sta je cloudantwoorden toe? Dan kan Word Garden de zin via internet naar Anthropic sturen.", "editedSentence": "Gisteren <del>loop</del> <ins>liep</ins> ik naar huis.", "readCorrection": "Vervang “loop” door “liep”. Gisteren liep ik naar huis."});
   Object.assign(T.es, {"correctionLabel": "Corrección de frases", "localFirst": "Primero en dispositivos compatibles", "cloudWhen": "Si hace falta, con tu permiso", "cloudSentence": "Si tu dispositivo no puede corregir la frase y permites las respuestas en la nube, Word Garden puede enviarla a Anthropic. Requiere internet.", "editedSentence": "Ayer <del>salgo</del> <ins>salí</ins> a caminar.", "readCorrection": "Cambia «salgo» por «salí». Ayer salí a caminar."});
   var availableImages = ["mac-home.png", "ipad-home.png", "ai-mac.jpg", "ai-phone.png", "card-got.png", "carplay.png", "home.png", "icon.png", "listen.png", "nod.png", "poster-v2.jpg?v=v2", "quick.png", "safari.png", "study-thin-v15.png", "watch.png", "widget-medium.png", "widget-small.png"];
-  availableImages = availableImages.concat(["running-film-still-v3-1920.webp", "family-desktop-v1.webp", "family-mobile-v1.webp", "iphone-study-v1.webp", "iphone-listen-v1.webp", "iphone-lookup-v1.webp", "iphone-ai-chat-v1.webp", "mac-ai-chat-v1.webp", "ipad-study-v1.webp", "watch-study-v1.webp", "airpods-gesture-nod-v2.webp", "airpods-gesture-shake-v2.webp"]).concat(["iphone-feature-study-thin-v1.png", "iphone-feature-listen-thin-v1.png", "iphone-feature-lookup-thin-v1.png", "iphone-feature-ai-thin-v1.png"]).concat(["notes-widget-preview-v19.webp"]).concat(["mac-widget-trio-desktop-v2.webp", "mac-widget-trio-mobile-v2.webp", "widget-mac-v16.webp", "widget-iphone-v16.webp", "widget-ipad-v16.webp"]).concat(["mac-study-detail-v14.webp","mac-home-detail-v14.webp", "ipad-study-detail-v14.webp", "ipad-safari-detail-v14.webp", "mac-widget-detail-v14.webp", "mac-ai-detail-v14.webp", "mac-ai-focus-v14.webp"]);
+  availableImages = availableImages.concat(["family-desktop-v1.webp", "family-mobile-v1.webp", "iphone-study-v1.webp", "iphone-listen-v1.webp", "iphone-lookup-v1.webp", "iphone-ai-chat-v1.webp", "mac-ai-chat-v1.webp", "ipad-study-v1.webp", "watch-study-v1.webp", "airpods-gesture-nod-v2.webp", "airpods-gesture-shake-v2.webp"]).concat(["iphone-feature-study-thin-v1.png", "iphone-feature-listen-thin-v1.png", "iphone-feature-lookup-thin-v1.png", "iphone-feature-ai-thin-v1.png"]).concat(["notes-widget-preview-v19.webp"]).concat(["mac-widget-trio-desktop-v2.webp", "mac-widget-trio-mobile-v2.webp", "widget-mac-v16.webp", "widget-iphone-v16.webp", "widget-ipad-v16.webp"]).concat(["mac-study-detail-v14.webp","mac-home-detail-v14.webp", "ipad-study-detail-v14.webp", "ipad-safari-detail-v14.webp", "mac-widget-detail-v14.webp", "mac-ai-detail-v14.webp", "mac-ai-focus-v14.webp"]);
   availableImages = availableImages.concat(["mac-widget-study-v3.webp", "mac-widget-lookup-v3.webp", "mac-widget-notes-v3.webp"]);
   var video = document.querySelector('video');
 
@@ -670,53 +687,76 @@
     es: { language: 'nl', words: [['tuin', 'jardín'], ['blad', 'hoja'], ['bloem', 'flor']] },
     zh: { language: 'en', words: [['garden', '花园'], ['leaf', '叶子'], ['flower', '花']] }
   };
-  var demoLang, remainingWords, repeatWords;
-  var practiceTerm = document.getElementById('practice-term');
-  var practiceActions = document.getElementById('practice-actions');
-  var restartButton = document.getElementById('practice-reset');
+  var demoLang;
   var saveButton = document.getElementById('dictionary-save');
 
-  function showPracticeWord() {
-    var deck = decks[demoLang];
-    var next = remainingWords[0];
-    var waiting = repeatWords.length > 0;
-    document.getElementById('practice-count').textContent =
-      (deck.words.length - remainingWords.length - repeatWords.length) + ' / ' + deck.words.length;
-    practiceTerm.lang = next ? deck.language : HTML_LANG[demoLang];
-    practiceTerm.textContent = next ? next[0] : (waiting ? T[demoLang].repeatRound : T[demoLang].reviewComplete);
-    document.getElementById('practice-meaning').textContent = next ? next[1] : '';
-    practiceActions.hidden = !next;
-    restartButton.hidden = !!next;
-    restartButton.textContent = waiting ? T[demoLang].againWord : T[demoLang].restart;
-  }
-  function resetPractice() {
-    repeatWords = [];
-    remainingWords = decks[demoLang].words.slice();
-    showPracticeWord();
-  }
   function setSaved(saved) {
     saveButton.setAttribute('aria-pressed', String(saved));
     saveButton.firstElementChild.textContent = saved ? '★' : '☆';
     saveButton.lastElementChild.textContent = saved ? T[demoLang].savedWord : T[demoLang].saveWord;
   }
-  practiceActions.addEventListener('click', function (event) {
-    var button = event.target.closest('button');
-    if (!button || !remainingWords.length) return;
-    var word = remainingWords.shift();
-    if (button.id === 'practice-again') repeatWords.push(word);
-    showPracticeWord();
-    if (!remainingWords.length) restartButton.focus();
-  });
-  restartButton.addEventListener('click', function () {
-    if (repeatWords.length) {
-      remainingWords = repeatWords;
-      repeatWords = [];
-      showPracticeWord();
-    } else {
-      resetPractice();
+
+  function setupReview(container, gesture) {
+    var word = container.querySelector(gesture ? '#run-term' : '#practice-term');
+    var meaning = container.querySelector(gesture ? '#run-meaning' : '#practice-meaning');
+    var count = container.querySelector(gesture ? '#gesture-count' : '#practice-count');
+    var again = container.querySelector(gesture ? '#run-shake' : '#practice-again');
+    var known = container.querySelector(gesture ? '#run-nod' : '#practice-known');
+    var restart = container.querySelector(gesture ? '#gesture-reset' : '#practice-reset');
+    var feedback = container.querySelector('#run-reaction');
+    var actions = container.querySelector('#practice-actions');
+    var remaining, missed;
+
+    function display() {
+      var deck = decks[demoLang];
+      var next = remaining[0];
+      var learned = deck.words.length - remaining.length - missed.length;
+      count.textContent = learned + ' / ' + deck.words.length;
+      word.lang = next ? deck.language : HTML_LANG[demoLang];
+      word.textContent = next ? next[0] : (missed.length ? T[demoLang].repeatRound : T[demoLang].reviewComplete);
+      meaning.textContent = next ? next[1] : '';
+      known.disabled = again.disabled = !next;
+      if (actions) actions.hidden = !next;
+      restart.hidden = !!next;
+      restart.textContent = missed.length ? T[demoLang].againWord : T[demoLang].restart;
     }
-    document.getElementById('practice-again').focus();
-  });
+
+    function start(words) {
+      remaining = words.slice();
+      missed = [];
+      if (feedback) {
+        delete container.dataset.lastGesture;
+        feedback.textContent = T[demoLang].tapHint;
+      }
+      display();
+    }
+
+    function answer(remembered) {
+      if (!remaining.length) return;
+      var previous = remaining.shift();
+      if (!remembered) missed.push(previous);
+      if (feedback) {
+        container.dataset.lastGesture = remembered ? 'nod' : 'shake';
+        var term = document.createElement('span');
+        term.lang = decks[demoLang].language;
+        term.textContent = previous[0];
+        feedback.replaceChildren(term, ' · ' + (remembered ? T[demoLang].yes : T[demoLang].no));
+      }
+      display();
+      if (!remaining.length) restart.focus();
+    }
+
+    known.addEventListener('click', function () { answer(true); });
+    again.addEventListener('click', function () { answer(false); });
+    restart.addEventListener('click', function () {
+      start(missed.length ? missed : decks[demoLang].words);
+      (gesture ? known : again).focus();
+    });
+    return function () { start(decks[demoLang].words); };
+  }
+
+  var resetGestures = setupReview(document.getElementById('airpods'), true);
+  var resetPractice = setupReview(document.getElementById('widgets'), false);
   saveButton.addEventListener('click', function () {
     setSaved(saveButton.getAttribute('aria-pressed') !== 'true');
   });
@@ -726,40 +766,24 @@
   Object.assign(T.es, {safariCaptureCaption:'iPad · Consulta en Safari',safariCaptureAlt:'Una palabra seleccionada y su definición en Safari en el iPad.'});
   Object.assign(T.nl, {safariCaptureCaption:'iPad · Opzoeken in Safari',safariCaptureAlt:'Een geselecteerd woord en de betekenis ervan in Safari op de iPad.'});
   var scenes = {
-    zh: {phoneGalleryTitle:'iPhone 上的四种用法',sceneTitle:'边走边背，点头就答。', sceneLead:'戴上支持头部追踪的 AirPods。',tapHint:'点按体验',tryNod:'点头 · 记得',tryShake:'摇头 · 想不起',yes:'记得',no:'还没记住',floatHeading:'切到别的 App，词卡还在。',viewChoice:'切换演示画面',viewCard:'词卡',viewReading:'阅读',walkTitle:'周末散步',walkLine:'沿着小路往前走，花园就在拐角处。',chatHeading:'把聊到的词和句子留给下次复习。', chatLead:'在对话里说出想收藏的词和句子，再打开单词花园同步。', chatAvailability:'直连目前仅限私测，正在等待两个平台的目录审核。',
+    zh: {phoneGalleryTitle:'iPhone 上的四种用法',sceneTitle:'边走边背，点头就答。', sceneLead:'戴上支持头部追踪的 AirPods 听单词。记得就点头，想不起就摇头，稍后再练。',tapHint:'点一下下方手势，试着回答。',tryNod:'点头 · 记得',tryShake:'摇头 · 想不起',yes:'已记住',no:'本轮结束后再练',floatHeading:'切到别的 App，词卡还在。',viewChoice:'切换演示画面',viewCard:'词卡',viewReading:'阅读',walkTitle:'周末散步',walkLine:'沿着小路往前走，花园就在拐角处。',chatHeading:'把聊到的词和句子留给下次复习。', chatLead:'在对话里说出想收藏的词和句子，再打开单词花园同步。', chatAvailability:'直连目前仅限私测，正在等待两个平台的目录审核。',
       chatExample:'对话示例', trySave:'收藏这个词和整句', undoSave:'撤销示例收藏', chatInbox:'单词花园 · 示例收件箱', chatSync:'在 App 中同步', chatWordBook:'生词本', chatSentenceBook:'生句本', chatSaved:'示例收件箱已收到一个词和一句话。', chatSynced:'同步完成，可在生词本和生句本里复习。',
       phrase:['We took a ','detour',' through the garden.'], meaning:'绕路', sentenceMeaning:'我们绕道穿过了花园。', studyLanguage:'en'},
-    en: {phoneGalleryTitle:'Four ways to use your iPhone',sceneTitle:'Take a walk. Nod to answer.',sceneLead:'Listen to words on AirPods with head tracking.',tapHint:'Tap to try',tryNod:'Nod · I know it',tryShake:'Shake · Not yet',yes:'I know it',no:'Not yet',floatHeading:'Switch apps. Keep your word in view.',viewChoice:'Switch demo view',viewCard:'Word card',viewReading:'Reading',walkTitle:'The weekend walk',walkLine:'Follow the little path. The garden is just around the corner.',chatHeading:'Keep a word and the sentence it came from.', chatLead:'In your chat, ask to save both. Then open Word Garden and sync them to your study books.', chatAvailability:'Direct connections are in private testing. Both directory listings are under review.',
+    en: {phoneGalleryTitle:'Four ways to use your iPhone',sceneTitle:'Take a walk. Nod to answer.',sceneLead:'Listen on AirPods with head tracking. Nod when you know a word, or shake your head to practise it again.',tapHint:'Choose a gesture below to try it.',tryNod:'Nod · I know it',tryShake:'Shake · Not yet',yes:'Remembered',no:'Saved for another try',floatHeading:'Switch apps. Keep your word in view.',viewChoice:'Switch demo view',viewCard:'Word card',viewReading:'Reading',walkTitle:'The weekend walk',walkLine:'Follow the little path. The garden is just around the corner.',chatHeading:'Keep a word and the sentence it came from.', chatLead:'In your chat, ask to save both. Then open Word Garden and sync them to your study books.', chatAvailability:'Direct connections are in private testing. Both directory listings are under review.',
       chatExample:'Example conversation', trySave:'Save this word and sentence', undoSave:'Undo example save', chatInbox:'Word Garden · Sample inbox', chatSync:'Sync in the app', chatWordBook:'My notebook', chatSentenceBook:'My sentences', chatSaved:'The sample inbox received one word and one sentence.', chatSynced:'Synced to your word and sentence notebooks.',
       phrase:['We nemen een ','omweg',' door de tuin.'], meaning:'detour', sentenceMeaning:'We’re taking a detour through the garden.', studyLanguage:'nl'},
-    nl: {phoneGalleryTitle:'Vier manieren om te leren op je iPhone',sceneTitle:'Wandel en leer. Knik als je het weet.',sceneLead:'Luister naar woorden met AirPods die hoofdtracking ondersteunen.',tapHint:'Tik om te proberen',tryNod:'Knik · Ken ik',tryShake:'Schud · Nog niet',yes:'Ken ik',no:'Nog niet',floatHeading:'Wissel van app. Houd je woord in beeld.',viewChoice:'Wissel van voorbeeld',viewCard:'Woordkaart',viewReading:'Lezen',walkTitle:'Een weekendwandeling',walkLine:'Volg het smalle pad. De tuin ligt net om de hoek.',chatHeading:'Bewaar een woord én de zin waarin het staat.', chatLead:'Vraag in je chat om beide te bewaren. Open daarna Word Garden en synchroniseer je woorden en zinnen.', chatAvailability:'De directe koppelingen worden privé getest. Beide platforms beoordelen de aanvraag voor hun catalogus.',
+    nl: {phoneGalleryTitle:'Vier manieren om te leren op je iPhone',sceneTitle:'Wandel en leer. Knik als je het weet.',sceneLead:'Luister met AirPods die hoofdtracking ondersteunen. Knik als je het woord kent. Schud je hoofd om het later te herhalen.',tapHint:'Kies hieronder een gebaar om te oefenen.',tryNod:'Knik · Ken ik',tryShake:'Schud · Nog niet',yes:'Geleerd',no:'Straks nog eens oefenen',floatHeading:'Wissel van app. Houd je woord in beeld.',viewChoice:'Wissel van voorbeeld',viewCard:'Woordkaart',viewReading:'Lezen',walkTitle:'Een weekendwandeling',walkLine:'Volg het smalle pad. De tuin ligt net om de hoek.',chatHeading:'Bewaar een woord én de zin waarin het staat.', chatLead:'Vraag in je chat om beide te bewaren. Open daarna Word Garden en synchroniseer je woorden en zinnen.', chatAvailability:'De directe koppelingen worden privé getest. Beide platforms beoordelen de aanvraag voor hun catalogus.',
       chatExample:'Voorbeeldgesprek', trySave:'Bewaar dit woord en deze zin', undoSave:'Voorbeeld ongedaan maken', chatInbox:'Word Garden · Voorbeeldinbox', chatSync:'Synchroniseer in de app', chatWordBook:'Mijn woordenschrift', chatSentenceBook:'Mijn zinnen', chatSaved:'De voorbeeldinbox heeft één woord en één zin ontvangen.', chatSynced:'Het woord en de zin staan nu in je boekjes.',
       phrase:['我们','绕路','去了花园。'], meaning:'een omweg maken', sentenceMeaning:'We zijn met een omweg naar de tuin gegaan.', studyLanguage:'zh-Hans'},
-    es: {phoneGalleryTitle:'Cuatro formas de aprender en el iPhone',sceneTitle:'Sal a caminar. Responde con un gesto.',sceneLead:'Escucha palabras con AirPods compatibles con el seguimiento de la cabeza.',tapHint:'Toca para probar',tryNod:'Asiente · La sé',tryShake:'Niega · Todavía no',yes:'La sé',no:'Todavía no',floatHeading:'Cambia de app sin perder la palabra.',viewChoice:'Cambiar la vista de ejemplo',viewCard:'Tarjeta',viewReading:'Lectura',walkTitle:'Un paseo de fin de semana',walkLine:'Sigue el sendero. El jardín está justo a la vuelta de la esquina.',chatHeading:'Guarda una palabra junto con su frase.', chatLead:'Pide en el chat que se guarden las dos. Después, abre Word Garden y sincronízalas con tus cuadernos.', chatAvailability:'Las conexiones directas están en pruebas privadas. Ambas plataformas están revisando su inclusión en sus catálogos.',
+    es: {phoneGalleryTitle:'Cuatro formas de aprender en el iPhone',sceneTitle:'Sal a caminar. Responde con un gesto.',sceneLead:'Escucha con AirPods que detectan los movimientos de la cabeza. Asiente si sabes la palabra o niega para repasarla después.',tapHint:'Elige uno de los gestos para probarlo.',tryNod:'Asiente · La sé',tryShake:'Niega · Todavía no',yes:'Aprendida',no:'Para repasar al final',floatHeading:'Cambia de app sin perder la palabra.',viewChoice:'Cambiar la vista de ejemplo',viewCard:'Tarjeta',viewReading:'Lectura',walkTitle:'Un paseo de fin de semana',walkLine:'Sigue el sendero. El jardín está justo a la vuelta de la esquina.',chatHeading:'Guarda una palabra junto con su frase.', chatLead:'Pide en el chat que se guarden las dos. Después, abre Word Garden y sincronízalas con tus cuadernos.', chatAvailability:'Las conexiones directas están en pruebas privadas. Ambas plataformas están revisando su inclusión en sus catálogos.',
       chatExample:'Conversación de ejemplo', trySave:'Guardar esta palabra y su frase', undoSave:'Deshacer el guardado', chatInbox:'Word Garden · Bandeja de ejemplo', chatSync:'Sincronizar en la app', chatWordBook:'Mi cuaderno', chatSentenceBook:'Mis frases', chatSaved:'La bandeja de ejemplo ha recibido una palabra y una frase.', chatSynced:'La palabra y la frase ya están en tus cuadernos.',
       phrase:['We nemen een ','omweg',' door de tuin.'], meaning:'rodeo', sentenceMeaning:'Damos un rodeo por el jardín.', studyLanguage:'nl'}
   };
   Object.keys(scenes).forEach(function (lang) { Object.assign(T[lang],scenes[lang]); });
-  var runIndex = 0;
   var floatWord = document.getElementById('float-word');
   var readPane = document.getElementById('reading-sheet');
   var inbox = document.querySelector('.inbox-example');
   var chatButton = document.getElementById('chat-save');
-  function showRunCard(lang,feedback) {
-    var deck=decks[lang],word=deck.words[runIndex],term=document.getElementById('run-term');
-    term.lang=deck.language;term.textContent=word[0];
-    document.getElementById('run-meaning').textContent=word[1];
-    document.getElementById('run-reaction').textContent=feedback||scenes[lang].tapHint;
-  }
-  function answerRun(known) {
-    var deck=decks[demoLang],word=deck.words[runIndex][0];
-    runIndex=(runIndex+1)%deck.words.length;
-    var card=document.querySelector('.run-card');
-    if(card.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-      card.animate([{opacity:.55,transform:'translateY(calc(-50% + 5px))'},{opacity:1,transform:'translateY(-50%)'}],{duration:230,easing:'ease-out'});
-    }
-    showRunCard(demoLang,(known?'✓ ':'↻ ')+word+' · '+(known?scenes[demoLang].yes:scenes[demoLang].no));
-  }
   function switchView(reading,animate) {
     var previous=animate?floatWord.getBoundingClientRect():null;
     readPane.hidden=!reading;floatWord.className=reading?'floating-word':'full-word';
@@ -786,7 +810,7 @@
   }
   function resetScenes(lang) {
     var deck=decks[lang],scene=scenes[lang],phrase=scene.phrase;
-    runIndex=0;showRunCard(lang,'');switchView(true);
+    switchView(true);
     document.querySelector('.scene-switch').setAttribute('aria-label',scene.viewChoice);
     floatWord.firstElementChild.textContent=deck.words[0][0];floatWord.firstElementChild.lang=deck.language;
     floatWord.lastElementChild.textContent=deck.words[0][1];
@@ -798,8 +822,6 @@
     document.getElementById('inbox-line-meaning').textContent=scene.sentenceMeaning;
     showChatStage(lang, 'chat');
   }
-  document.getElementById('run-nod').addEventListener('click',function(){answerRun(true);});
-  document.getElementById('run-shake').addEventListener('click',function(){answerRun(false);});
   document.getElementById('view-reading').addEventListener('click',function(){switchView(true,true);});
   document.getElementById('view-card').addEventListener('click',function(){switchView(false,true);});
   chatButton.addEventListener('click', function () {
@@ -852,6 +874,7 @@
     demoLang = lang;
     resetScenes(lang);
     resetPractice();
+    resetGestures();
     document.querySelector('.dictionary-demo').open = true;
     document.getElementById('lookup-sentence').lang = decks[lang].language;
     var dictionaryWord = document.getElementById('dictionary-word');
