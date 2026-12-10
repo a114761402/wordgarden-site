@@ -286,7 +286,7 @@
 .site-header .store-link:hover { background: #353537; }
 
 .film-first { padding-block: clamp(24px, 3.5vw, 52px); }
-.film-first .wrap { gap: 22px; }
+.film-first .wrap { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .film-first .film-intro { text-align: center; }
 .film-first h1 {
   margin: 0;
@@ -354,11 +354,6 @@
     width: min(100%, 1200px);
     max-width: none;
   }
-  .film-first .wrap {
-    grid-template-columns: minmax(0, .85fr) minmax(0, 2.6fr);
-    gap: clamp(28px, 4vw, 64px);
-  }
-  .film-first .film-intro { text-align: start; }
 }
 @media (min-width: 701px) and (max-width: 900px) {
   .phone-gallery .phone-track {
@@ -438,8 +433,8 @@
     <figure class="device-family">
       <div class="lineup-artwork">
         <picture>
-          <source media="(min-width:701px)" srcset="/assets/ecosystem-eight-frames-desktop-1200.webp 1200w, /assets/ecosystem-eight-frames-desktop-2400.webp 2400w" sizes="(max-width:1200px) calc(100vw - 48px), 1152px" width="2400" height="1100">
-          <img src="/assets/ecosystem-eight-frames-mobile-800.webp" srcset="/assets/ecosystem-eight-frames-mobile-800.webp 800w, /assets/ecosystem-eight-frames-mobile-1600.webp 1600w" sizes="(max-width:508px) calc(100vw - 48px), 460px" width="1600" height="1800" data-alt-i="heroAlt" alt="单词花园八设备合照，包含 iPad Pro、MacBook Pro、iPhone、展开的 iPhone Duo、两款 Apple Watch、AirPods 和 CarPlay。" decoding="async">
+          <source media="(min-width:701px)" srcset="/assets/ecosystem-eight-mbp-desktop-1200.webp 1200w, /assets/ecosystem-eight-mbp-desktop-2400.webp 2400w" sizes="(max-width:1200px) calc(100vw - 48px), 1152px" width="2400" height="1100">
+          <img src="/assets/ecosystem-eight-mbp-mobile-800.webp" srcset="/assets/ecosystem-eight-mbp-mobile-800.webp 800w, /assets/ecosystem-eight-mbp-mobile-1600.webp 1600w" sizes="(max-width:508px) calc(100vw - 48px), 460px" width="1600" height="1800" data-alt-i="heroAlt" alt="单词花园八设备合照，包含 iPad Pro、MacBook Pro、iPhone、展开的 iPhone Duo、两款 Apple Watch、AirPods 和 CarPlay。" decoding="async">
         </picture>
         <span class="lineup-carplay-bezel" aria-hidden="true"></span>
       </div>
@@ -752,6 +747,12 @@
   availableImages = availableImages.concat(["iphone-study-v1.webp", "iphone-listen-v1.webp", "iphone-lookup-v1.webp", "iphone-ai-chat-v1.webp", "mac-ai-chat-v1.webp", "ipad-study-v1.webp", "watch-study-v1.webp"]).concat(["iphone-feature-study-thin-v1.png", "iphone-feature-listen-thin-v1.png", "iphone-feature-lookup-thin-v1.png", "iphone-feature-ai-thin-v1.png"]).concat(["notes-widget-preview-v19.webp"]).concat(["mac-widget-trio-desktop-v2.webp", "mac-widget-trio-mobile-v2.webp", "widget-mac-v16.webp", "widget-iphone-v16.webp", "widget-ipad-v16.webp"]).concat(["mac-study-detail-v14.webp","mac-home-detail-v14.webp", "ipad-study-detail-v14.webp", "ipad-safari-detail-v14.webp", "mac-widget-detail-v14.webp", "mac-ai-detail-v14.webp", "mac-ai-focus-v14.webp"]);
   availableImages = availableImages.concat(["mac-widget-study-v3.webp", "mac-widget-lookup-v3.webp", "mac-widget-notes-v3.webp"]);
   var video = document.querySelector('video');
+  var lineup = document.querySelector('.lineup-artwork picture');
+  var lineupImage = lineup.querySelector('img');
+  var lineupSource = lineup.querySelector('source');
+  var lineupDesktop = lineupSource.getAttribute('srcset');
+  var lineupMobile = lineupImage.getAttribute('srcset');
+  var lineupFallback = lineupImage.getAttribute('src');
 
   var decks = {
     en: { language: 'nl', words: [['tuin', 'garden'], ['blad', 'leaf'], ['bloem', 'flower']] },
@@ -895,6 +896,10 @@
   function setLang(lang) {
     var generation = ++imageGeneration;
     var t = T[lang];
+    var lineupFolder = lang === 'es' ? '/assets/es/' : '/assets/';
+    lineupSource.srcset = lineupDesktop.replaceAll('/assets/', lineupFolder);
+    lineupImage.srcset = lineupMobile.replaceAll('/assets/', lineupFolder);
+    lineupImage.src = lineupFallback.replace('/assets/', lineupFolder);
     document.querySelectorAll('img[data-native]').forEach(function (image) {
       image.src = '/field-guide/hardware/' + lang + '-' + image.dataset.native + '.webp';
     });
@@ -918,10 +923,11 @@
       el.src = '/assets/' + lang + '/' + el.dataset.src;
     });
     document.querySelectorAll('picture source[data-src]').forEach(function (el) { el.srcset = '/assets/' + lang + '/' + el.dataset.src; });
-    var src = '/assets/' + lang + '/film-v22.mp4?v=v22', source = video.querySelector('source');
-    if (video.currentSrc.indexOf(src) < 0) {
+    var filmFile = lang === 'es' ? 'film-es-handoff-v1.mp4' : video.dataset.src;
+    var src = '/assets/' + lang + '/' + filmFile, source = video.querySelector('source');
+    if (source.getAttribute('src') !== src) {
       video.pause();
-      source.onerror = own ? null : function () { source.onerror = null; source.src = '/assets/en/film-v22.mp4?v=v22'; video.load(); };
+      source.onerror = lang === 'nl' ? function () { source.onerror = null; source.src = '/assets/en/' + video.dataset.src; video.load(); } : null;
       source.src = src; video.load();
       video.poster = '/assets/' + lang + '/poster-v2.jpg?v=v2';
       if (!own) { var p = new Image(); p.onerror = function () { if (video.poster.indexOf('/' + lang + '/') >= 0) video.poster = '/assets/en/poster-v2.jpg?v=v2'; }; p.src = video.poster; }
