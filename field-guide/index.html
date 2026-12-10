@@ -243,18 +243,6 @@
   #carplay .stage, #apple-watch .stage { min-height: 0; height: auto; padding: 0; }
   #apple-watch .watch-shot { max-height: 180px; }
 }
-.ecosystem-showcase {
-  max-width: 960px;
-  padding-block: clamp(32px, 5vw, 64px);
-  text-align: center;
-}
-.ecosystem-showcase, #ecosystem { scroll-margin-top: 85px; }
-.ecosystem-showcase h1 { margin: 0 0 16px; }
-.device-family { margin: 0 auto clamp(16px, 3vw, 32px); }
-.device-family img { display: block; width: 100%; height: auto; }
-@media (max-width: 700px) {
-  .device-family { max-width: 420px; }
-}
 .scene-button{appearance:none;cursor:pointer;border:1px solid #b5c5b7;border-radius:12px;background:white;color:#1b4235;font:inherit;font-weight:600;line-height:1.2;padding:10px 15px;min-height:44px}
 .scene-button:focus-visible{outline:3px solid #276b9a;outline-offset:3px}.scene-button:hover{filter:brightness(.96)}
 #floating-window.scene-feature,#chat-words.scene-feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,5vw,72px);scroll-margin-top:78px}
@@ -283,14 +271,83 @@
 @media(min-width:701px){.chat-words-section{padding:42px 0}}
 @media(max-width:700px){#floating-window.scene-feature,#chat-words.scene-feature{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.chat-words-section{padding:28px 0}.reading-stage{min-height:210px}.chat-demo,.float-demo{padding:13px}}
 
-.film-first { padding-block: clamp(12px, 2vw, 24px); scroll-margin-top: 72px; }
-.film-first .wrap { max-width: 960px; gap: 8px; }
-.film-first .film-heading { margin: 0; font-size: clamp(18px, 2vw, 24px); }
-.film-first video { display: block; }
+.site-header .store-link {
+  display: inline-flex;
+  min-height: 44px;
+  padding-inline: 16px;
+  background: var(--ink);
+  color: #fff;
+  flex-shrink: 0;
+}
+.site-header .store-link:hover { background: #353537; }
+
+.film-first { padding-block: clamp(24px, 3.5vw, 52px); }
+.film-first .wrap { gap: 22px; }
+.film-first .film-intro { text-align: center; }
+.film-first h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 50px);
+}
+.film-first h1 br { display: none; }
+.film-first .film-intro .free-note { margin-top: 12px; }
+
+.ecosystem-showcase {
+  padding-block: clamp(30px, 4vw, 56px);
+  text-align: center;
+}
+.ecosystem-showcase h2 { margin: 0 0 clamp(16px, 2.4vw, 24px); }
+.device-family { margin: 0 auto; }
+.device-family picture { display: block; overflow: hidden; border-radius: clamp(16px, 2vw, 24px); }
+.device-family img { width: 100%; height: auto; }
+.device-family figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+
+.phone-gallery .phone-focus { padding-top: 0; }
+.phone-gallery { padding-block: clamp(26px, 4vw, 54px); }
+
+@media (min-width: 1000px) {
+  .site-header .wrap, .film-first .wrap, .ecosystem-showcase, .phone-gallery .wrap,
+  main .wrap, footer .wrap {
+    width: min(100%, 1200px);
+    max-width: none;
+  }
+  .film-first .wrap {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 2.6fr);
+    gap: clamp(28px, 4vw, 64px);
+  }
+  .film-first .film-intro { text-align: start; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .phone-gallery .phone-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .phone-gallery .phone-swipe-hint { display: none; }
+}
+@media (max-width: 700px) {
+  .device-family { max-width: 460px; }
+  .film-first .wrap { gap: 16px; }
+}
+@media (max-width: 480px) {
+  html { scroll-padding-top: 115px; }
+  .site-header .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding-block: 8px;
+  }
+  .site-header .brand { grid-area: 1 / 1; }
+  .site-header .spacer { display: none; }
+  .site-header .store-link { grid-area: 1 / 2; }
+  .site-header .lang { grid-area: 2 / 1 / 3 / -1; width: auto; justify-self: start; }
+  #site-language-select { width: 140px; }
+}
 </style>
 </head>
 <body id="top">
-<nav>
+<nav class="site-header">
   <div class="wrap">
     <a class="brand" href="#top"><img src="/assets/zh/icon.png" alt=""><span>Word Garden Daily</span></a>
     <div class="spacer"></div>
@@ -303,41 +360,46 @@
       <button type="button" data-lang="nl">NL</button>
       <button type="button" data-lang="es">ES</button>
     </div>
-    <a class="btn btn-sm store-link" href="https://apps.apple.com/app/id6821732641"><span data-i="navGet">下载</span></a>
+    <a class="btn btn-sm store-link" href="https://apps.apple.com/app/id6821732641">
+      <span class="visually-hidden" data-i="storeSmall">下载于</span>
+      <span data-i="storeBig">App Store</span>
+    </a>
   </div>
 </nav>
 
+<main>
   <section class="film-section film-first" id="film" aria-labelledby="film-title">
     <div class="wrap">
       <div class="film-intro">
-      <h2 id="film-title" class="film-heading" data-i="watch">▶ 看介绍片</h2>
+        <p class="eyebrow" data-i="watch">介绍片</p>
+        <h1 id="film-title" data-i="h1">让背单词成为生活</h1>
+        <p class="free-note" data-i="allFree">所有功能免费</p>
       </div>
-  <div class="film">
-    <video controls playsinline preload="none" poster="/assets/zh/poster-v2.jpg?v=v2" data-src="film-v22.mp4?v=v22" data-poster="poster-v2.jpg?v=v2">
-      <source src="/assets/zh/film-v22.mp4?v=v22" type="video/mp4">
-    </video>
-  </div>
+      <div class="film">
+        <video controls playsinline preload="none" poster="/assets/zh/poster-v2.jpg?v=v2" data-src="film-v22.mp4?v=v22" data-poster="poster-v2.jpg?v=v2">
+          <source src="/assets/zh/film-v22.mp4?v=v22" type="video/mp4">
+        </video>
+      </div>
     </div>
   </section>
 
-<header class="ecosystem-showcase wrap" id="airpods">
-  <h1 id="ecosystem" data-i="ecosystemTitle">在 Apple 设备上背单词</h1>
-  <figure class="device-family">
-    <picture>
-      <source media="(min-width:701px)" data-src="family-desktop-v1.webp" srcset="/assets/zh/family-desktop-v1.webp" width="2400" height="1100">
-      <img data-src="family-mobile-v1.webp" src="/assets/zh/family-mobile-v1.webp" width="1600" height="1800" data-alt-i="heroAlt" alt="单词花园在 MacBook Pro、iPad Pro、iPhone 和 Apple Watch 上显示同一张学习卡。" decoding="async">
-    </picture>
-  </figure>
-  <div class="cta">
-    <a class="btn btn-store store-link" href="https://apps.apple.com/app/id6821732641">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.73c.02 2.4 2.1 3.2 2.13 3.2-.02.06-.33 1.14-1.1 2.26-.66.97-1.35 1.94-2.43 1.96-1.06.02-1.4-.63-2.62-.63-1.21 0-1.6.61-2.6.65-1.05.04-1.84-1.05-2.51-2.02-1.37-1.97-2.41-5.58-1.01-8.01.7-1.21 1.94-1.97 3.28-1.99 1.03-.02 2 .69 2.62.69.63 0 1.81-.86 3.05-.73.52.02 1.98.21 2.92 1.58-.08.05-1.74 1.02-1.73 3.04ZM14.36 5.1c.55-.67.93-1.6.82-2.53-.8.03-1.77.53-2.34 1.2-.51.59-.96 1.54-.84 2.45.89.07 1.81-.45 2.36-1.12Z"/></svg>
-      <span><small data-i="storeSmall">下载于</small><span data-i="storeBig">App Store</span></span>
-    </a>
-  </div>
-  <p class="free-note" data-i="allFree">所有功能免费</p>
-</header>
+  <section class="ecosystem-showcase wrap" id="airpods" aria-labelledby="ecosystem">
+    <h2 id="ecosystem" data-i="ecosystemTitle">在 Apple 设备上背单词</h2>
+    <figure class="device-family">
+      <picture>
+        <source media="(min-width:701px)" srcset="/assets/ecosystem-eight-keyboard-desktop-1200.webp 1200w, /assets/ecosystem-eight-keyboard-desktop-2400.webp 2400w" sizes="(max-width:1200px) calc(100vw - 48px), 1152px" width="2400" height="1100">
+        <img src="/assets/ecosystem-eight-keyboard-mobile-800.webp" srcset="/assets/ecosystem-eight-keyboard-mobile-800.webp 800w, /assets/ecosystem-eight-keyboard-mobile-1600.webp 1600w" sizes="(max-width:508px) calc(100vw - 48px), 460px" width="1600" height="1800" data-alt-i="heroAlt" alt="单词花园的八设备合照，包含 MacBook、iPad、两台 iPhone、两款 Apple Watch、AirPods 和 CarPlay。" decoding="async">
+      </picture>
+      <figcaption data-i="heroArtNote">设备示意。iPhone Duo 内屏为界面示意。</figcaption>
+    </figure>
+  </section>
 
-<main>
+  <section class="film-section phone-gallery" aria-labelledby="phone-focus-title">
+    <div class="wrap">
+<div class="phone-focus" aria-labelledby="phone-focus-title"><h2 id="phone-focus-title" data-i="phoneGalleryTitle">iPhone 上的四种用法</h2><p class="phone-swipe-hint" data-i="phoneFocusHint">左右滑动查看</p><div class="phone-track" tabindex="0" role="group" aria-labelledby="phone-focus-title"><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-study-v1.webp" data-alt-i="phoneStudyAlt" src="/assets/zh/iphone-study-v1.webp" alt="iPhone 词卡显示释义和例句" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneStudy">词卡学习</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-listen-v1.webp" data-alt-i="phoneListenAlt" src="/assets/zh/iphone-listen-v1.webp" alt="iPhone 听着背和耳机答题选项" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneListen">听词与耳机</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-lookup-v1.webp" data-alt-i="phoneLookupAlt" src="/assets/zh/iphone-lookup-v1.webp" alt="iPhone App 内查词和释义" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneLookup">随手查词</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-ai-chat-v1.webp" data-alt-i="phoneAIAlt" src="/assets/zh/iphone-ai-chat-v1.webp" alt="iPhone App 内 AI 语言问答示例" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneAI">AI 问答</figcaption></figure></div></div>
+    </div>
+  </section>
+
 <div class="wrap priority-features"><div class="feature reveal ai-overview platform-wide" id="ai">
       <div class="copy">
         <p class="eyebrow" data-i="f2e">AI</p>
@@ -440,11 +502,6 @@
         <p class="chat-feedback" role="status" aria-atomic="true"></p>
       </div>
     </div></div></div>
-  <section class="film-section" aria-labelledby="phone-focus-title">
-    <div class="wrap">
-<div class="phone-focus" aria-labelledby="phone-focus-title"><h2 id="phone-focus-title" data-i="phoneGalleryTitle">iPhone 上的四种用法</h2><p class="phone-swipe-hint" data-i="phoneFocusHint">左右滑动查看</p><div class="phone-track" tabindex="0" role="group" aria-labelledby="phone-focus-title"><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-study-v1.webp" data-alt-i="phoneStudyAlt" src="/assets/zh/iphone-study-v1.webp" alt="iPhone 词卡显示释义和例句" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneStudy">词卡学习</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-listen-v1.webp" data-alt-i="phoneListenAlt" src="/assets/zh/iphone-listen-v1.webp" alt="iPhone 听着背和耳机答题选项" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneListen">听词与耳机</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-lookup-v1.webp" data-alt-i="phoneLookupAlt" src="/assets/zh/iphone-lookup-v1.webp" alt="iPhone App 内查词和释义" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneLookup">随手查词</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-ai-chat-v1.webp" data-alt-i="phoneAIAlt" src="/assets/zh/iphone-ai-chat-v1.webp" alt="iPhone App 内 AI 语言问答示例" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneAI">AI 问答</figcaption></figure></div></div>
-    </div>
-  </section>
 <section class="screen-section secondary-devices"><div class="wrap"><div class="sec-head"><h2 data-i="secondaryTitle">也能在这些设备上学</h2></div><div class="secondary-device-grid"><article class="secondary-device-group ipad-group"><div class="feature reveal" id="safari">
       <div class="copy">
         <p class="eyebrow" data-i="f5e">Safari</p>
@@ -481,19 +538,6 @@
     </div>
   </section>
 
-  <section class="final reveal">
-    <div class="wrap">
-      <img class="icon" src="/assets/zh/icon.png" alt="">
-      <h2 data-i="ft">每天一点点，花园就长大</h2>
-      
-      <div class="cta">
-        <a class="btn btn-store store-link" href="https://apps.apple.com/app/id6821732641">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.73c.02 2.4 2.1 3.2 2.13 3.2-.02.06-.33 1.14-1.1 2.26-.66.97-1.35 1.94-2.43 1.96-1.06.02-1.4-.63-2.62-.63-1.21 0-1.6.61-2.6.65-1.05.04-1.84-1.05-2.51-2.02-1.37-1.97-2.41-5.58-1.01-8.01.7-1.21 1.94-1.97 3.28-1.99 1.03-.02 2 .69 2.62.69.63 0 1.81-.86 3.05-.73.52.02 1.98.21 2.92 1.58-.08.05-1.74 1.02-1.73 3.04ZM14.36 5.1c.55-.67.93-1.6.82-2.53-.8.03-1.77.53-2.34 1.2-.51.59-.96 1.54-.84 2.45.89.07 1.81-.45 2.36-1.12Z"/></svg>
-          <span><small data-i="storeSmall">下载于</small><span data-i="storeBig">App Store</span></span>
-        </a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -515,9 +559,9 @@
 (function () {
   var T = {
     en: {
-      navGet: 'Get the app', h1: 'Learn words<br> anywhere, any time',
+      h1: 'Learn words<br> anywhere, any time',
       lead: "Listen on a walk. Look up a word at your desk.",
-      storeSmall: 'Download on the', storeBig: 'App Store', watch: '▶ Watch the film', privacy: 'Privacy Policy', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
+      storeSmall: 'Download on the', storeBig: 'App Store', watch: 'Introduction film', privacy: 'Privacy Policy', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
       f1e: 'AirPods', f1t: 'Nod: got it.<br>Shake: not yet.', f1p: "Listen with your phone in your pocket. The next word plays automatically.",
       f1a: 'Or answer from the Lock Screen or your AirPods stem', f1b: 'Sensitivity: low, medium, high or custom', f1n: "Gestures require AirPods with head tracking.",
       f2e: 'AI', f2t: 'Stuck?<br>Just ask AI', f2p: "Ask how to say something, fix a sentence, or save a new word.",
@@ -541,9 +585,9 @@
     },
     // Dutch interface, learning Chinese (zh-nl)
     nl: {
-      navGet: 'Download', h1: 'Leer woorden<br> waar en wanneer je wilt',
+      h1: 'Leer woorden<br> waar en wanneer je wilt',
       lead: "Luister onderweg. Zoek aan je bureau een woord op.",
-      storeSmall: 'Download in de', storeBig: 'App Store', watch: '▶ Bekijk de film', privacy: 'Privacyverklaring', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
+      storeSmall: 'Download in de', storeBig: 'App Store', watch: 'Introductiefilm', privacy: 'Privacyverklaring', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
       f1e: 'AirPods', f1t: 'Knikken: ken ik.<br>Schudden: nog niet.', f1p: "Luister met je telefoon op zak. Het volgende woord speelt vanzelf af.",
       f1a: 'Of antwoord via het toegangsscherm of het steeltje van je AirPods', f1b: 'Gevoeligheid: laag, gemiddeld, hoog of aangepast', f1n: "Voor hoofdgebaren heb je AirPods met hoofdtracking nodig.",
       f2e: 'AI', f2t: 'Vast?<br>Vraag het AI', f2p: "Vraag hoe je iets zegt, verbeter een zin of bewaar een nieuw woord.",
@@ -567,9 +611,9 @@
     },
     // Spanish interface, learning Dutch (nl-es)
     es: {
-      navGet: 'Descargar', h1: 'Aprende palabras<br> donde y cuando quieras',
+      h1: 'Aprende palabras<br> donde y cuando quieras',
       lead: "Escucha mientras paseas. Consulta palabras en tu escritorio.",
-      storeSmall: 'Descárgalo en el', storeBig: 'App Store', watch: '▶ Ver el vídeo', privacy: 'Política de privacidad', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
+      storeSmall: 'Descárgalo en el', storeBig: 'App Store', watch: 'Vídeo de presentación', privacy: 'Política de privacidad', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
       f1e: 'AirPods', f1t: 'Asientes: lo sé.<br>Niegas: aún no.', f1p: "Escucha con el móvil en el bolsillo. La siguiente palabra suena automáticamente.",
       f1a: 'O responde desde la pantalla bloqueada o el tallo de tus AirPods', f1b: 'Sensibilidad: baja, media, alta o personalizada', f1n: "Los gestos requieren AirPods con seguimiento de la cabeza.",
       f2e: 'IA', f2t: '¿Te atascas?<br>Pregunta a la IA', f2p: "Pregunta cómo se dice algo, corrige una frase o guarda una palabra.",
@@ -622,9 +666,9 @@
   Object.assign(T.en,{"phoneFocusTitle": "Start on iPhone", "phoneFocusHint": "Swipe to explore", "phoneStudy": "Word cards", "phoneListen": "Listen with AirPods", "phoneLookup": "Quick lookup", "phoneAI": "Ask AI", "secondaryTitle": "Learn on these devices, too", "phoneStudyAlt": "iPhone flashcard with its definition and example", "phoneListenAlt": "iPhone Listen & learn and headphone-answer options", "phoneLookupAlt": "In-app dictionary results on iPhone", "phoneAIAlt": "Example of an in-app AI language conversation on iPhone"});
   Object.assign(T.nl,{"phoneFocusTitle": "Begin op je iPhone", "phoneFocusHint": "Veeg voor meer", "phoneStudy": "Woordkaarten", "phoneListen": "Leren met AirPods", "phoneLookup": "Snel opzoeken", "phoneAI": "Vraag AI", "secondaryTitle": "Leer ook op deze apparaten", "phoneStudyAlt": "Woordkaart met betekenis en voorbeeldzin op iPhone", "phoneListenAlt": "Luisterend leren en antwoorden met koptelefoon op iPhone", "phoneLookupAlt": "Zoekresultaten in de iPhone-app", "phoneAIAlt": "Voorbeeld van een AI-taalgesprek in de iPhone-app"});
   Object.assign(T.es,{"phoneFocusTitle": "Empieza en el iPhone", "phoneFocusHint": "Desliza para ver más", "phoneStudy": "Tarjetas", "phoneListen": "Aprende con AirPods", "phoneLookup": "Busca palabras", "phoneAI": "Pregunta a la IA", "secondaryTitle": "Aprende también en estos dispositivos", "phoneStudyAlt": "Tarjeta de estudio con definición y ejemplo en el iPhone", "phoneListenAlt": "Escucha y aprende con las opciones de auriculares en el iPhone", "phoneLookupAlt": "Resultados del diccionario en la app del iPhone", "phoneAIAlt": "Ejemplo de consulta de idiomas con IA en la app del iPhone"});
-  Object.assign(T.en,{"heroAlt": "Word Garden showing the same study card on MacBook Pro, iPad Pro, iPhone and Apple Watch.", "heroArtNote": "Device illustration."});
-  Object.assign(T.nl,{"heroAlt": "Word Garden met dezelfde leerkaart op MacBook Pro, iPad Pro, iPhone en Apple Watch.", "heroArtNote": "Apparaatillustratie."});
-  Object.assign(T.es,{"heroAlt": "Word Garden con la misma tarjeta de estudio en MacBook Pro, iPad Pro, iPhone y Apple Watch.", "heroArtNote": "Ilustración de los dispositivos."});
+  Object.assign(T.en,{"heroAlt": "Word Garden on eight devices, including a MacBook, an iPad, two iPhones, two Apple Watches, AirPods and CarPlay.", "heroArtNote": "Device illustration. The iPhone Duo inner screen is illustrative."});
+  Object.assign(T.nl,{"heroAlt": "Word Garden op acht apparaten, met een MacBook, een iPad, twee iPhones, twee Apple Watches, AirPods en CarPlay.", "heroArtNote": "Apparaatillustratie. Het binnenscherm van de iPhone Duo is ter illustratie."});
+  Object.assign(T.es,{"heroAlt": "Word Garden en ocho dispositivos, con un MacBook, un iPad, dos iPhone, dos Apple Watch, AirPods y CarPlay.", "heroArtNote": "Ilustración de los dispositivos. La pantalla interior del iPhone Duo es ilustrativa."});
   var HTML_LANG = { zh: 'zh-Hans', en: 'en', nl: 'nl', es: 'es' };
   Object.assign(T.en,{"chatConceptTag": "Conversation illustration", "chatConceptPrompt": "Teach me a natural Dutch sentence.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Key word", "chatWord": "gezellig", "chatWordMeaning": "cosy and sociable", "chatSentenceLabel": "Key sentence", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "I’m going out to clear my head."});
   Object.assign(T.nl,{"chatConceptTag": "Gespreksillustratie", "chatConceptPrompt": "Leer me een natuurlijke Chinese zin.", "chatConceptAnswer": "<mark>开心</mark> · blij.<br><mark>今天我很开心。</mark>", "chatWordLabel": "Belangrijk woord", "chatWord": "开心", "chatWordMeaning": "blij", "chatSentenceLabel": "Belangrijke zin", "chatSentence": "今天我很开心。", "chatSentenceMeaning": "Vandaag ben ik heel blij."});
@@ -645,7 +689,7 @@
   Object.assign(T.nl, {"correctionLabel": "Zinscorrectie", "localFirst": "Eerst op je apparaat, als het dit ondersteunt", "cloudWhen": "Zo nodig, met jouw toestemming", "cloudSentence": "Kan je apparaat de zin niet verbeteren en sta je cloudantwoorden toe? Dan kan Word Garden de zin via internet naar Anthropic sturen.", "editedSentence": "Gisteren <del>loop</del> <ins>liep</ins> ik naar huis.", "readCorrection": "Vervang “loop” door “liep”. Gisteren liep ik naar huis."});
   Object.assign(T.es, {"correctionLabel": "Corrección de frases", "localFirst": "Primero en dispositivos compatibles", "cloudWhen": "Si hace falta, con tu permiso", "cloudSentence": "Si tu dispositivo no puede corregir la frase y permites las respuestas en la nube, Word Garden puede enviarla a Anthropic. Requiere internet.", "editedSentence": "Ayer <del>salgo</del> <ins>salí</ins> a caminar.", "readCorrection": "Cambia «salgo» por «salí». Ayer salí a caminar."});
   var availableImages = ["mac-home.png", "ipad-home.png", "ai-mac.jpg", "ai-phone.png", "card-got.png", "carplay.png", "home.png", "icon.png", "listen.png", "nod.png", "poster-v2.jpg?v=v2", "quick.png", "safari.png", "study-thin-v15.png", "watch.png", "widget-medium.png", "widget-small.png"];
-  availableImages = availableImages.concat(["family-desktop-v1.webp", "family-mobile-v1.webp", "iphone-study-v1.webp", "iphone-listen-v1.webp", "iphone-lookup-v1.webp", "iphone-ai-chat-v1.webp", "mac-ai-chat-v1.webp", "ipad-study-v1.webp", "watch-study-v1.webp"]).concat(["iphone-feature-study-thin-v1.png", "iphone-feature-listen-thin-v1.png", "iphone-feature-lookup-thin-v1.png", "iphone-feature-ai-thin-v1.png"]).concat(["notes-widget-preview-v19.webp"]).concat(["mac-widget-trio-desktop-v2.webp", "mac-widget-trio-mobile-v2.webp", "widget-mac-v16.webp", "widget-iphone-v16.webp", "widget-ipad-v16.webp"]).concat(["mac-study-detail-v14.webp","mac-home-detail-v14.webp", "ipad-study-detail-v14.webp", "ipad-safari-detail-v14.webp", "mac-widget-detail-v14.webp", "mac-ai-detail-v14.webp", "mac-ai-focus-v14.webp"]);
+  availableImages = availableImages.concat(["iphone-study-v1.webp", "iphone-listen-v1.webp", "iphone-lookup-v1.webp", "iphone-ai-chat-v1.webp", "mac-ai-chat-v1.webp", "ipad-study-v1.webp", "watch-study-v1.webp"]).concat(["iphone-feature-study-thin-v1.png", "iphone-feature-listen-thin-v1.png", "iphone-feature-lookup-thin-v1.png", "iphone-feature-ai-thin-v1.png"]).concat(["notes-widget-preview-v19.webp"]).concat(["mac-widget-trio-desktop-v2.webp", "mac-widget-trio-mobile-v2.webp", "widget-mac-v16.webp", "widget-iphone-v16.webp", "widget-ipad-v16.webp"]).concat(["mac-study-detail-v14.webp","mac-home-detail-v14.webp", "ipad-study-detail-v14.webp", "ipad-safari-detail-v14.webp", "mac-widget-detail-v14.webp", "mac-ai-detail-v14.webp", "mac-ai-focus-v14.webp"]);
   availableImages = availableImages.concat(["mac-widget-study-v3.webp", "mac-widget-lookup-v3.webp", "mac-widget-notes-v3.webp"]);
   var video = document.querySelector('video');
 
@@ -883,9 +927,6 @@
     function fit() { if (img.naturalWidth) img.classList.toggle('wide', img.naturalWidth > img.naturalHeight); }
     img.addEventListener('load', fit); fit();
   });
-
-  // the App Store page in the visitor's own region
-  document.querySelectorAll('.store-link').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
 
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('lift'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
