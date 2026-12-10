@@ -50,7 +50,6 @@
     <a class="btn btn-ghost" href="#film" data-i="watch">▶ 看介绍片</a>
   </div>
   <p class="free-note" data-i="allFree">所有功能免费</p>
-  <p class="release-note" data-i="releaseStatus">本站展示 1.2 版功能。App Store 目前提供较早版本。</p>
   </div>
   <figure class="ecosystem-photo"><picture>
       <source media="(min-width:701px)" data-src="family-desktop-v1.webp" srcset="assets/zh/family-desktop-v1.webp" width="2400" height="1100">
@@ -151,24 +150,22 @@
         <div class="conversation-art">
           <p class="eyebrow" data-i="chatConceptTag">对话示意</p>
           <h2 id="chat-words-title" data-i="chatTitle">把 AI 聊天里的生词带进词表</h2>
-          <p class="chat-intro" data-i="chatCopy">连接 ChatGPT 或 Claude 后，聊天里保存的生词和例句会自动进入词表。</p>
+          <p class="chat-intro" data-i="chatCopy">选好想学的词和例句，请 ChatGPT 或 Claude 帮你保存。打开单词花园，点「现在同步」，就能在生词本和生句本里复习。</p>
           <div class="conversation-cards">
-            <div class="conversation-card"><h3>ChatGPT</h3><p class="conversation-prompt" data-i="chatConceptPrompt">教我一句自然的英语。</p><p class="conversation-answer" data-i="chatConceptAnswer">I was <mark>reluctant</mark>, but <mark>I went there yesterday.</mark></p></div>
+            <div class="conversation-card"><h3>ChatGPT</h3><p class="conversation-prompt" data-i="chatConceptPrompt">把 reluctant 和一个例句存进单词花园，配上中文释义。</p><p class="conversation-answer" data-i="chatConceptAnswer"><mark>reluctant</mark> · 不情愿的<br><mark>I was reluctant to leave the garden.</mark></p></div>
             <div class="conversation-card"><h3><img src="assets/zh/icon.png" alt="" width="28" height="28"> Word Garden</h3>
               <div class="conversation-pick"><p class="pick-label" data-i="chatWordLabel">重点单词</p><strong data-i="chatWord">reluctant</strong><p data-i="chatWordMeaning">不情愿的</p></div>
-              <div class="conversation-pick"><p class="pick-label" data-i="chatSentenceLabel">重点句子</p><strong data-i="chatSentence">I went there yesterday.</strong><p data-i="chatSentenceMeaning">我昨天去了那里。</p></div>
+              <div class="conversation-pick"><p class="pick-label" data-i="chatSentenceLabel">重点句子</p><strong data-i="chatSentence">I was reluctant to leave the garden.</strong><p data-i="chatSentenceMeaning">我舍不得离开花园。</p></div>
             </div>
           </div>
         </div>
+        <figcaption><span data-i="chatAvailability">直连功能正在私测，ChatGPT 和 Claude 的目录申请均在审核中。</span> <a href="support.html#zh" data-page="support.html" data-i="chatHelp">查看连接说明</a></figcaption>
       </figure></div></div><section class="screen-section secondary-devices"><div class="wrap"><div class="sec-head"><h2 data-i="secondaryTitle">也能在这些设备上学</h2></div><div class="secondary-device-grid"><article class="secondary-device-group ipad-group"><div class="feature reveal" id="safari">
       <div class="copy">
-        <p class="eyebrow" data-i="f5e">Safari</p>
-        <h2 data-i="f5t">网页上的生词，<br>选中就懂</h2>
-        <p data-i="f5p">在 iPhone、iPad、Mac 的 Safari 里选中一个词，马上看到离线释义，还能听发音。点 ☆ 就收进生词本，下次背到它。</p>
-        <ul>
-          <li data-i="f5a">不用离开网页，也不用联网</li>
-          <li data-i="f5b">短语查不到时，逐词给出意思</li>
-        </ul>
+        <p class="eyebrow" data-i="f5e">iPad</p>
+        <h2 data-i="f5t">单词和例句，一屏读懂</h2>
+        <p data-i="f5p">左边看词卡，右边对照释义和例句。点一下扬声器，就能听到这个词怎么读。</p>
+        <p data-i="f5a">读 Safari 网页时，也可以选中生词查义，再点 ☆ 收进生词本。</p>
       </div>
       <figure class="stage tablet-safari"><span class="safari-window"><img data-src="ipad-study-v1.webp" src="assets/zh/ipad-study-v1.webp" alt="iPad 上的学习词卡。" data-alt-i="ipadAlt" loading="lazy" width="1072" height="1400" decoding="async"></span><figcaption data-i="ipadCaption">iPad · 词卡学习</figcaption></figure>
     </div></article><article class="secondary-device-group carplay-group"><div class="feature reveal carplay-overview" id="carplay">
@@ -178,7 +175,7 @@
       <div class="copy">
         <p class="eyebrow" data-i="wt">Apple Watch</p>
         <h2 data-i="watchTitle">手腕上，也能背词</h2>
-        <p data-i="wp">手机放兜里，在手表上背。离线可用，连着 AirPods 也能听着背。</p>
+        <p data-i="wp">在支持双指互点两下的 Apple Watch 上，用食指和拇指轻碰两下就能翻开词义。再轻碰两下，进入下一个词。词卡也能离线复习。</p>
       </div>
       <div class="stage"><img class="watch-shot" data-src="watch-study-v1.webp" src="assets/zh/watch-study-v1.webp" alt="Apple Watch 上的学习词卡。" data-alt-i="watchAlt" loading="lazy" decoding="async"></div>
     </div></article></div></div></section>  <section class="reveal">
@@ -239,11 +236,11 @@
       key: 'Space', f3a: 'No window switching; Return opens the full entry', f3b: 'Offline dictionary, instant results',
       f4e: 'Widgets', f4t: 'Learn without<br>opening the app', f4p: 'Put a widget on your iPhone Home Screen or Mac desktop. Tap ✓ or ✗ right there, and the ring shows how many words are left.',
       f4a: 'Small, medium and large', f4b: 'Your streak and today’s progress at a glance',
-      f5e: 'Safari', f5t: 'Select a word,<br>right in Safari', f5p: 'Reading the web in Safari on iPhone, iPad or Mac? Select a word to see its meaning from the offline dictionary and hear it spoken. Tap ☆ to add it to your word list for later.',
-      f5a: 'No leaving the page, no internet needed', f5b: 'Phrases the dictionary lacks get each word’s meaning',
+      f5e: 'iPad', f5t: 'A word and its example, side by side', f5p: 'See the word card on the left and its meaning and example on the right. Tap the speaker to hear the word.',
+      f5a: 'Reading in Safari? Select a word to look it up, then tap ☆ to save it to your word list.',
       f6e: 'Floating window', f6t: 'Switch apps,<br>keep your word in view', f6p: 'During Listen & learn, switch to another app and the current word floats in a small window on top. One glance tells you which word is playing, and play, pause, back and next are right there.',
       f6a: 'Floats out by itself when you leave the app', f6b: 'On iPhone and iPad',
-      wt: 'Apple Watch', wp: 'Phone in your pocket? Study on your wrist — offline, or listen and learn with AirPods.',
+      wt: 'Apple Watch', wp: 'On an Apple Watch that supports Double Tap, tap your index finger and thumb together twice to reveal a word’s meaning. Repeat to move to the next word. You can review cards offline, too.',
       ct: 'CarPlay', cp: 'Eyes on the road, just listen: tap ✓ Got it or ✗ Not yet on Now Playing. Next plays the next word, previous plays it again.',
       se: 'Screens', st: 'Simple from day one', sp: 'Open it and start: ten words a group, then watch your garden grow.',
       s1: 'Today’s garden', s2: 'Word cards', s3: 'Listen & learn', s4: 'Ask AI',
@@ -265,11 +262,11 @@
       key: 'Spatie', f3a: 'Geen ander venster nodig; Return toont de volledige uitleg', f3b: 'Offline woordenboek, direct resultaat',
       f4e: 'Widgets', f4t: 'Leren zonder<br>de app te openen', f4p: 'Zet een widget op je iPhone-beginscherm of Mac-bureaublad. Tik daar meteen op ✓ of ✗, en de ring laat zien hoeveel woorden er nog over zijn.',
       f4a: 'Klein, middelgroot en groot', f4b: 'Je reeks en de voortgang van vandaag in één oogopslag',
-      f5e: 'Safari', f5t: 'Selecteer een woord,<br>gewoon in Safari', f5p: 'Lees je op internet in Safari op iPhone, iPad of Mac? Selecteer een woord en zie meteen de betekenis uit het offline woordenboek, en hoor hoe je het uitspreekt. Tik op ☆ om het in je woordenschrift te bewaren.',
-      f5a: 'Je blijft op de pagina, ook zonder internet', f5b: 'Staat een uitdrukking niet in het woordenboek, dan krijg je de betekenis per woord',
+      f5e: 'iPad', f5t: 'Een woord en een voorbeeldzin naast elkaar', f5p: 'Links zie je de woordkaart, rechts de betekenis en een voorbeeldzin. Tik op het luidsprekertje om de uitspraak te horen.',
+      f5a: 'Lees je in Safari? Selecteer een woord om het op te zoeken en tik op ☆ om het te bewaren.',
       f6e: 'Zwevend venster', f6t: 'Wissel van app,<br>je woord blijft in beeld', f6p: 'Ga tijdens Luisterend leren naar een andere app, en het huidige woord zweeft in een klein venster bovenop. Eén blik en je weet welk woord er speelt; afspelen, pauzeren, terug en volgende zitten er gewoon in.',
       f6a: 'Komt vanzelf tevoorschijn als je de app verlaat', f6b: 'Op iPhone en iPad',
-      wt: 'Apple Watch', wp: 'Telefoon in je zak? Leer op je pols — offline, of luister en leer met AirPods.',
+      wt: 'Apple Watch', wp: 'Op een Apple Watch met het dubbel tik-gebaar tik je je wijsvinger en duim twee keer tegen elkaar om de betekenis te zien. Herhaal het gebaar voor het volgende woord. Je kunt de kaarten ook offline oefenen.',
       ct: 'CarPlay', cp: 'Ogen op de weg, alleen luisteren: tik op ✓ Ken ik of ✗ Nog niet bij Speelt nu. Volgende speelt het volgende woord, vorige herhaalt het.',
       se: 'Schermen', st: 'Eenvoudig vanaf dag één', sp: 'Open de app en begin: tien woorden per groep, en zie je tuin groeien.',
       s1: 'De tuin van vandaag', s2: 'Woordkaarten', s3: 'Luisteren en leren', s4: 'Vraag het AI',
@@ -291,11 +288,11 @@
       key: 'Espacio', f3a: 'Sin cambiar de ventana; Intro abre la entrada completa', f3b: 'Diccionario sin conexión, resultados al instante',
       f4e: 'Widgets', f4t: 'Aprende sin<br>abrir la app', f4p: 'Pon un widget en la pantalla de inicio del iPhone o en el escritorio del Mac. Toca ✓ o ✗ ahí mismo, y el anillo te muestra cuántas palabras quedan.',
       f4a: 'Pequeño, mediano y grande', f4b: 'Tu racha y el progreso de hoy de un vistazo',
-      f5e: 'Safari', f5t: 'Selecciona una palabra<br>en Safari', f5p: '¿Lees en Safari en el iPhone, iPad o Mac? Selecciona una palabra para ver su significado en el diccionario sin conexión y oír cómo se pronuncia. Toca ☆ para guardarla en tu lista de palabras.',
-      f5a: 'Sin salir de la página y sin conexión', f5b: 'Si una expresión no está en el diccionario, verás el significado de cada palabra',
+      f5e: 'iPad', f5t: 'La palabra y su ejemplo, lado a lado', f5p: 'A la izquierda tienes la ficha y a la derecha, el significado y una frase de ejemplo. Toca el altavoz para oír la pronunciación.',
+      f5a: '¿Estás leyendo en Safari? Selecciona una palabra para consultar su significado y toca ☆ para guardarla.',
       f6e: 'Ventana flotante', f6t: 'Cambia de app,<br>tu palabra sigue a la vista', f6p: 'Mientras escuchas y aprendes, cambia a otra app y la palabra actual flota en una pequeña ventana encima. De un vistazo sabes qué palabra suena, y tienes reproducir, pausa, anterior y siguiente a mano.',
       f6a: 'Aparece sola al salir de la app', f6b: 'En iPhone y iPad',
-      wt: 'Apple Watch', wp: '¿El móvil en el bolsillo? Estudia en la muñeca, sin conexión, o escucha y aprende con AirPods.',
+      wt: 'Apple Watch', wp: 'En un Apple Watch compatible con el gesto de doble toque, junta dos veces el índice y el pulgar para ver el significado. Repite el gesto para pasar a la siguiente palabra. También puedes repasar sin conexión.',
       ct: 'CarPlay', cp: 'Ojos en la carretera, solo escuchar: toca ✓ Lo sé o ✗ Todavía no en Reproduciendo. Siguiente pasa a otra palabra y anterior la repite.',
       se: 'Pantallas', st: 'Fácil desde el primer día', sp: 'Ábrela y empieza: diez palabras por grupo, y mira cómo crece tu jardín.',
       s1: 'El jardín de hoy', s2: 'Tarjetas', s3: 'Escucha y aprende', s4: 'Pregunta a la IA',
@@ -345,12 +342,12 @@
   Object.assign(T.nl,{"runningStillAlt": "Beeld uit de promotiefilm: iemand met AirPods luistert op de loopband naar woorden, naast een woordkaart met ‘Ken ik’.", "runningStillCaption": "Beeld uit de promotiefilm. Luister tijdens het hardlopen naar woorden en knik om te antwoorden."});
   Object.assign(T.es,{"runningStillAlt": "Imagen del vídeo promocional: una persona con AirPods escucha palabras en la cinta, junto a una tarjeta «Lo sé».", "runningStillCaption": "Imagen del vídeo promocional. Escucha palabras mientras corres y asiente para responder."});
   var HTML_LANG = { zh: 'zh-Hans', en: 'en', nl: 'nl', es: 'es' };
-  Object.assign(T.en,{"chatConceptTag": "Conversation illustration", "chatConceptPrompt": "Teach me a natural Dutch sentence.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Key word", "chatWord": "gezellig", "chatWordMeaning": "cosy and sociable", "chatSentenceLabel": "Key sentence", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "I’m going out to clear my head."});
-  Object.assign(T.nl,{"chatConceptTag": "Gespreksillustratie", "chatConceptPrompt": "Leer me een natuurlijke Chinese zin.", "chatConceptAnswer": "<mark>开心</mark> · blij.<br><mark>今天我很开心。</mark>", "chatWordLabel": "Belangrijk woord", "chatWord": "开心", "chatWordMeaning": "blij", "chatSentenceLabel": "Belangrijke zin", "chatSentence": "今天我很开心。", "chatSentenceMeaning": "Vandaag ben ik heel blij."});
-  Object.assign(T.es,{"chatConceptTag": "Conversación ilustrativa", "chatConceptPrompt": "Enséñame una frase natural en neerlandés.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Palabra clave", "chatWord": "gezellig", "chatWordMeaning": "acogedor y agradable", "chatSentenceLabel": "Frase clave", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "Voy a salir a despejarme."});
-  Object.assign(T.en, {"releaseStatus": "This site previews version 1.2. The App Store currently offers an earlier version.", "press": "Press kit", "chatTitle": "Bring vocabulary from AI chats into Word Garden", "chatCopy": "Once you connect ChatGPT or Claude, the words and example sentences you save in chats appear automatically in your word lists.", "study": "Review words on your desktop", "lookup": "Open the look-up window from a widget", "notes": "See your latest note on your desktop", "carplayCaption": "CarPlay illustration · English with Chinese definitions", "carplayAlt": "Illustration of the CarPlay Now Playing screen with a study card and playback controls.", "macAIAlt": "AI conversation, conversation history and sidebar on Mac.", "ipadAlt": "A vocabulary study card on iPad.", "ipadCaption": "iPad · Study cards", "watchAlt": "A vocabulary study card on Apple Watch."});
-  Object.assign(T.nl, {"releaseStatus": "Deze site laat versie 1.2 zien. In de App Store staat momenteel een eerdere versie.", "press": "Perskit", "chatTitle": "Neem nieuwe woorden uit AI-chats mee naar Word Garden", "chatCopy": "Koppel ChatGPT of Claude. Woorden en voorbeeldzinnen die je in je chats bewaart, verschijnen daarna automatisch in je woordenlijsten.", "study": "Herhaal woorden op je bureaublad", "lookup": "Open het zoekvenster vanuit een widget", "notes": "Bekijk je laatste notitie op je bureaublad", "carplayCaption": "CarPlay-illustratie · Engels met Chinese betekenissen", "carplayAlt": "Illustratie van het CarPlay-scherm ‘Huidige’ met een leerkaart en afspeelknoppen.", "macAIAlt": "AI-gesprek, gespreksgeschiedenis en navigatiekolom op de Mac.", "ipadAlt": "Een leerkaart op de iPad.", "ipadCaption": "iPad · Leerkaarten", "watchAlt": "Een leerkaart op de Apple Watch."});
-  Object.assign(T.es, {"releaseStatus": "Esta web muestra un adelanto de la versión 1.2. La App Store ofrece actualmente una versión anterior.", "press": "Kit de prensa", "chatTitle": "Lleva el vocabulario de tus chats con IA a Word Garden", "chatCopy": "Una vez que conectes ChatGPT o Claude, las palabras y frases de ejemplo que guardes en tus chats aparecerán automáticamente en tus listas.", "study": "Repasa palabras en el escritorio", "lookup": "Abre la ventana de búsqueda desde el widget", "notes": "Consulta tu última nota en el escritorio", "carplayCaption": "Ilustración de CarPlay · inglés con definiciones en chino", "carplayAlt": "Ilustración de la pantalla «En reproducción» de CarPlay con una ficha de estudio y los controles de reproducción.", "macAIAlt": "Conversación con IA, historial y barra lateral en el Mac.", "ipadAlt": "Una ficha de vocabulario en el iPad.", "ipadCaption": "iPad · Fichas de estudio", "watchAlt": "Una ficha de vocabulario en el Apple Watch."});
+  Object.assign(T.en,{"chatConceptTag": "Conversation illustration", "chatConceptPrompt": "Save gezellig and an example sentence to Word Garden, with English meanings.", "chatConceptAnswer": "<mark>gezellig</mark> · cosy and sociable<br><mark>We hadden een gezellige avond.</mark>", "chatWordLabel": "Key word", "chatWord": "gezellig", "chatWordMeaning": "cosy and sociable", "chatSentenceLabel": "Key sentence", "chatSentence": "We hadden een gezellige avond.", "chatSentenceMeaning": "We had a lovely evening together."});
+  Object.assign(T.nl,{"chatConceptTag": "Gespreksillustratie", "chatConceptPrompt": "Bewaar 开心 en een voorbeeldzin in Word Garden, met de Nederlandse betekenis.", "chatConceptAnswer": "<mark>开心</mark> · blij.<br><mark>今天我很开心。</mark>", "chatWordLabel": "Belangrijk woord", "chatWord": "开心", "chatWordMeaning": "blij", "chatSentenceLabel": "Belangrijke zin", "chatSentence": "今天我很开心。", "chatSentenceMeaning": "Vandaag ben ik heel blij."});
+  Object.assign(T.es,{"chatConceptTag": "Conversación ilustrativa", "chatConceptPrompt": "Guarda gezellig y una frase de ejemplo en Word Garden, con su significado en español.", "chatConceptAnswer": "<mark>gezellig</mark> · agradable, acogedor<br><mark>We hadden een gezellige avond.</mark>", "chatWordLabel": "Palabra clave", "chatWord": "gezellig", "chatWordMeaning": "acogedor y agradable", "chatSentenceLabel": "Frase clave", "chatSentence": "We hadden een gezellige avond.", "chatSentenceMeaning": "Pasamos una velada muy agradable."});
+  Object.assign(T.en, {"press": "Press kit", "chatTitle": "Bring vocabulary from AI chats into Word Garden", "chatCopy": "Choose the words and sentences you want to keep and ask ChatGPT or Claude to save them. Open Word Garden and tap “Sync now” to find them in your word and sentence books.", "study": "Review words on your desktop", "lookup": "Open the look-up window from a widget", "notes": "See your latest note on your desktop", "carplayCaption": "CarPlay illustration · English with Chinese definitions", "carplayAlt": "Illustration of the CarPlay Now Playing screen with a study card and playback controls.", "macAIAlt": "AI conversation, conversation history and sidebar on Mac.", "ipadAlt": "A vocabulary study card on iPad.", "ipadCaption": "iPad · Study cards", "watchAlt": "A vocabulary study card on Apple Watch.", "chatAvailability": "Direct connection is in private testing. The ChatGPT and Claude directory listings are both under review.", "chatHelp": "Connection guide"});
+  Object.assign(T.nl, {"press": "Perskit", "chatTitle": "Neem nieuwe woorden uit AI-chats mee naar Word Garden", "chatCopy": "Kies de woorden en zinnen die je wilt oefenen en vraag ChatGPT of Claude om ze te bewaren. Open Word Garden en tik op ‘Nu synchroniseren’ om ze terug te vinden bij je woorden en zinnen.", "study": "Herhaal woorden op je bureaublad", "lookup": "Open het zoekvenster vanuit een widget", "notes": "Bekijk je laatste notitie op je bureaublad", "carplayCaption": "CarPlay-illustratie · Engels met Chinese betekenissen", "carplayAlt": "Illustratie van het CarPlay-scherm ‘Huidige’ met een leerkaart en afspeelknoppen.", "macAIAlt": "AI-gesprek, gespreksgeschiedenis en navigatiekolom op de Mac.", "ipadAlt": "Een leerkaart op de iPad.", "ipadCaption": "iPad · Leerkaarten", "watchAlt": "Een leerkaart op de Apple Watch.", "chatAvailability": "De directe koppeling wordt in besloten kring getest. De aanvragen voor opname in de catalogi van ChatGPT en Claude worden beoordeeld.", "chatHelp": "Uitleg over koppelen"});
+  Object.assign(T.es, {"press": "Kit de prensa", "chatTitle": "Lleva el vocabulario de tus chats con IA a Word Garden", "chatCopy": "Elige las palabras y frases que quieras repasar y pídele a ChatGPT o a Claude que las guarde. Abre Word Garden y toca «Sincronizar ahora» para verlas en tus listas de palabras y frases.", "study": "Repasa palabras en el escritorio", "lookup": "Abre la ventana de búsqueda desde el widget", "notes": "Consulta tu última nota en el escritorio", "carplayCaption": "Ilustración de CarPlay · inglés con definiciones en chino", "carplayAlt": "Ilustración de la pantalla «En reproducción» de CarPlay con una ficha de estudio y los controles de reproducción.", "macAIAlt": "Conversación con IA, historial y barra lateral en el Mac.", "ipadAlt": "Una ficha de vocabulario en el iPad.", "ipadCaption": "iPad · Fichas de estudio", "watchAlt": "Una ficha de vocabulario en el Apple Watch.", "chatAvailability": "La conexión directa está en pruebas privadas. ChatGPT y Claude están revisando las solicitudes para sus directorios.", "chatHelp": "Cómo conectar Word Garden"});
   var zh = {};
   document.querySelectorAll('[data-i]').forEach(function (el) { zh[el.dataset.i] = el.innerHTML; });
   document.querySelectorAll('[data-alt-i]').forEach(function (el) { zh[el.dataset.altI] = el.alt; });

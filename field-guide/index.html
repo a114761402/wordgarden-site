@@ -260,6 +260,23 @@
 .scene-switch{display:inline-flex;gap:3px;border-radius:11px;padding:3px;background:#d7e2e8;margin-bottom:12px}.scene-switch button{min-height:38px;border:0;border-radius:8px;background:transparent;color:#345060;cursor:pointer;font:inherit;padding:5px 13px}.scene-switch button[aria-pressed=true]{background:white;color:#172f3b;box-shadow:0 1px 5px #21374722}
 .reading-stage{position:relative;min-height:215px;border-radius:14px;overflow:hidden;background:#fffdf6;color:#253f33;padding:19px}.reading-sheet{max-width:84%}.reading-sheet h3{margin:0 0 8px;font-family:Georgia,serif;font-size:24px}.reading-sheet p{margin:0;font-size:15px;line-height:1.45;color:#45574e}
 .floating-word{position:absolute;bottom:15px;right:15px;background:#153e32;color:white;border-radius:13px;box-shadow:0 4px 14px #253c4430;padding:12px 19px;min-width:42%;max-width:90%}.floating-word strong,.full-word strong{display:block;font-size:24px;line-height:1.1}.floating-word small{color:#e2edde}.full-word{min-height:175px;display:grid;align-content:center;justify-items:center;gap:5px}.full-word strong{font-size:40px}.chat-demo h3{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:15px}.chat-demo h3 img{height:23px;width:23px;border-radius:6px}.chat-bubble,.inbox-example{border-radius:14px;padding:15px 17px;background:#fffefa}.chat-bubble p,.inbox-example p{margin:0;line-height:1.4}.chat-bubble mark{background:#deebc7;color:inherit;padding:1px 3px;border-radius:4px}.chat-demo .scene-button{margin-top:12px;font-size:15px}.inbox-example{margin-top:12px;border-left:3px solid #538262}.inbox-example strong{font-size:22px}.inbox-example small{color:#465a50}.scene-feature [hidden]{display:none!important}
+#chat-words .chat-availability {
+  border-inline-start: 2px solid #90ab91;
+  padding-inline-start: .7rem;
+  color: #48604e;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+#chat-result .scene-button { margin-top: 0; }
+#chat-books dl { margin: 0; }
+#chat-books dt { color: #47644e; font-size: .85rem; font-weight: 650; }
+#chat-books dd { margin: 2px 0 0; }
+#chat-books dd + dt { margin-top: 12px; padding-top: 12px; border-top: 1px solid #dce5d8; }
+#chat-books strong, #chat-books small { display: block; overflow-wrap: anywhere; }
+#chat-books strong { font-size: 1.05rem; line-height: 1.4; }
+#chat-books small { margin-top: 2px; font-size: .9rem; }
+.chat-demo .chat-feedback { margin: 10px 0 0; font-size: .9rem; color: #38533f; }
+.chat-demo .chat-feedback:empty { margin: 0; }
 @media(min-width:701px){.chat-words-section{padding:42px 0}.scene-hero .hero-copy .btn-ghost{font-size:15px}}
 @media(max-width:700px){.hero.scene-hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:27px 20px 30px}.scene-hero .hero-copy{display:contents}.scene-hero h1{order:1;font-size:clamp(35px,8.5vw,46px);margin:0 0 10px}.scene-hero .lead{order:2;margin:0 0 16px;font-size:16px}.gesture-scene{order:3;margin-bottom:17px;border-radius:16px}.run-poster{aspect-ratio:1.68}.run-card{border-radius:12px}.scene-hero .cta{order:4}.scene-hero .free-note{order:5;margin:10px 0 0}.device-family{max-width:300px}#floating-window.scene-feature,#chat-words.scene-feature{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.chat-words-section{padding:28px 0}.reading-stage{min-height:210px}.chat-demo,.float-demo{padding:13px}.scene-hero h1 br{display:none}}
 
@@ -402,10 +419,31 @@
       </div>
     </div>
     <div class="chat-words-section"><div class="feature scene-feature reveal" id="chat-words">
-      <div class="copy"><p class="eyebrow">ChatGPT · Claude</p><h2 data-i="chatHeading">把聊到的词带回词表。</h2></div>
-      <div class="chat-demo"><div class="chat-bubble"><h3 data-i="chatExample">对话示例</h3><p id="chat-phrase"></p>
-        <button type="button" class="scene-button" id="chat-save" aria-controls="chat-result" aria-expanded="false" data-i="trySave">试着收藏</button></div>
-        <div id="chat-result" aria-live="polite"><div class="inbox-example" hidden><h3><img src="/assets/zh/icon.png" alt="">Word Garden</h3><strong id="inbox-term"></strong><p id="inbox-meaning"></p><small data-i="exampleKept">单词和例句已加入示例词表</small><p id="inbox-line"></p></div></div>
+      <div class="copy">
+        <p class="eyebrow">ChatGPT · Claude</p>
+        <h2 data-i="chatHeading">把聊到的词和句子留给下次复习。</h2>
+        <p data-i="chatLead">在对话里说出想收藏的词和句子，再打开单词花园同步。</p>
+        <p class="chat-availability" data-i="chatAvailability">直连目前仅限私测，正在等待两个平台的目录审核。</p>
+      </div>
+      <div class="chat-demo">
+        <div class="chat-bubble">
+          <h3 data-i="chatExample">对话示例</h3>
+          <p id="chat-phrase" lang="en">We took a <mark>detour</mark> through the garden.</p>
+          <button type="button" class="scene-button" id="chat-save" aria-controls="chat-result" aria-expanded="false" data-i="trySave">收藏这个词和整句</button>
+        </div>
+        <div id="chat-result" class="inbox-example" hidden>
+          <h3><img src="/assets/zh/icon.png" alt=""><span data-i="chatInbox">单词花园 · 示例收件箱</span></h3>
+          <button type="button" class="scene-button" id="chat-sync" aria-controls="chat-books" aria-expanded="false" data-i="chatSync">在 App 中同步</button>
+          <div id="chat-books" tabindex="-1" hidden>
+            <dl>
+              <dt data-i="chatWordBook">生词本</dt>
+              <dd><strong id="inbox-term"></strong><small id="inbox-meaning"></small></dd>
+              <dt data-i="chatSentenceBook">生句本</dt>
+              <dd><strong id="inbox-line"></strong><small id="inbox-line-meaning"></small></dd>
+            </dl>
+          </div>
+        </div>
+        <p class="chat-feedback" role="status" aria-atomic="true"></p>
       </div>
     </div></div></div>
   <section class="film-section" aria-labelledby="phone-focus-title">
@@ -606,9 +644,9 @@
   Object.assign(T.en,{"chatConceptTag": "Conversation illustration", "chatConceptPrompt": "Teach me a natural Dutch sentence.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Key word", "chatWord": "gezellig", "chatWordMeaning": "cosy and sociable", "chatSentenceLabel": "Key sentence", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "I’m going out to clear my head."});
   Object.assign(T.nl,{"chatConceptTag": "Gespreksillustratie", "chatConceptPrompt": "Leer me een natuurlijke Chinese zin.", "chatConceptAnswer": "<mark>开心</mark> · blij.<br><mark>今天我很开心。</mark>", "chatWordLabel": "Belangrijk woord", "chatWord": "开心", "chatWordMeaning": "blij", "chatSentenceLabel": "Belangrijke zin", "chatSentence": "今天我很开心。", "chatSentenceMeaning": "Vandaag ben ik heel blij."});
   Object.assign(T.es,{"chatConceptTag": "Conversación ilustrativa", "chatConceptPrompt": "Enséñame una frase natural en neerlandés.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Palabra clave", "chatWord": "gezellig", "chatWordMeaning": "acogedor y agradable", "chatSentenceLabel": "Frase clave", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "Voy a salir a despejarme."});
-  Object.assign(T.en, {"releaseStatus": "This site previews version 1.2. The App Store currently offers an earlier version.", "press": "Press kit", "chatTitle": "Save words from AI chats", "chatCopy": "Connect ChatGPT or Claude to add words and examples to your list as you chat.", "study": "Review a word", "lookup": "Look up a word", "notes": "Read your latest note", "carplayCaption": "CarPlay illustration · English with Chinese definitions", "carplayAlt": "Illustration of the CarPlay Now Playing screen with a study card and playback controls.", "macAIAlt": "AI conversation, conversation history and sidebar on Mac.", "ipadAlt": "A vocabulary study card on iPad.", "ipadCaption": "iPad · Study cards", "watchAlt": "A vocabulary study card on Apple Watch."});
-  Object.assign(T.nl, {"releaseStatus": "Deze site laat versie 1.2 zien. In de App Store staat momenteel een eerdere versie.", "press": "Perskit", "chatTitle": "Bewaar woorden uit AI-chats", "chatCopy": "Koppel ChatGPT of Claude om tijdens het chatten woorden en voorbeelden te bewaren.", "study": "Herhaal een woord", "lookup": "Zoek een woord op", "notes": "Lees je laatste notitie", "carplayCaption": "CarPlay-illustratie · Engels met Chinese betekenissen", "carplayAlt": "Illustratie van het CarPlay-scherm ‘Huidige’ met een leerkaart en afspeelknoppen.", "macAIAlt": "AI-gesprek, gespreksgeschiedenis en navigatiekolom op de Mac.", "ipadAlt": "Een leerkaart op de iPad.", "ipadCaption": "iPad · Leerkaarten", "watchAlt": "Een leerkaart op de Apple Watch."});
-  Object.assign(T.es, {"releaseStatus": "Esta web muestra un adelanto de la versión 1.2. La App Store ofrece actualmente una versión anterior.", "press": "Kit de prensa", "chatTitle": "Guarda palabras de tus chats", "chatCopy": "Conecta ChatGPT o Claude para guardar palabras y ejemplos mientras chateas.", "study": "Repasa una palabra", "lookup": "Consulta una palabra", "notes": "Lee tu última nota", "carplayCaption": "Ilustración de CarPlay · inglés con definiciones en chino", "carplayAlt": "Ilustración de la pantalla «En reproducción» de CarPlay con una ficha de estudio y los controles de reproducción.", "macAIAlt": "Conversación con IA, historial y barra lateral en el Mac.", "ipadAlt": "Una ficha de vocabulario en el iPad.", "ipadCaption": "iPad · Fichas de estudio", "watchAlt": "Una ficha de vocabulario en el Apple Watch."});
+  Object.assign(T.en, {"press": "Press kit", "study": "Review a word", "lookup": "Look up a word", "notes": "Read your latest note", "carplayCaption": "CarPlay illustration · English with Chinese definitions", "carplayAlt": "Illustration of the CarPlay Now Playing screen with a study card and playback controls.", "macAIAlt": "AI conversation, conversation history and sidebar on Mac.", "ipadAlt": "A vocabulary study card on iPad.", "ipadCaption": "iPad · Study cards", "watchAlt": "A vocabulary study card on Apple Watch."});
+  Object.assign(T.nl, {"press": "Perskit", "study": "Herhaal een woord", "lookup": "Zoek een woord op", "notes": "Lees je laatste notitie", "carplayCaption": "CarPlay-illustratie · Engels met Chinese betekenissen", "carplayAlt": "Illustratie van het CarPlay-scherm ‘Huidige’ met een leerkaart en afspeelknoppen.", "macAIAlt": "AI-gesprek, gespreksgeschiedenis en navigatiekolom op de Mac.", "ipadAlt": "Een leerkaart op de iPad.", "ipadCaption": "iPad · Leerkaarten", "watchAlt": "Een leerkaart op de Apple Watch."});
+  Object.assign(T.es, {"press": "Kit de prensa", "study": "Repasa una palabra", "lookup": "Consulta una palabra", "notes": "Lee tu última nota", "carplayCaption": "Ilustración de CarPlay · inglés con definiciones en chino", "carplayAlt": "Ilustración de la pantalla «En reproducción» de CarPlay con una ficha de estudio y los controles de reproducción.", "macAIAlt": "Conversación con IA, historial y barra lateral en el Mac.", "ipadAlt": "Una ficha de vocabulario en el iPad.", "ipadCaption": "iPad · Fichas de estudio", "watchAlt": "Una ficha de vocabulario en el Apple Watch."});
   var zh = {};
   document.querySelectorAll('[data-i]').forEach(function (el) { zh[el.dataset.i] = el.innerHTML; });
   document.querySelectorAll('[data-alt-i]').forEach(function (el) { zh[el.dataset.altI] = el.alt; });
@@ -688,10 +726,18 @@
   Object.assign(T.es, {safariCaptureCaption:'iPad · Consulta en Safari',safariCaptureAlt:'Una palabra seleccionada y su definición en Safari en el iPad.'});
   Object.assign(T.nl, {safariCaptureCaption:'iPad · Opzoeken in Safari',safariCaptureAlt:'Een geselecteerd woord en de betekenis ervan in Safari op de iPad.'});
   var scenes = {
-    zh: {phoneGalleryTitle:'iPhone 上的四种用法',sceneTitle:'边走边背，点头就答。', sceneLead:'戴上支持头部追踪的 AirPods。',tapHint:'点按体验',tryNod:'点头 · 记得',tryShake:'摇头 · 想不起',yes:'记得',no:'还没记住',floatHeading:'切到别的 App，词卡还在。',viewChoice:'切换演示画面',viewCard:'词卡',viewReading:'阅读',walkTitle:'周末散步',walkLine:'沿着小路往前走，花园就在拐角处。',chatHeading:'把聊到的词带回词表。',chatExample:'连接后的对话示例',trySave:'试着收藏',undoSave:'撤销收藏',exampleKept:'已加入示例词表',phrase:['We took a ','detour',' through the garden.'],meaning:'绕路',studyLanguage:'en'},
-    en: {phoneGalleryTitle:'Four ways to use your iPhone',sceneTitle:'Take a walk. Nod to answer.',sceneLead:'Listen to words on AirPods with head tracking.',tapHint:'Tap to try',tryNod:'Nod · I know it',tryShake:'Shake · Not yet',yes:'I know it',no:'Not yet',floatHeading:'Switch apps. Keep your word in view.',viewChoice:'Switch demo view',viewCard:'Word card',viewReading:'Reading',walkTitle:'The weekend walk',walkLine:'Follow the little path. The garden is just around the corner.',chatHeading:'Keep a word from your chat.',chatExample:'Example with a connected chat',trySave:'Try saving the word',undoSave:'Undo save',exampleKept:'Added to the sample word list',phrase:['We nemen een ','omweg',' door de tuin.'],meaning:'detour',studyLanguage:'nl'},
-    nl: {phoneGalleryTitle:'Vier manieren om te leren op je iPhone',sceneTitle:'Wandel en leer. Knik als je het weet.',sceneLead:'Luister naar woorden met AirPods die hoofdtracking ondersteunen.',tapHint:'Tik om te proberen',tryNod:'Knik · Ken ik',tryShake:'Schud · Nog niet',yes:'Ken ik',no:'Nog niet',floatHeading:'Wissel van app. Houd je woord in beeld.',viewChoice:'Wissel van voorbeeld',viewCard:'Woordkaart',viewReading:'Lezen',walkTitle:'Een weekendwandeling',walkLine:'Volg het smalle pad. De tuin ligt net om de hoek.',chatHeading:'Bewaar een woord uit je chat.',chatExample:'Voorbeeld van een gekoppelde chat',trySave:'Probeer dit woord te bewaren',undoSave:'Ongedaan maken',exampleKept:'Toegevoegd aan de voorbeeldlijst',phrase:['我们','绕路','去了花园。'],meaning:'een omweg maken',studyLanguage:'zh-Hans'},
-    es: {phoneGalleryTitle:'Cuatro formas de aprender en el iPhone',sceneTitle:'Sal a caminar. Responde con un gesto.',sceneLead:'Escucha palabras con AirPods compatibles con el seguimiento de la cabeza.',tapHint:'Toca para probar',tryNod:'Asiente · La sé',tryShake:'Niega · Todavía no',yes:'La sé',no:'Todavía no',floatHeading:'Cambia de app sin perder la palabra.',viewChoice:'Cambiar la vista de ejemplo',viewCard:'Tarjeta',viewReading:'Lectura',walkTitle:'Un paseo de fin de semana',walkLine:'Sigue el sendero. El jardín está justo a la vuelta de la esquina.',chatHeading:'Guarda una palabra de tu chat.',chatExample:'Ejemplo de un chat conectado',trySave:'Prueba a guardar la palabra',undoSave:'Deshacer',exampleKept:'Añadida a la lista de ejemplo',phrase:['We nemen een ','omweg',' door de tuin.'],meaning:'desvío',studyLanguage:'nl'}
+    zh: {phoneGalleryTitle:'iPhone 上的四种用法',sceneTitle:'边走边背，点头就答。', sceneLead:'戴上支持头部追踪的 AirPods。',tapHint:'点按体验',tryNod:'点头 · 记得',tryShake:'摇头 · 想不起',yes:'记得',no:'还没记住',floatHeading:'切到别的 App，词卡还在。',viewChoice:'切换演示画面',viewCard:'词卡',viewReading:'阅读',walkTitle:'周末散步',walkLine:'沿着小路往前走，花园就在拐角处。',chatHeading:'把聊到的词和句子留给下次复习。', chatLead:'在对话里说出想收藏的词和句子，再打开单词花园同步。', chatAvailability:'直连目前仅限私测，正在等待两个平台的目录审核。',
+      chatExample:'对话示例', trySave:'收藏这个词和整句', undoSave:'撤销示例收藏', chatInbox:'单词花园 · 示例收件箱', chatSync:'在 App 中同步', chatWordBook:'生词本', chatSentenceBook:'生句本', chatSaved:'示例收件箱已收到一个词和一句话。', chatSynced:'同步完成，可在生词本和生句本里复习。',
+      phrase:['We took a ','detour',' through the garden.'], meaning:'绕路', sentenceMeaning:'我们绕道穿过了花园。', studyLanguage:'en'},
+    en: {phoneGalleryTitle:'Four ways to use your iPhone',sceneTitle:'Take a walk. Nod to answer.',sceneLead:'Listen to words on AirPods with head tracking.',tapHint:'Tap to try',tryNod:'Nod · I know it',tryShake:'Shake · Not yet',yes:'I know it',no:'Not yet',floatHeading:'Switch apps. Keep your word in view.',viewChoice:'Switch demo view',viewCard:'Word card',viewReading:'Reading',walkTitle:'The weekend walk',walkLine:'Follow the little path. The garden is just around the corner.',chatHeading:'Keep a word and the sentence it came from.', chatLead:'In your chat, ask to save both. Then open Word Garden and sync them to your study books.', chatAvailability:'Direct connections are in private testing. Both directory listings are under review.',
+      chatExample:'Example conversation', trySave:'Save this word and sentence', undoSave:'Undo example save', chatInbox:'Word Garden · Sample inbox', chatSync:'Sync in the app', chatWordBook:'My notebook', chatSentenceBook:'My sentences', chatSaved:'The sample inbox received one word and one sentence.', chatSynced:'Synced to your word and sentence notebooks.',
+      phrase:['We nemen een ','omweg',' door de tuin.'], meaning:'detour', sentenceMeaning:'We’re taking a detour through the garden.', studyLanguage:'nl'},
+    nl: {phoneGalleryTitle:'Vier manieren om te leren op je iPhone',sceneTitle:'Wandel en leer. Knik als je het weet.',sceneLead:'Luister naar woorden met AirPods die hoofdtracking ondersteunen.',tapHint:'Tik om te proberen',tryNod:'Knik · Ken ik',tryShake:'Schud · Nog niet',yes:'Ken ik',no:'Nog niet',floatHeading:'Wissel van app. Houd je woord in beeld.',viewChoice:'Wissel van voorbeeld',viewCard:'Woordkaart',viewReading:'Lezen',walkTitle:'Een weekendwandeling',walkLine:'Volg het smalle pad. De tuin ligt net om de hoek.',chatHeading:'Bewaar een woord én de zin waarin het staat.', chatLead:'Vraag in je chat om beide te bewaren. Open daarna Word Garden en synchroniseer je woorden en zinnen.', chatAvailability:'De directe koppelingen worden privé getest. Beide platforms beoordelen de aanvraag voor hun catalogus.',
+      chatExample:'Voorbeeldgesprek', trySave:'Bewaar dit woord en deze zin', undoSave:'Voorbeeld ongedaan maken', chatInbox:'Word Garden · Voorbeeldinbox', chatSync:'Synchroniseer in de app', chatWordBook:'Mijn woordenschrift', chatSentenceBook:'Mijn zinnen', chatSaved:'De voorbeeldinbox heeft één woord en één zin ontvangen.', chatSynced:'Het woord en de zin staan nu in je boekjes.',
+      phrase:['我们','绕路','去了花园。'], meaning:'een omweg maken', sentenceMeaning:'We zijn met een omweg naar de tuin gegaan.', studyLanguage:'zh-Hans'},
+    es: {phoneGalleryTitle:'Cuatro formas de aprender en el iPhone',sceneTitle:'Sal a caminar. Responde con un gesto.',sceneLead:'Escucha palabras con AirPods compatibles con el seguimiento de la cabeza.',tapHint:'Toca para probar',tryNod:'Asiente · La sé',tryShake:'Niega · Todavía no',yes:'La sé',no:'Todavía no',floatHeading:'Cambia de app sin perder la palabra.',viewChoice:'Cambiar la vista de ejemplo',viewCard:'Tarjeta',viewReading:'Lectura',walkTitle:'Un paseo de fin de semana',walkLine:'Sigue el sendero. El jardín está justo a la vuelta de la esquina.',chatHeading:'Guarda una palabra junto con su frase.', chatLead:'Pide en el chat que se guarden las dos. Después, abre Word Garden y sincronízalas con tus cuadernos.', chatAvailability:'Las conexiones directas están en pruebas privadas. Ambas plataformas están revisando su inclusión en sus catálogos.',
+      chatExample:'Conversación de ejemplo', trySave:'Guardar esta palabra y su frase', undoSave:'Deshacer el guardado', chatInbox:'Word Garden · Bandeja de ejemplo', chatSync:'Sincronizar en la app', chatWordBook:'Mi cuaderno', chatSentenceBook:'Mis frases', chatSaved:'La bandeja de ejemplo ha recibido una palabra y una frase.', chatSynced:'La palabra y la frase ya están en tus cuadernos.',
+      phrase:['We nemen een ','omweg',' door de tuin.'], meaning:'rodeo', sentenceMeaning:'Damos un rodeo por el jardín.', studyLanguage:'nl'}
   };
   Object.keys(scenes).forEach(function (lang) { Object.assign(T[lang],scenes[lang]); });
   var runIndex = 0;
@@ -724,9 +770,19 @@
     document.getElementById('view-reading').setAttribute('aria-pressed',String(reading));
     document.getElementById('view-card').setAttribute('aria-pressed',String(!reading));
   }
-  function showInbox(lang,saved) {
-    inbox.hidden=!saved;chatButton.setAttribute('aria-expanded',String(saved));
-    chatButton.textContent=saved?scenes[lang].undoSave:scenes[lang].trySave;
+  var syncButton = document.getElementById('chat-sync');
+  var chatBooks = document.getElementById('chat-books');
+  var chatFeedback = document.querySelector('.chat-feedback');
+  function showChatStage(lang, stage) {
+    var saved = stage !== 'chat';
+    var synced = stage === 'books';
+    inbox.hidden = !saved;
+    chatBooks.hidden = !synced;
+    syncButton.hidden = synced;
+    chatButton.setAttribute('aria-expanded', String(saved));
+    syncButton.setAttribute('aria-expanded', String(synced));
+    chatButton.textContent = saved ? scenes[lang].undoSave : scenes[lang].trySave;
+    chatFeedback.textContent = synced ? scenes[lang].chatSynced : (saved ? scenes[lang].chatSaved : '');
   }
   function resetScenes(lang) {
     var deck=decks[lang],scene=scenes[lang],phrase=scene.phrase;
@@ -738,13 +794,21 @@
     mark.textContent=phrase[1];bubble.replaceChildren(phrase[0],mark,phrase[2]);bubble.lang=scene.studyLanguage;
     var term=document.getElementById('inbox-term'),line=document.getElementById('inbox-line');
     term.textContent=phrase[1];term.lang=scene.studyLanguage;line.textContent=phrase.join('');line.lang=scene.studyLanguage;
-    document.getElementById('inbox-meaning').textContent=scene.meaning;showInbox(lang,false);
+    document.getElementById('inbox-meaning').textContent=scene.meaning;
+    document.getElementById('inbox-line-meaning').textContent=scene.sentenceMeaning;
+    showChatStage(lang, 'chat');
   }
   document.getElementById('run-nod').addEventListener('click',function(){answerRun(true);});
   document.getElementById('run-shake').addEventListener('click',function(){answerRun(false);});
   document.getElementById('view-reading').addEventListener('click',function(){switchView(true,true);});
   document.getElementById('view-card').addEventListener('click',function(){switchView(false,true);});
-  chatButton.addEventListener('click',function(){showInbox(demoLang,inbox.hidden);});
+  chatButton.addEventListener('click', function () {
+    showChatStage(demoLang, inbox.hidden ? 'inbox' : 'chat');
+  });
+  syncButton.addEventListener('click', function () {
+    showChatStage(demoLang, 'books');
+    chatBooks.focus({preventScroll: true});
+  });
 
   var imageGeneration = 0;
   function setLang(lang) {
