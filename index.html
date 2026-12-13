@@ -18,6 +18,7 @@
 <link rel="apple-touch-icon" href="/assets/zh/icon.png">
 <link rel="stylesheet" href="/light.css">
 <link rel="stylesheet" href="/responsive-v26.css?v=4c637ea7d143">
+<link rel="stylesheet" href="/language-menu.css?v=1">
 
 <style>
 /* Keep the original app pixels and transparent corners visible. */
@@ -385,8 +386,7 @@
   .site-header .brand { grid-area: 1 / 1; }
   .site-header .spacer { display: none; }
   .site-header .store-link { grid-area: 1 / 2; }
-  .site-header .lang { grid-area: 2 / 1 / 3 / -1; width: auto; justify-self: start; }
-  #site-language-select { width: 140px; }
+  .site-header .lang-menu { grid-area: 2 / 1 / 3 / -1; justify-self: start; }
 }
 </style>
 </head>
@@ -395,15 +395,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="/assets/zh/icon.png" alt=""><span>Word Garden Daily</span></a>
     <div class="spacer"></div>
-    <div id="site-languages" class="lang" role="group" aria-label="Language">
-      <select id="site-language-select" aria-label="Language / 语言">
-        <option value="zh">中文</option><option value="en">English</option><option value="nl">Nederlands</option><option value="es">Español</option>
-      </select>
-      <button type="button" data-lang="zh">中文</button>
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="nl">NL</button>
-      <button type="button" data-lang="es">ES</button>
-    </div>
+    <div id="site-languages" class="lang-menu"></div>
     <a class="btn btn-sm store-link" href="https://apps.apple.com/app/id6821732641">
       <span class="visually-hidden" data-i="storeSmall">下载于</span>
       <span data-i="storeBig">App Store</span>
@@ -609,6 +601,7 @@
 </footer>
 
 <script src="/language.js"></script>
+<script src="/language-menu.js?v=1"></script>
 <script>
 (function () {
   var T = {
@@ -929,8 +922,7 @@
       video.poster = '/assets/' + lang + '/poster-v2.jpg?v=v2';
       if (lang === 'es') { var p = new Image(); p.onerror = function () { if (video.poster.indexOf('/' + lang + '/') >= 0) video.poster = '/assets/en/poster-v2.jpg?v=v2'; }; p.src = video.poster; }
     }
-    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
-    document.getElementById('site-language-select').value = lang;
+    languageMenu.set(lang);
     document.querySelector('.sentence-edit').lang = lang === 'zh' ? 'en' : lang;
     document.querySelector('.claude-fallback').open = false;
     demoLang = lang;
@@ -944,6 +936,7 @@
     setSaved(false);
 
   }
+  var languageMenu = WordGardenLanguageMenu.init(document.getElementById('site-languages'), function (lang) { chooseLanguage(lang); });
   var selected = WordGardenLanguage.resolve({
     query: new URLSearchParams(location.search).get('lang'),
     saved: WordGardenLanguage.readSaved(),
@@ -957,12 +950,6 @@
     try { history.replaceState(null, '', url); } catch (e) {}
     setLang(lang);
   }
-  document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { chooseLanguage(b.dataset.lang); });
-  });
-  document.getElementById('site-language-select').addEventListener('change', function () {
-    chooseLanguage(this.value);
-  });
 
   // Keep the focused phone card fully visible, including the last snap item.
   document.querySelectorAll('.phone-track').forEach(function (track) {

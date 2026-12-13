@@ -3,7 +3,8 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 site="$here/../launch-2026-11-18/site"
-web="$here/../.."
+# The site folder moved to the assets workspace on 2026-12-11; public data stays in the code repo.
+web="$HOME/Documents/2026-10-19-workgarden"
 python3 - "$site" "$here" "$web/public" <<'PY'
 from pathlib import Path
 from html.parser import HTMLParser
@@ -15,6 +16,7 @@ guide = (destination / 'field-guide/index.html').read_text()
 homepage = guide.replace('<meta name="robots" content="noindex">\n', '', 1)
 runtime = ['press/index.html', 'privacy.html', 'support.html', 'open-data.html',
            'light.css', 'responsive-v26.css', 'language.js', 'document-language.js',
+           'language-menu.js', 'language-menu.css',
            'assets/carplay-film-v1.webp',
            'assets/airpods-gesture-nod-v1.webp', 'assets/airpods-gesture-shake-v1.webp',
            'assets/ecosystem-realistic-v9-800.webp',

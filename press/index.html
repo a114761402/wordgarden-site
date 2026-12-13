@@ -6,13 +6,16 @@
 <title>Word Garden Daily · Press</title>
 <meta name="description" content="Press kit for Word Garden Daily: facts, images, film and contact.">
 <link rel="icon" type="image/png" href="../assets/en/icon.png">
+<link rel="stylesheet" href="../language-menu.css?v=1">
 <style>
   :root {
     --bg: #F7F5EF; --card: #FFFFFF; --ink: #1E3123; --muted: #5B6B5E; --line: #E5E2D8; --green: #2E7D4F; --seg: #ECE9E0; --seg-on: #FFFFFF;
+    --lang-menu-chip: #ECE9E0; --lang-menu-chip-hover: #E3DFD4; --lang-menu-ink: #1E3123; --lang-menu-muted: #5B6B5E; --lang-menu-bg: #FFFFFF; --lang-menu-line: #E5E2D8; --lang-menu-focus: #2E7D4F;
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Helvetica Neue", Helvetica, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #121814; --card: #1B231E; --ink: #E6EDE7; --muted: #A1B0A5; --line: #2B352F; --green: #74C493; --seg: #222B25; --seg-on: #2F3A33; }
+    :root { --bg: #121814; --card: #1B231E; --ink: #E6EDE7; --muted: #A1B0A5; --line: #2B352F; --green: #74C493; --seg: #222B25; --seg-on: #2F3A33;
+      --lang-menu-chip: #2F3A33; --lang-menu-chip-hover: #3A463E; --lang-menu-ink: #E6EDE7; --lang-menu-muted: #A1B0A5; --lang-menu-bg: #1B231E; --lang-menu-line: #2B352F; --lang-menu-focus: #74C493; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; }
@@ -23,9 +26,6 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); text-decoration: none; }
   .brand { white-space: nowrap; }
   .brand img { flex: none; width: 30px; height: 30px; border-radius: 8px; }
-  .lang { display: flex; background: var(--seg); border-radius: 999px; padding: 3px; }
-  .lang button { border: 0; background: none; font: inherit; font-size: 13px; color: var(--muted); padding: 5px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-  .lang button[aria-pressed="true"] { background: var(--seg-on); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   header { text-align: center; }
   header.wrap { padding-top: 64px; padding-bottom: 36px; }
   header img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
@@ -56,7 +56,6 @@
     header.wrap { padding-top: 40px; padding-bottom: 28px; }
     .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .asset .thumb { height: 120px; }
-    .lang button { padding: 5px 8px; }
     .brand span { font-size: 15px; }
   }
 </style>
@@ -65,9 +64,7 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="../?lang=en"><img src="../assets/en/icon.png" alt=""><span>Word Garden Daily</span></a>
-    <div class="lang" role="group" aria-label="Language">
-      <button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="nl">NL</button><button data-lang="es">ES</button>
-    </div>
+    <div id="site-languages" class="lang-menu"></div>
   </div>
 </nav>
 
@@ -142,6 +139,7 @@
 </footer>
 
 <script src="../language.js"></script>
+<script src="../language-menu.js?v=1"></script>
 <script>
 var T = {
   en: {
@@ -250,19 +248,16 @@ function setLang(lang) {
   document.querySelectorAll('a[data-href]').forEach(function (el) {
     el.href = '../assets/' + lang + '/' + el.dataset.href;
   });
-  document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
+  languageMenu.set(lang);
   document.querySelector('nav .brand').href = '../?lang=' + lang;
   document.querySelector('[data-i="privacy"]').href = '../privacy.html#' + lang;
 }
-document.querySelectorAll('.lang button').forEach(function (button) {
-  button.addEventListener('click', function () {
-    var lang = button.dataset.lang;
+var languageMenu = WordGardenLanguageMenu.init(document.getElementById('site-languages'), function (lang) {
     WordGardenLanguage.remember(lang);
     var url = new URL(location.href);
     url.searchParams.set('lang', lang);
     try { history.replaceState(null, '', url); } catch (e) {}
     setLang(lang);
-  });
 });
 setLang(WordGardenLanguage.resolve({
   query: new URLSearchParams(location.search).get('lang'),
