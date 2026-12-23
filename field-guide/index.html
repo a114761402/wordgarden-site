@@ -292,6 +292,47 @@
 }
 .site-header .store-link:hover { background: #353537; }
 
+
+/* Hero: the title, a word to answer, and the two ways in. */
+.top-hero { padding-block: clamp(26px, 5vw, 64px) clamp(18px, 3vw, 36px); }
+.th-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: center; gap: clamp(24px, 5vw, 72px); }
+.top-hero h1 { margin: 0; font-size: clamp(34px, 5vw, 60px); line-height: 1.06; letter-spacing: -.04em; text-wrap: balance; }
+.top-hero h1 br { display: none; }
+.top-hero .free-note { margin: 8px 0 0; }
+.th-sub { margin: 14px 0 0; max-width: 34em; color: #5d5d62; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.45; }
+@media (max-width: 760px) { .th-sub { margin-inline: auto; } }
+.th-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.th-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.th-try { background: #2e7349; color: #fff; }
+.th-try:hover { background: #276340; }
+.th-store { background: #1d1d1f; color: #fff; }
+.th-store:hover { background: #353537; }
+.th-btn:focus-visible, .th-card button:focus-visible, .th-card a:focus-visible { outline: 3px solid #0066cc; outline-offset: 3px; }
+.th-card { min-height: 236px; padding: 20px 22px 22px; border-radius: 22px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 20px 44px -28px rgba(0,0,0,.3); }
+.th-card-label { margin: 0; color: #2e7349; font-size: 14px; font-weight: 600; }
+.th-term-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.th-term { font-size: clamp(34px, 4vw, 44px); line-height: 1.1; font-weight: 650; letter-spacing: -.02em; }
+.th-speaker { display: inline-grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 50%; background: #f0f0f2; color: #1d1d1f; cursor: pointer; }
+.th-phonetic { margin: 4px 0 0; color: #626267; font-size: 15px; }
+.th-answers { display: flex; gap: 10px; margin-top: 20px; }
+.th-answers button { flex: 1; min-height: 50px; border: 0; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.th-know { background: #2e7349; color: #fff; }
+.th-not-yet { background: #fbf1e3; color: #9a5b10; }
+.th-back { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e3e3e8; }
+.th-said { display: inline-block; margin: 0; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #edf5ef; color: #2e7349; }
+.th-said.is-missed { background: #fbf1e3; color: #9a5b10; }
+.th-meaning { margin: 8px 0 0; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.th-example { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
+.th-translation { margin: 2px 0 0; color: #626267; font-size: 15px; }
+.th-more { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 16px; border-radius: 14px; background: #1d1d1f; color: #fff; font-weight: 600; text-decoration: none; }
+.film-first .film-title { margin: 0; text-align: center; font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.03em; }
+@media (max-width: 760px) {
+  .th-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .th-copy { text-align: center; }
+  .th-actions { justify-content: center; margin-top: 18px; }
+  .th-btn { flex: 1 1 150px; }
+  .th-card { min-height: 0; }
+}
 .film-first { padding-block: clamp(24px, 3.5vw, 52px); }
 .film-first .wrap { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .film-first .film-intro { text-align: center; }
@@ -383,17 +424,18 @@
   .film-first .wrap { gap: 16px; }
 }
 @media (max-width: 480px) {
-  html { scroll-padding-top: 115px; }
+  html { scroll-padding-top: 76px; }
   .site-header .wrap {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px 12px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
     padding-block: 8px;
   }
-  .site-header .brand { grid-area: 1 / 1; }
+  .site-header .brand { grid-area: 1 / 1; min-width: 0; }
   .site-header .spacer { display: none; }
-  .site-header .store-link { grid-area: 1 / 2; }
-  .site-header .lang-menu { grid-area: 2 / 1 / 3 / -1; justify-self: start; }
+  .site-header .lang-menu { grid-area: 1 / 2; }
+  .site-header .store-link { grid-area: 1 / 3; }
 }
 </style>
 </head>
@@ -411,13 +453,53 @@
 </nav>
 
 <main>
+  <section class="top-hero" aria-labelledby="hero-title">
+    <div class="wrap th-grid">
+      <div class="th-copy">
+        <h1 id="hero-title" data-i="h1">让背单词成为生活</h1>
+        <p class="th-sub" data-i="heroSub">在 iPhone、iPad、Mac 和 Apple Watch 上背单词：英语、荷兰语、中文、瑞典语。</p>
+        <p class="free-note" data-i="allFree">所有功能免费</p>
+        <div class="th-actions">
+          <a class="th-btn th-try" href="/demo/" data-query-page="/demo/" data-i="heroTry">在浏览器里试试</a>
+          <a class="th-btn th-store" href="https://apps.apple.com/app/id6821732641"><span class="visually-hidden" data-i="storeSmall">下载于</span><span data-i="storeBig">App Store</span></a>
+        </div>
+      </div>
+      <p id="th-status" class="visually-hidden" aria-live="polite"></p>
+      <div class="th-card" id="th-card"><p class="th-card-label" data-i="heroCardLabel">试一个词</p></div>
+    </div>
+  </section>
+
+    <section class="chat-words-section" aria-labelledby="chat-heading"><div class="wrap"><div class="feature scene-feature" id="chat-words">
+      <div class="copy">
+        <p class="eyebrow">ChatGPT · Claude</p>
+        <h2 id="chat-heading" data-i="chatHeading"><span class="nw">把聊到的词和句子</span><span class="nw">留给下次复习。</span></h2>
+        <p data-i="chatLead">在 ChatGPT 或 Claude 里遇到生词，说一句“保存”，词和整句就进入你的单词花园，到了该复习的时候再回来。</p>
+        <p class="chat-availability" data-i="chatAvailability">Word Garden Daily 插件已在 ChatGPT 中提供，也已列入 Claude 的连接器目录。</p>
+        <p class="chat-links"><a href="/connect/" data-query-page="/connect/" data-i="connectLink">怎么连接 ChatGPT 或 Claude</a></p>
+      </div>
+      <div class="chat-demo">
+        <ol class="chat-steps">
+          <li data-i="chatStep1">连接一次后，说“保存这个词”</li>
+          <li data-i="chatStep2">打开单词花园，词和整句已经在里面</li>
+          <li data-i="chatStep3">到时间，它会回来让你复习</li>
+        </ol>
+        <div id="chat-result" class="inbox-example">
+          <h3><img src="/assets/zh/icon.png" alt=""><span data-i="chatInbox">单词花园 · 刚保存</span></h3>
+          <div id="chat-books">
+            <dl>
+              <dt data-i="chatWordBook">生词本</dt>
+              <dd><strong id="inbox-term"></strong><small id="inbox-meaning"></small></dd>
+              <dt data-i="chatSentenceBook">生句本</dt>
+              <dd><strong id="inbox-line"></strong><small id="inbox-line-meaning"></small></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div></div></section>
+
   <section class="film-section film-first" id="film" aria-labelledby="film-title">
     <div class="wrap">
-      <div class="film-intro">
-        <p class="eyebrow" data-i="watch">介绍片</p>
-        <h1 id="film-title" data-i="h1">让背单词成为生活</h1>
-        <p class="free-note" data-i="allFree">所有功能免费</p>
-      </div>
+      <h2 id="film-title" class="film-title" data-i="watch">介绍片</h2>
       <div class="film">
         <video controls playsinline preload="none" poster="/assets/zh/poster-v2.jpg?v=v2" data-src="film-duo-unfold-v1.mp4" data-poster="poster-v2.jpg?v=v2">
           <source src="/assets/zh/film-duo-unfold-v1.mp4" type="video/mp4">
@@ -520,33 +602,7 @@
         </div>
       </div>
     </div>
-    <div class="chat-words-section"><div class="feature scene-feature reveal" id="chat-words">
-      <div class="copy">
-        <p class="eyebrow">ChatGPT · Claude</p>
-        <h2 data-i="chatHeading"><span class="nw">把聊到的词和句子</span><span class="nw">留给下次复习。</span></h2>
-        <p data-i="chatLead">在 ChatGPT 或 Claude 里遇到生词，说一句“保存”，词和整句就进入你的单词花园，到了该复习的时候再回来。</p>
-        <p class="chat-availability" data-i="chatAvailability">Word Garden 插件已在 ChatGPT 中提供，Word Garden 连接器已列入 Claude 目录。</p>
-        <p class="chat-links"><a href="https://chatgpt.com/plugins/plugin_asdk_app_6b19fc7c9ea88191b01cca435da59c50" rel="noopener" data-i="chatLinkGpt">在 ChatGPT 中查看插件</a><span aria-hidden="true"> · </span><a href="https://claude.ai/directory/word-garden" rel="noopener" data-i="chatLinkClaude">在 Claude 目录中查看连接器</a></p>
-      </div>
-      <div class="chat-demo">
-        <ol class="chat-steps">
-          <li data-i="chatStep1">说“保存这个词”</li>
-          <li data-i="chatStep2">打开单词花园，词和整句已经在里面</li>
-          <li data-i="chatStep3">到时间，它会回来让你复习</li>
-        </ol>
-        <div id="chat-result" class="inbox-example">
-          <h3><img src="/assets/zh/icon.png" alt=""><span data-i="chatInbox">单词花园 · 刚保存</span></h3>
-          <div id="chat-books">
-            <dl>
-              <dt data-i="chatWordBook">生词本</dt>
-              <dd><strong id="inbox-term"></strong><small id="inbox-meaning"></small></dd>
-              <dt data-i="chatSentenceBook">生句本</dt>
-              <dd><strong id="inbox-line"></strong><small id="inbox-line-meaning"></small></dd>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </div></div></div>
+    </div>
 <section class="screen-section secondary-devices"><div class="wrap"><div class="sec-head"><h2 data-i="secondaryTitle">也能在这些设备上学</h2></div><div class="secondary-device-grid"><article class="secondary-device-group ipad-group"><div class="feature reveal" id="safari">
       <div class="copy">
         <p class="eyebrow" data-i="f5e">Safari</p>
@@ -824,16 +880,16 @@
   Object.assign(T.es, {safariCaptureCaption:'iPad · Consulta en Safari',safariCaptureAlt:'Una palabra seleccionada y su definición en Safari en el iPad.'});
   Object.assign(T.nl, {safariCaptureCaption:'iPad · Opzoeken in Safari',safariCaptureAlt:'Een geselecteerd woord en de betekenis ervan in Safari op de iPad.'});
   var scenes = {
-    zh: {chatLinkGpt:"在 ChatGPT 中查看插件", chatLinkClaude:"在 Claude 目录中查看连接器", chatStep1:"说“保存这个词”", chatStep2:"打开单词花园，词和整句已经在里面", chatStep3:"到时间，它会回来让你复习", phoneGalleryTitle:'iPhone 上的四种用法',floatHeading:'切到别的 App，词卡还在。',viewChoice:'切换演示画面',viewCard:'词卡',viewReading:'阅读',walkTitle:'周末散步',walkLine:'沿着小路往前走，花园就在拐角处。',chatHeading:'<span class="nw">把聊到的词和句子</span><span class="nw">留给下次复习。</span>', chatLead:"在 ChatGPT 或 Claude 里遇到生词，说一句“保存”，词和整句就进入你的单词花园，到了该复习的时候再回来。", chatAvailability:"Word Garden 插件已在 ChatGPT 中提供，Word Garden 连接器已列入 Claude 目录。",
+    zh: {heroSub:"在 iPhone、iPad、Mac 和 Apple Watch 上背单词：英语、荷兰语、中文、瑞典语。", heroLangs:{en:"英语",nl:"荷兰语",zh:"中文",sv:"瑞典语"}, heroTry:"在浏览器里试试", heroCardLabel:"试一个词", heroKnow:"认识", heroNotYet:"还不会", heroSaidKnow:"你选了：认识", heroSaidMissed:"你选了：还不会", heroMore:"接着学完 10 个词", heroListen:"听发音", connectLink:"怎么连接 ChatGPT 或 Claude", chatLinkGpt:"在 ChatGPT 中查看插件", chatLinkClaude:"在 Claude 目录中查看连接器", chatStep1:"连接一次后，说“保存这个词”", chatStep2:"打开单词花园，词和整句已经在里面", chatStep3:"到时间，它会回来让你复习", phoneGalleryTitle:'iPhone 上的四种用法',floatHeading:'切到别的 App，词卡还在。',viewChoice:'切换演示画面',viewCard:'词卡',viewReading:'阅读',walkTitle:'周末散步',walkLine:'沿着小路往前走，花园就在拐角处。',chatHeading:'<span class="nw">把聊到的词和句子</span><span class="nw">留给下次复习。</span>', chatLead:"在 ChatGPT 或 Claude 里遇到生词，说一句“保存”，词和整句就进入你的单词花园，到了该复习的时候再回来。", chatAvailability:"Word Garden Daily 插件已在 ChatGPT 中提供，也已列入 Claude 的连接器目录。",
       chatExample:'对话示例', trySave:'收藏这个词和整句', undoSave:'撤销示例收藏', chatInbox:"单词花园 · 刚保存", chatSync:'在 App 中同步', chatWordBook:'生词本', chatSentenceBook:'生句本', chatSaved:'示例收件箱已收到一个词和一句话。', chatSynced:'同步完成，可在生词本和生句本里复习。',
       phrase:['We took a ','detour',' through the garden.'], meaning:'绕路', sentenceMeaning:'我们绕道穿过了花园。', studyLanguage:'en'},
-    en: {chatLinkGpt:"See the plugin in ChatGPT", chatLinkClaude:"See the connector in Claude", chatStep1:"Say “save this word”", chatStep2:"Open Word Garden: the word and sentence are already there", chatStep3:"It comes back when it’s time to review", phoneGalleryTitle:'Four ways to use your iPhone',ecosystemTitle:'Learn words across your Apple devices',floatHeading:'Switch apps. Keep your word in view.',viewChoice:'Switch demo view',viewCard:'Word card',viewReading:'Reading',walkTitle:'The weekend walk',walkLine:'Follow the little path. The garden is just around the corner.',chatHeading:'Keep a word and the sentence it came from.', chatLead:"Meet a new word in ChatGPT or Claude? Ask to save it. The word and its sentence go straight into Word Garden and come back when it’s time to review.", chatAvailability:"The Word Garden plugin is available in ChatGPT, and the Word Garden connector is listed in the Claude directory.",
+    en: {heroSub:"A vocabulary app for iPhone, iPad, Mac and Apple Watch: English, Dutch, Chinese and Swedish.", heroLangs:{en:"English",nl:"Dutch",zh:"Chinese",sv:"Swedish"}, heroTry:"Try it in your browser", heroCardLabel:"Try a word", heroKnow:"I know it", heroNotYet:"Not yet", heroSaidKnow:"You said: I know it", heroSaidMissed:"You said: Not yet", heroMore:"Keep going: 10 words", heroListen:"Listen", connectLink:"How to connect ChatGPT or Claude", chatLinkGpt:"See the plugin in ChatGPT", chatLinkClaude:"See the connector in Claude", chatStep1:"Once connected, say “save this word”", chatStep2:"Open Word Garden: the word and sentence are already there", chatStep3:"It comes back when it’s time to review", phoneGalleryTitle:'Four ways to use your iPhone',ecosystemTitle:'Learn words across your Apple devices',floatHeading:'Switch apps. Keep your word in view.',viewChoice:'Switch demo view',viewCard:'Word card',viewReading:'Reading',walkTitle:'The weekend walk',walkLine:'Follow the little path. The garden is just around the corner.',chatHeading:'Keep a word and the sentence it came from.', chatLead:"Meet a new word in ChatGPT or Claude? Ask to save it. The word and its sentence go straight into Word Garden and come back when it’s time to review.", chatAvailability:"The Word Garden Daily plugin is available in ChatGPT and listed in the Claude connectors directory.",
       chatExample:'Example conversation', trySave:'Save this word and sentence', undoSave:'Undo example save', chatInbox:"Word Garden · Just saved", chatSync:'Sync in the app', chatWordBook:'My notebook', chatSentenceBook:'My sentences', chatSaved:'The sample inbox received one word and one sentence.', chatSynced:'Synced to your word and sentence notebooks.',
       phrase:['We nemen een ','omweg',' door de tuin.'], meaning:'detour', sentenceMeaning:'We’re taking a detour through the garden.', studyLanguage:'nl'},
-    nl: {chatLinkGpt:"Bekijk de plug-in in ChatGPT", chatLinkClaude:"Bekijk de connector in Claude", chatStep1:"Zeg „bewaar dit woord”", chatStep2:"Open Word Garden: het woord en de zin staan al klaar", chatStep3:"Het komt terug als het tijd is om te herhalen", phoneGalleryTitle:'Vier manieren om te leren op je iPhone',ecosystemTitle:'Leer woorden op je Apple-apparaten',floatHeading:'Wissel van app. Houd je woord in beeld.',viewChoice:'Wissel van voorbeeld',viewCard:'Woordkaart',viewReading:'Lezen',walkTitle:'Een weekendwandeling',walkLine:'Volg het smalle pad. De tuin ligt net om de hoek.',chatHeading:'Bewaar een woord én de zin waarin het staat.', chatLead:"Kom je in ChatGPT of Claude een nieuw woord tegen? Vraag om het te bewaren. Het woord en de zin gaan direct naar Word Garden en komen terug als het tijd is om te herhalen.", chatAvailability:"De Word Garden-plug-in is beschikbaar in ChatGPT en de Word Garden-connector staat in de Claude-catalogus.",
+    nl: {heroSub:"Woordjes leren op iPhone, iPad, Mac en Apple Watch: Engels, Nederlands, Chinees en Zweeds.", heroLangs:{en:"Engels",nl:"Nederlands",zh:"Chinees",sv:"Zweeds"}, heroTry:"Probeer het in je browser", heroCardLabel:"Probeer een woord", heroKnow:"Ken ik", heroNotYet:"Nog niet", heroSaidKnow:"Jouw antwoord: Ken ik", heroSaidMissed:"Jouw antwoord: Nog niet", heroMore:"Ga verder: 10 woorden", heroListen:"Luister", connectLink:"Zo koppel je ChatGPT of Claude", chatLinkGpt:"Bekijk de plug-in in ChatGPT", chatLinkClaude:"Bekijk de connector in Claude", chatStep1:"Na één keer koppelen: zeg „bewaar dit woord”", chatStep2:"Open Word Garden: het woord en de zin staan al klaar", chatStep3:"Het komt terug als het tijd is om te herhalen", phoneGalleryTitle:'Vier manieren om te leren op je iPhone',ecosystemTitle:'Leer woorden op je Apple-apparaten',floatHeading:'Wissel van app. Houd je woord in beeld.',viewChoice:'Wissel van voorbeeld',viewCard:'Woordkaart',viewReading:'Lezen',walkTitle:'Een weekendwandeling',walkLine:'Volg het smalle pad. De tuin ligt net om de hoek.',chatHeading:'Bewaar een woord én de zin waarin het staat.', chatLead:"Kom je in ChatGPT of Claude een nieuw woord tegen? Vraag om het te bewaren. Het woord en de zin gaan direct naar Word Garden en komen terug als het tijd is om te herhalen.", chatAvailability:"De Word Garden Daily-plug-in is beschikbaar in ChatGPT en staat in de connectorcatalogus van Claude.",
       chatExample:'Voorbeeldgesprek', trySave:'Bewaar dit woord en deze zin', undoSave:'Voorbeeld ongedaan maken', chatInbox:"Word Garden · Net bewaard", chatSync:'Synchroniseer in de app', chatWordBook:'Mijn woordenschrift', chatSentenceBook:'Mijn zinnen', chatSaved:'De voorbeeldinbox heeft één woord en één zin ontvangen.', chatSynced:'Het woord en de zin staan nu in je boekjes.',
       phrase:['我们','绕路','去了花园。'], meaning:'een omweg maken', sentenceMeaning:'We zijn met een omweg naar de tuin gegaan.', studyLanguage:'zh-Hans'},
-    es: {chatLinkGpt:"Ver el plugin en ChatGPT", chatLinkClaude:"Ver el conector en Claude", chatStep1:"Di «guarda esta palabra»", chatStep2:"Abre Word Garden: la palabra y la frase ya están ahí", chatStep3:"Vuelve cuando toque repasarla", phoneGalleryTitle:'Cuatro formas de aprender en el iPhone',ecosystemTitle:'Aprende palabras en tus dispositivos Apple',floatHeading:'Cambia de app sin perder la palabra.',viewChoice:'Cambiar la vista de ejemplo',viewCard:'Tarjeta',viewReading:'Lectura',walkTitle:'Un paseo de fin de semana',walkLine:'Sigue el sendero. El jardín está justo a la vuelta de la esquina.',chatHeading:'Guarda una palabra junto con su frase.', chatLead:"¿Te encuentras una palabra nueva en ChatGPT o Claude? Pídele que la guarde. La palabra y su frase pasan directamente a Word Garden y vuelven cuando toque repasarlas.", chatAvailability:"El plugin de Word Garden está disponible en ChatGPT y el conector de Word Garden figura en el directorio de Claude.",
+    es: {heroSub:"Vocabulario en iPhone, iPad, Mac y Apple Watch: inglés, neerlandés, chino y sueco.", heroLangs:{en:"Inglés",nl:"Neerlandés",zh:"Chino",sv:"Sueco"}, heroTry:"Pruébalo en el navegador", heroCardLabel:"Prueba una palabra", heroKnow:"La sé", heroNotYet:"Aún no", heroSaidKnow:"Has dicho: La sé", heroSaidMissed:"Has dicho: Aún no", heroMore:"Sigue: 10 palabras", heroListen:"Escuchar", connectLink:"Cómo conectar ChatGPT o Claude", chatLinkGpt:"Ver el plugin en ChatGPT", chatLinkClaude:"Ver el conector en Claude", chatStep1:"Tras conectar una vez, di «guarda esta palabra»", chatStep2:"Abre Word Garden: la palabra y la frase ya están ahí", chatStep3:"Vuelve cuando toque repasarla", phoneGalleryTitle:'Cuatro formas de aprender en el iPhone',ecosystemTitle:'Aprende palabras en tus dispositivos Apple',floatHeading:'Cambia de app sin perder la palabra.',viewChoice:'Cambiar la vista de ejemplo',viewCard:'Tarjeta',viewReading:'Lectura',walkTitle:'Un paseo de fin de semana',walkLine:'Sigue el sendero. El jardín está justo a la vuelta de la esquina.',chatHeading:'Guarda una palabra junto con su frase.', chatLead:"¿Encuentras una palabra nueva en ChatGPT o Claude? Pídele que la guarde. La palabra y su frase pasan directamente a Word Garden y vuelven cuando toque repasarlas.", chatAvailability:"El plugin Word Garden Daily está disponible en ChatGPT y figura en el directorio de conectores de Claude.",
       chatExample:'Conversación de ejemplo', trySave:'Guardar esta palabra y su frase', undoSave:'Deshacer el guardado', chatInbox:"Word Garden · Recién guardado", chatSync:'Sincronizar en la app', chatWordBook:'Mi cuaderno', chatSentenceBook:'Mis frases', chatSaved:'La bandeja de ejemplo ha recibido una palabra y una frase.', chatSynced:'La palabra y la frase ya están en tus cuadernos.',
       phrase:['We nemen een ','omweg',' door de tuin.'], meaning:'rodeo', sentenceMeaning:'Damos un rodeo por el jardín.', studyLanguage:'nl'}
   };
@@ -866,6 +922,59 @@
   document.getElementById('view-card').addEventListener('click',function(){switchView(false,true);});
 
   var imageGeneration = 0;
+
+  // Hero: one real word from the browser demo, answered right here.
+  var heroCard = (function () {
+    var box = document.getElementById('th-card');
+    var PICK = { zh: ['en-zh', 5], en: ['nl-en', 8], nl: ['zh-nl', 1], es: ['nl-es', 8] };
+    var LANG = { en: 'en', nl: 'nl', zh: 'zh-Hans', sv: 'sv' };
+    var cache = {}, shown = null, audio = null;
+    function node(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function speak(w, lang) {
+      try { if (audio) audio.pause(); } catch (e) {}
+      if (w.audio) { audio = new Audio('/demo/audio/' + w.audio); audio.play().catch(function () {}); return; }
+      if ('speechSynthesis' in window) { var u = new SpeechSynthesisUtterance(w.term); u.lang = LANG[lang]; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    }
+    function draw(lang, answer) {
+      var pick = PICK[lang], data = cache[pick[0]], t = T[lang];
+      if (!data) return;
+      var w = data.words[pick[1]];
+      box.replaceChildren();
+      box.append(node('p', 'th-card-label', t.heroCardLabel + ' · ' + t.heroLangs[data.lang]));
+      var row = node('div', 'th-term-row'), term = node('span', 'th-term', w.term);
+      term.lang = LANG[data.lang];
+      var speaker = node('button', 'th-speaker');
+      speaker.type = 'button'; speaker.setAttribute('aria-label', t.heroListen); speaker.title = t.heroListen;
+      speaker.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      speaker.addEventListener('click', function () { speak(w, data.lang); });
+      row.append(term, speaker); box.append(row);
+      if (w.phonetic) box.append(node('p', 'th-phonetic', data.lang === 'zh' ? w.phonetic : '/' + w.phonetic + '/'));
+      if (answer == null) {
+        var answers = node('div', 'th-answers');
+        var know = node('button', 'th-know', t.heroKnow), notYet = node('button', 'th-not-yet', t.heroNotYet);
+        know.type = notYet.type = 'button';
+        know.addEventListener('click', function () { shown = true; draw(lang, true); box.querySelector('.th-more').focus({ preventScroll: true }); });
+        notYet.addEventListener('click', function () { shown = false; draw(lang, false); box.querySelector('.th-more').focus({ preventScroll: true }); });
+        answers.append(know, notYet); box.append(answers);
+        return;
+      }
+      var status = document.getElementById('th-status'); if (status) status.textContent = (answer ? t.heroSaidKnow : t.heroSaidMissed) + '. ' + w.term + ': ' + w.meaning;
+      var back = node('div', 'th-back');
+      back.append(node('p', 'th-said' + (answer ? '' : ' is-missed'), answer ? t.heroSaidKnow : t.heroSaidMissed));
+      back.append(node('p', 'th-meaning', w.meaning));
+      if (w.example) { var ex = node('p', 'th-example', w.example); ex.lang = LANG[data.lang]; back.append(ex); }
+      if (w.translation) back.append(node('p', 'th-translation', w.translation));
+      var more = node('a', 'th-more', t.heroMore);
+      more.href = '/demo/?lang=' + lang + '&pair=' + pick[0];
+      back.append(more); box.append(back);
+    }
+    return function (lang) {
+      var pair = PICK[lang][0];
+      if (cache[pair]) { draw(lang, shown); return; }
+      fetch('/demo/data/' + pair + '.json').then(function (r) { return r.json(); }).then(function (d) { cache[pair] = d; if (demoLang === lang) draw(lang, shown); }).catch(function () {});
+    };
+  })();
+
   function setLang(lang) {
     var generation = ++imageGeneration;
     var t = T[lang];
@@ -907,6 +1016,7 @@
     document.querySelector('.sentence-edit').lang = lang === 'zh' ? 'en' : lang;
     document.querySelector('.claude-fallback').open = false;
     demoLang = lang;
+    heroCard(lang);
     resetScenes(lang);
     resetPractice();
     document.querySelector('.dictionary-demo').open = true;

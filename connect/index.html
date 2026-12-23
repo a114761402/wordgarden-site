@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect ChatGPT or Claude · Word Garden</title>
+<meta name="description" content="Save words and sentences from ChatGPT or Claude into Word Garden. Connect once, in about three minutes.">
+<link rel="canonical" href="https://wordgarden.nl/connect/">
+<meta property="og:title" content="Connect ChatGPT or Claude to Word Garden">
+<meta property="og:description" content="Save words and sentences from your chats into Word Garden.">
+<meta property="og:url" content="https://wordgarden.nl/connect/">
+<meta property="og:image" content="https://wordgarden.nl/assets/en/poster-v2.jpg">
+<link rel="icon" type="image/png" href="/assets/zh/icon.png">
+<link rel="apple-touch-icon" href="/assets/zh/icon.png">
+<link rel="stylesheet" href="/language-menu.css?v=2">
+<link rel="stylesheet" href="/demo/demo.css?v=2">
+<style>
+.connect-head { padding: 28px 0 6px; }
+.connect-head h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.connect-head p { margin: 10px 0 0; color: var(--muted); font-size: 17px; }
+.services { display: grid; gap: 14px; margin-top: 20px; }
+@media (min-width: 700px) { .services { grid-template-columns: 1fr 1fr; } }
+.service { display: flex; flex-direction: column; background: var(--card); border-radius: 20px; padding: 20px 22px 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 38px -26px rgba(0,0,0,.25); }
+.service h2 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+.service ol { margin: 12px 0 16px; padding-left: 1.3em; }
+.service li { margin: 6px 0; }
+.service li::marker { color: var(--muted); font-weight: 600; }
+.service .btn-next { margin-top: auto; flex: 0 0 auto; min-height: 48px; font-size: 16px; }
+.need-app { margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--leaf-soft); }
+.note { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+.connect-body h2.sec { margin: 30px 0 6px; font-size: 20px; letter-spacing: -.01em; }
+.connect-body p { margin: 6px 0; }
+.connect-body ul { margin: 6px 0; padding-left: 1.2em; }
+.connect-body li { margin: 4px 0; }
+.say { display: block; margin: 8px 0; padding: 10px 14px; border-radius: 12px; background: var(--green-soft); font-weight: 500; }
+.connect-foot { margin: 34px 0 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.connect-foot p { margin: 6px 0; }
+</style>
+</head>
+<body>
+<nav class="demo-nav">
+  <div class="wrap">
+    <a class="brand" href="/" data-home><img src="/assets/zh/icon.png" alt=""><span>Word Garden Daily</span></a>
+    <div class="spacer"></div>
+    <div id="site-languages" class="lang-menu"></div>
+    <a class="nav-store" href="https://apps.apple.com/app/id6821732641">App Store</a>
+  </div>
+</nav>
+<main class="wrap connect-body">
+  <header class="connect-head">
+    <h1 data-s="title">Connect ChatGPT or Claude</h1>
+    <p data-s="lead"></p>
+  </header>
+  <p class="need-app"><span data-s="needApp"></span> <a href="https://apps.apple.com/app/id6821732641" data-s="needAppLink"></a></p>
+  <div class="services">
+    <section class="service" aria-labelledby="gpt-title">
+      <h2 id="gpt-title">ChatGPT</h2>
+      <ol>
+        <li data-s="signin"></li>
+        <li data-s="gpt1"></li>
+        <li data-s="gptAllow"></li>
+      </ol>
+      <a class="btn-next" href="https://chatgpt.com/plugins/plugin_asdk_app_6b19fc7c9ea88191b01cca435da59c50" data-s="gptButton">Open in ChatGPT</a>
+    </section>
+    <section class="service" aria-labelledby="claude-title">
+      <h2 id="claude-title">Claude</h2>
+      <ol>
+        <li data-s="signin"></li>
+        <li data-s="claude1"></li>
+        <li data-s="claudeAllow"></li>
+      </ol>
+      <a class="btn-next" href="https://claude.ai/directory/word-garden" data-s="claudeButton">Open in Claude</a>
+    </section>
+  </div>
+  <p class="note" data-s="both"></p>
+
+  <h2 class="sec" data-s="useTitle"></h2>
+  <p data-s="use"></p>
+  <span class="say" data-s="sayExample"></span>
+  <p data-s="useAfter"></p>
+
+  <h2 class="sec" data-s="privacyTitle"></h2>
+  <ul>
+    <li data-s="privacy1"></li>
+    <li data-s="privacy2"></li>
+    <li data-s="privacy3"></li>
+  </ul>
+  <p><a href="https://connect.wordgarden.nl/privacy" data-s="privacyLink"></a></p>
+
+  <footer class="connect-foot">
+    <p><span data-s="help"></span> <a href="mailto:support@wordgarden.nl">support@wordgarden.nl</a></p>
+    <p><a href="/demo/" data-demo data-s="demo"></a> · <a href="/" data-home data-s="home"></a></p>
+  </footer>
+</main>
+<script src="/language.js"></script>
+<script src="/language-menu.js?v=2"></script>
+<script>
+(function () {
+  var S = {
+    zh: {
+      needApp: '先在 iPhone、iPad 或 Mac 上装好单词花园。', needAppLink: '在 App Store 免费下载',
+      claudeAllow: '点「打开单词花园」（在电脑上也可以用手机扫二维码），点「允许」，再回到 Claude。单词花园里会显示「已连接」和「开始练习对话」。',
+      gptAllow: '点「打开单词花园」（在电脑上也可以用手机扫二维码），点「允许」，再回到 ChatGPT。单词花园里会显示「已连接」和「开始练习对话」。',
+      signin: '在单词花园打开「我的 → 对话生词」（Mac 上是「全部设置 → 对话生词」），通过 Apple 登录。',
+      title: '连接 ChatGPT 或 Claude',
+      lead: '聊天时遇到生词，说一句“保存”，词和整句就进入你的单词花园，到了该复习的时候再回来。只需连接一次，约 3 分钟。',
+      gpt1: '在 ChatGPT 里打开 Word Garden Daily 插件，点「连接」。',
+      claude1: '在 Claude 的连接器目录里打开 Word Garden Daily，点「连接」。',
+      gptButton: '在 ChatGPT 中打开', claudeButton: '在 Claude 中打开',
+      both: 'ChatGPT 和 Claude 可以换着用，保存的词都记在一起。',
+      useTitle: '怎么用',
+      use: '在 ChatGPT 里，先点「＋」选 Word Garden Daily，或输入 @Word Garden Daily；在 Claude 里直接说就行。告诉它要保存什么，也可以说明你在学的语言和想要的释义语言：',
+      sayExample: '把“afspraak”存到单词花园，荷兰语，释义用中文。',
+      useAfter: '打开单词花园，词在生词本里，整句在生句本里。第一次保存时如果请你确认，选「允许」。',
+      privacyTitle: '隐私',
+      privacy1: '只保存你选的词、句子、释义和学习方向。',
+      privacy2: '不读取你的聊天记录、记忆、词书或笔记。',
+      privacy3: '可以随时在单词花园的「对话生词」里断开，或在 ChatGPT、Claude 里移除 Word Garden Daily；已经存好的词句会保留。',
+      privacyLink: '连接器隐私说明',
+      help: '连接遇到问题？写信给我们：',
+      demo: '先在浏览器里试试单词花园', home: '返回首页'
+    },
+    en: {
+      needApp: 'First install Word Garden on your iPhone, iPad or Mac.', needAppLink: 'Get it free on the App Store',
+      claudeAllow: 'Choose Open Word Garden (on a computer you can scan the QR code with your phone), tap Allow, then return to Claude. Word Garden shows Connected and Start a practice chat.',
+      gptAllow: 'Choose Open Word Garden (on a computer you can scan the QR code with your phone), tap Allow, then return to ChatGPT. Word Garden shows Connected and Start a practice chat.',
+      signin: 'In Word Garden, open Me → Chat words (on a Mac, All settings → Chat words) and sign in with Apple.',
+      title: 'Connect ChatGPT or Claude',
+      lead: 'Meet a new word while you chat? Ask to save it. The word and its sentence go into Word Garden and come back when it’s time to review. You connect once; it takes about three minutes.',
+      gpt1: 'Open the Word Garden Daily plugin in ChatGPT and choose Connect.',
+      claude1: 'Open Word Garden Daily in the Claude connectors directory and choose Connect.',
+      gptButton: 'Open in ChatGPT', claudeButton: 'Open in Claude',
+      both: 'You can use ChatGPT and Claude side by side; everything you save is kept together.',
+      useTitle: 'How to use it',
+      use: 'In ChatGPT, first select + and choose Word Garden Daily, or type @Word Garden Daily; in Claude, just ask. Tell it what to save. You can add the language you’re learning and the language you want the meaning in:',
+      sayExample: 'Save “afspraak” to Word Garden: Dutch, with the meaning in English.',
+      useAfter: 'Open Word Garden: the word is in My notebook and the sentence in My sentences. If you’re asked to confirm the first time, choose Allow.',
+      privacyTitle: 'Privacy',
+      privacy1: 'Only the words, sentences, meanings and learning direction you choose are saved.',
+      privacy2: 'It doesn’t read your chat history, memories, books or notes.',
+      privacy3: 'Disconnect at any time in Chat words in Word Garden, or remove Word Garden Daily in ChatGPT or Claude. Words and sentences you already saved stay.',
+      privacyLink: 'Connector privacy notice',
+      help: 'Trouble connecting? Write to us:',
+      demo: 'Try Word Garden in your browser first', home: 'Back to wordgarden.nl'
+    },
+    nl: {
+      needApp: 'Installeer eerst Word Garden op je iPhone, iPad of Mac.', needAppLink: 'Gratis in de App Store',
+      claudeAllow: 'Kies Open Word Garden (op een computer kun je de QR-code met je telefoon scannen), tik op Toestaan en ga terug naar Claude. Word Garden toont Verbonden en Oefengesprek starten.',
+      gptAllow: 'Kies Open Word Garden (op een computer kun je de QR-code met je telefoon scannen), tik op Toestaan en ga terug naar ChatGPT. Word Garden toont Verbonden en Oefengesprek starten.',
+      signin: 'Ga in Word Garden naar Ik → Gesprekswoorden (op een Mac Alle instellingen → Gesprekswoorden) en log in met Apple.',
+      title: 'ChatGPT of Claude koppelen',
+      lead: 'Kom je tijdens een gesprek een nieuw woord tegen? Vraag om het te bewaren. Het woord en de zin gaan naar Word Garden en komen terug als het tijd is om te herhalen. Je koppelt één keer, in ongeveer drie minuten.',
+      gpt1: 'Open de Word Garden Daily-plug-in in ChatGPT en kies Verbinden.',
+      claude1: 'Open Word Garden Daily in de connectorcatalogus van Claude en kies Verbinden.',
+      gptButton: 'Openen in ChatGPT', claudeButton: 'Openen in Claude',
+      both: 'Je kunt ChatGPT en Claude allebei gebruiken; alles wat je bewaart, komt op één plek.',
+      useTitle: 'Zo gebruik je het',
+      use: 'Kies in ChatGPT eerst + en dan Word Garden Daily, of typ @Word Garden Daily; in Claude vraag je het gewoon. Zeg wat je wilt bewaren. Je kunt erbij zeggen welke taal je leert en in welke taal je de betekenis wilt:',
+      sayExample: 'Bewaar „afspraak” in Word Garden: Nederlands, met de betekenis in het Engels.',
+      useAfter: 'Open Word Garden: het woord staat in Mijn woordenschrift en de zin in Mijn zinnen. Wordt de eerste keer om bevestiging gevraagd, kies dan Toestaan.',
+      privacyTitle: 'Privacy',
+      privacy1: 'Alleen de woorden, zinnen, betekenissen en leerrichting die jij kiest, worden bewaard.',
+      privacy2: 'Je chatgeschiedenis, herinneringen, sets en notities worden niet gelezen.',
+      privacy3: 'Je kunt altijd ontkoppelen bij Gesprekswoorden in Word Garden, of Word Garden Daily verwijderen in ChatGPT of Claude. Wat je al hebt bewaard, blijft staan.',
+      privacyLink: 'Privacyverklaring van de connector',
+      help: 'Lukt het koppelen niet? Mail ons:',
+      demo: 'Probeer Word Garden eerst in je browser', home: 'Terug naar wordgarden.nl'
+    },
+    es: {
+      needApp: 'Primero instala Word Garden en tu iPhone, iPad o Mac.', needAppLink: 'Gratis en el App Store',
+      claudeAllow: 'Elige Abrir Word Garden (en un ordenador puedes escanear el código QR con el móvil), toca Permitir y vuelve a Claude. Word Garden mostrará Conectado e Iniciar una conversación de práctica.',
+      gptAllow: 'Elige Abrir Word Garden (en un ordenador puedes escanear el código QR con el móvil), toca Permitir y vuelve a ChatGPT. Word Garden mostrará Conectado e Iniciar una conversación de práctica.',
+      signin: 'En Word Garden, abre Yo → Palabras de chat (en Mac, Todos los ajustes → Palabras de chat) e inicia sesión con Apple.',
+      title: 'Conectar ChatGPT o Claude',
+      lead: '¿Encuentras una palabra nueva mientras chateas? Pide que la guarde. La palabra y su frase pasan a Word Garden y vuelven cuando toque repasarlas. Solo conectas una vez, en unos tres minutos.',
+      gpt1: 'Abre el plugin Word Garden Daily en ChatGPT y elige Conectar.',
+      claude1: 'Abre Word Garden Daily en el directorio de conectores de Claude y elige Conectar.',
+      gptButton: 'Abrir en ChatGPT', claudeButton: 'Abrir en Claude',
+      both: 'Puedes usar ChatGPT y Claude a la vez; todo lo que guardes queda junto.',
+      useTitle: 'Cómo se usa',
+      use: 'En ChatGPT, primero toca + y elige Word Garden Daily, o escribe @Word Garden Daily; en Claude, basta con pedirlo. Dile qué quieres guardar. Puedes añadir el idioma que estudias y el idioma del significado:',
+      sayExample: 'Guarda «afspraak» en Word Garden: neerlandés, con el significado en español.',
+      useAfter: 'Abre Word Garden: la palabra está en Mi cuaderno y la frase en Mis frases. Si la primera vez te pide confirmación, elige Permitir.',
+      privacyTitle: 'Privacidad',
+      privacy1: 'Solo se guardan las palabras, frases, significados y la dirección de estudio que eliges.',
+      privacy2: 'No lee tu historial de chats, tus recuerdos, tus listas ni tus notas.',
+      privacy3: 'Puedes desconectar cuando quieras en Palabras de chat de Word Garden, o quitar Word Garden Daily en ChatGPT o Claude. Lo que ya guardaste se queda.',
+      privacyLink: 'Aviso de privacidad del conector',
+      help: '¿Problemas para conectar? Escríbenos:',
+      demo: 'Prueba Word Garden primero en el navegador', home: 'Volver a wordgarden.nl'
+    }
+  };
+  var HTML_LANG = { zh: 'zh-Hans', en: 'en', nl: 'nl', es: 'es' };
+  var params = new URLSearchParams(location.search);
+  var ui = WordGardenLanguage.resolve({ query: params.get('lang'), saved: WordGardenLanguage.readSaved(), language: navigator.language });
+  function render() {
+    var s = S[ui] || S.en;
+    document.documentElement.lang = HTML_LANG[ui];
+    document.title = s.title + ' · Word Garden';
+    document.querySelectorAll('[data-s]').forEach(function (node) { var v = s[node.getAttribute('data-s')]; if (typeof v === 'string') node.textContent = v; });
+    document.querySelectorAll('[data-home]').forEach(function (a) { a.href = '/?lang=' + ui; });
+    document.querySelectorAll('[data-demo]').forEach(function (a) { a.href = '/demo/?lang=' + ui; });
+  }
+  var menu = WordGardenLanguageMenu.init(document.getElementById('site-languages'), function (lang) {
+    ui = lang; WordGardenLanguage.remember(lang);
+    var url = new URL(location.href); url.searchParams.set('lang', lang);
+    try { history.replaceState(null, '', url); } catch (e) {}
+    menu.set(lang); render();
+  });
+  menu.set(ui);
+  render();
+})();
+</script>
+</body>
+</html>
