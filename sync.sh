@@ -27,6 +27,11 @@ runtime = ['press/index.html', 'privacy.html', 'support.html', 'open-data.html',
            'assets/ecosystem-eight-mbp-mobile-800.webp', 'assets/ecosystem-eight-mbp-mobile-1600.webp',
            'assets/ecosystem-eight-aligned-mobile-800.webp', 'assets/ecosystem-eight-aligned-mobile-1600.webp']
 pairs = [(source / name, destination / name) for name in runtime]
+# The browser demo is built by launch-2026-11-18/demo-src/build.sh (page, script, word data and recordings).
+# /cn/: the plain Chinese page (no AI features or connector names), and the browser demo.
+for path in sorted([*(source / 'cn').rglob('*'), *(source / 'demo').rglob('*')]):
+    if path.is_file() and not path.name.startswith('.'):
+        pairs.append((path, destination / path.relative_to(source)))
 for language in ['zh', 'en', 'nl', 'es']:
     for path in (source / 'assets' / language).iterdir():
         if path.is_file() and not path.name.startswith('.') and path.name != 'film.mp4':
