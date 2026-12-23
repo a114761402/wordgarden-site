@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Word Garden Daily</title>
+<meta name="description" content="Learn English, Dutch, Chinese or Swedish one word at a time. Free, no ads, works offline.">
+<meta name="theme-color" content="#cfe3f3">
+<link rel="icon" type="image/png" href="/assets/en/icon.png">
+<link rel="stylesheet" href="/language-menu.css?v=1">
+<link rel="stylesheet" href="beta.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top"><img src="/assets/en/icon.png" width="32" height="32" alt=""><span>Word Garden</span></a>
+  <nav><div id="lang" class="lang"></div><a class="get small" href="https://apps.apple.com/app/id6821732641" data-t="get"></a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="land" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#d6e7dc" d="M0 170C220 90 420 120 690 180S1180 250 1440 130V520H0Z"/>
+    <path fill="#bfdac3" d="M0 300C260 210 520 260 800 300S1260 320 1440 240V520H0Z"/>
+    <path fill="#a4cba9" d="M0 420C300 350 640 390 940 420S1300 430 1440 380V520H0Z"/>
+  </svg>
+  <div class="hero-in">
+    <div class="say">
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <a class="get" href="https://apps.apple.com/app/id6821732641" data-t="getLong"></a>
+      <p class="fine" data-t="fine"></p>
+    </div>
+    <div class="play">
+      <section class="card" id="card" aria-live="polite" aria-label="">
+        <p class="status" id="status"></p>
+        <p class="term" id="term"></p>
+        <p class="ipa" id="ipa"></p>
+        <div class="answer" id="answer" hidden>
+          <p class="meaning" id="meaning"></p>
+          <p class="forms" id="forms"></p>
+          <p class="ex" id="ex"></p>
+          <p class="tr" id="tr"></p>
+        </div>
+      </section>
+      <div class="keys" id="keys">
+        <button type="button" class="no" id="no"></button>
+        <button type="button" class="yes" id="yes"></button>
+      </div>
+      <svg class="plant" id="plant" viewBox="-80 -190 160 210" aria-hidden="true"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="film" aria-labelledby="film-h">
+  <h2 id="film-h" data-t="filmH"></h2>
+  <video id="film" controls playsinline preload="none"></video>
+</section>
+
+<section class="day" aria-labelledby="day-h">
+  <h2 id="day-h" data-t="dayH"></h2>
+  <div class="walk">
+    <div class="stage" aria-hidden="true"></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="family" aria-labelledby="fam-h">
+  <h2 id="fam-h" data-t="famH"></h2>
+  <p data-t="famP"></p>
+  <picture><source media="(min-width:700px)" id="fam-wide"><img id="fam" loading="lazy" decoding="async" alt=""></picture>
+  <ul class="more" id="more"></ul>
+</section>
+
+<section class="langs" aria-labelledby="langs-h">
+  <h2 id="langs-h" data-t="langsH"></h2>
+  <dl id="pairs"></dl>
+</section>
+
+<section class="end">
+  <h2 data-t="endH"></h2>
+  <a class="get" href="https://apps.apple.com/app/id6821732641" data-t="getLong"></a>
+  <p class="fine" data-t="fine"></p>
+</section>
+</main>
+
+<footer>
+  <p data-t="foot1"></p>
+  <p data-t="foot2"></p>
+  <p class="links"><a data-page="/" data-t="full"></a><a data-page="/privacy.html" data-t="privacy"></a><a data-page="/support.html" data-t="support"></a><a data-page="/open-data.html" data-t="open"></a><span>© 2026 Word Garden</span></p>
+</footer>
+<script src="/language.js"></script>
+<script src="/language-menu.js?v=1"></script>
+<script src="beta.js"></script>
+</body>
+</html>
