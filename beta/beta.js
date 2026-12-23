@@ -156,6 +156,6 @@
   new IntersectionObserver(function (es) { document.body.classList.toggle('below', !es[es.length - 1].isIntersecting); }, { rootMargin: '-60px 0px 0px 0px' }).observe(document.querySelector('.hero'));
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey || !$('card').matches(':hover') && !$('card').parentNode.contains(document.activeElement)) return;
-    if (e.key === 'ArrowLeft' && !shown) { e.preventDefault(); $('no').click(); } else if (e.key === 'ArrowRight') { e.preventDefault(); $('yes').click(); }
+    if (e.key === 'ArrowLeft' && !shown) { e.preventDefault(); $('no').click(); } else if (e.key === 'ArrowRight' && at < queue.length) { e.preventDefault(); $('yes').click(); }
   });
 })();
