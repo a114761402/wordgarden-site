@@ -5,7 +5,7 @@
       lead: 'Word Garden shows you a word, then brings it back before you forget it. Try three.',
       fine: 'Free, no ads. iPhone, iPad, Mac and Apple Watch.', no: 'Not yet', yes: 'I know it', next: 'Next word',
       ok: 'I know it', miss: 'Not yet, comes back later', isNew: 'New word', again: 'Back again', done: 'Three words. Done.', doneP: 'That’s all there is to it. Ten a day grows a garden.',
-      filmH: 'See it in use.', dayH: 'A day with ten words.',
+      filmH: 'See it in use.', dayH: 'Ten new words a day.',
       steps: [['home', 'Your day is planned.', 'Open the app: today’s new words and reviews are waiting. Pick how many you want.'],
         ['card', 'Everything on one card.', 'Meaning, sound, a real sentence. For Dutch: de or het, the plural and the verb forms.'],
         ['miss', 'Forgot? It comes back.', 'A word you miss returns soon. A word you know waits longer each time.'],
@@ -21,7 +21,7 @@
       lead: 'Word Garden laat je een woord zien en brengt het terug voordat je het vergeet. Probeer er drie.',
       fine: 'Gratis, zonder advertenties. iPhone, iPad, Mac en Apple Watch.', no: 'Nog niet', yes: 'Ken ik', next: 'Volgend woord',
       ok: 'Ken ik', miss: 'Nog niet, komt later terug', isNew: 'Nieuw woord', again: 'Daar is het weer', done: 'Drie woorden. Klaar.', doneP: 'Meer is het niet. Met tien per dag groeit je tuin.',
-      filmH: 'Zo werkt het.', dayH: 'Een dag met tien woorden.',
+      filmH: 'Zo werkt het.', dayH: 'Tien nieuwe woorden per dag.',
       steps: [['home', 'Je dag staat klaar.', 'Open de app: je nieuwe woorden en herhalingen van vandaag liggen klaar. Jij kiest hoeveel.'],
         ['card', 'Alles op één kaart.', 'Betekenis, klank en een echte zin. Bij Chinees ook het pinyin.'],
         ['miss', 'Vergeten? Het komt terug.', 'Een gemist woord komt snel terug. Een woord dat je kent wacht steeds langer.'],
@@ -37,7 +37,7 @@
       lead: 'Word Garden te enseña una palabra y te la vuelve a mostrar antes de que la olvides. Prueba tres.',
       fine: 'Gratis y sin anuncios. iPhone, iPad, Mac y Apple Watch.', no: 'Todavía no', yes: 'Lo sé', next: 'Siguiente palabra',
       ok: 'Lo sé', miss: 'Todavía no, volverá luego', isNew: 'Palabra nueva', again: 'Aquí está otra vez', done: 'Tres palabras. Listo.', doneP: 'Eso es todo. Con diez al día crece un jardín.',
-      filmH: 'Míralo en uso.', dayH: 'Un día con diez palabras.',
+      filmH: 'Míralo en uso.', dayH: 'Diez palabras nuevas al día.',
       steps: [['home', 'Tu día, ya planificado.', 'Abre la app: te esperan las palabras nuevas y los repasos de hoy. Tú eliges cuántas.'],
         ['card', 'Todo en una tarjeta.', 'Significado, sonido y una frase real. En neerlandés: de o het, el plural y las formas del verbo.'],
         ['miss', '¿La olvidaste? Vuelve.', 'La palabra que fallas regresa pronto. La que sabes espera cada vez más.'],
@@ -53,12 +53,12 @@
       lead: '单词花园给你看一个词，赶在你忘掉之前，再让它回来。先试三个。',
       fine: '免费，没有广告。支持 iPhone、iPad、Mac 和 Apple Watch。', no: '想不起', yes: '记得', next: '下一个',
       ok: '记得', miss: '想不起，之后再复习', isNew: '新词', again: '它又回来了', done: '三个词，学完了。', doneP: '就这么简单。每天十个，花园会慢慢长起来。',
-      filmH: '看看它怎么用。', dayH: '一天十个词。',
+      filmH: '看看它怎么用。', dayH: '一天十个新词。',
       steps: [['home', '今天学什么，已经排好。', '打开就能看到今天的新词和复习，学多少由你定。'],
         ['card', '一张卡，全看完。', '释义、发音、例句都在卡上。学荷兰语时，de 或 het、复数和动词变化也在。'],
         ['miss', '忘了？它会回来。', '想不起的词，很快再出现；记得的词，隔得越来越久。'],
         ['listen', '手机放口袋里。', '散步时听着背，点头就能答题。需要支持头部追踪的 AirPods。'],
-        ['done', '学完，就是学完。', '没有刷不完的列表。合上手机，明天再来。']],
+        ['done', '学完，就是学完。', '没有刷不完的列表。放下手机，明天再来。']],
       famH: '你的每块屏幕都能学。', famP: '词和进度通过你自己的 iCloud 同步。没网也能学，不用注册账号。',
       more: [['查词', '边输入边出结果，没网也能查。'], ['Mac 快捷键', '在任何 App 里按 ⇧⌥空格，马上查词。'], ['Safari', '在网页上选中一个词，就能看到意思。'],
         ['小组件', '在主屏幕或桌面上直接复习一个词。'], ['CarPlay', '开车路上听单词。']],
@@ -97,7 +97,7 @@
     button($('no'), t.no, function () { reveal(false); }); button($('yes'), t.yes, function () { reveal(true); });
   }
   function reveal(ok) {
-    var q = queue[at], w = q.w; shown = true;
+    var q = queue[at], w = q.w, held = document.activeElement === $('no'); shown = true;
     $('card').classList.add('open'); $('answer').hidden = false;
     $('status').className = 'status ' + (ok ? 'ok' : 'miss'); $('status').textContent = ok ? t.ok : t.miss;
     $('meaning').textContent = w[2]; $('forms').textContent = w[3]; $('forms').lang = w[6];
@@ -106,6 +106,7 @@
     $('tr').textContent = w[5];
     if (ok) { known++; plant(Math.min(known, 3)); } else queue.push({ w: w, back: true });
     $('no').hidden = true; button($('yes'), t.next, function () { at++; if (at < queue.length) ask(); else finish(); });
+    if (held) $('yes').focus();   // the pressed button goes away: the keyboard stays on the card
   }
   function finish() {
     plant(4); $('card').classList.add('open'); $('answer').hidden = true; $('status').textContent = '';
@@ -138,6 +139,7 @@
     document.title = lang === 'zh' ? '单词花园' : 'Word Garden Daily';
     document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t[e.dataset.t]; });
     document.querySelectorAll('[data-page]').forEach(function (a) { a.href = a.dataset.page + '?lang=' + lang + (a.dataset.page === '/' ? '' : '#' + lang); });
+    document.querySelector('meta[name=description]').content = t.lead;
     document.querySelector('.brand span').textContent = lang === 'zh' ? '单词花园' : 'Word Garden';
     $('card').setAttribute('aria-label', t.card); $('term').style.cssText = '';
     var base = 'media/' + lang + '/family-'; $('fam-wide').srcset = base + 'wide.webp'; $('fam').src = base + 'tall.webp'; $('fam').alt = t.famAlt;
