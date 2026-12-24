@@ -11,13 +11,11 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import shutil, sys
 source, destination, public = map(Path, sys.argv[1:])
-# The root and the feature-guide URL publish the same reviewed page.
-guide = (destination / 'field-guide/index.html').read_text()
-homepage = guide.replace('<meta name="robots" content="noindex">\n', '', 1)
 runtime = ['press/index.html', 'privacy.html', 'support.html', 'open-data.html',
            'light.css', 'responsive-v26.css', 'language.js', 'document-language.js',
            'language-menu.js', 'language-menu.css',
            'assets/carplay-film-v1.webp',
+           'assets/hero/iphone-frame.webp', 'assets/hero/iphone-screen-mask.png', 'assets/hero/appstore-qr.svg',
            'assets/airpods-gesture-nod-v1.webp', 'assets/airpods-gesture-shake-v1.webp',
            'assets/ecosystem-realistic-v9-800.webp',
            'assets/ecosystem-realistic-v9-1600.webp', 'assets/mobile-big-screens.webp',
@@ -53,8 +51,10 @@ for origin, _ in pairs:
 for origin, target in pairs:
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(origin, target)
-(destination / 'index.html').write_text(homepage)
 (destination / 'CNAME').write_text('wordgarden.nl\n')
 (destination / '.nojekyll').touch()
 print(f'Synced {len(pairs)} reviewed runtime/data files; no files deleted.')
 PY
+# The homepage template (field-guide/index.html, noindex) is saved once per language: /zh/ /en/ /nl/ /es/, / (x-default),
+# plus sitemap.xml and robots.txt (launch-2026-11-18/site-build/prerender.cjs).
+node "$here/../launch-2026-11-18/site-build/prerender.cjs" "$here"

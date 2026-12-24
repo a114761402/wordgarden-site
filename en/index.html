@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en" data-ui="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Garden Daily: learn words anywhere, any time</title>
+<meta name="description" content="Learn vocabulary on iPhone, iPad, Mac and Apple Watch. Answer with a nod using AirPods, keep new words from ChatGPT or Claude, and review from a widget. English, Dutch, Chinese and Swedish. All features free.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Word Garden Daily">
+<meta property="og:title" content="Word Garden Daily: learn words anywhere, any time">
+<meta property="og:description" content="Learn vocabulary on iPhone, iPad, Mac and Apple Watch. Answer with a nod using AirPods, keep new words from ChatGPT or Claude, and review from a widget. English, Dutch, Chinese and Swedish. All features free.">
+<meta property="og:image" content="https://wordgarden.nl/assets/en/poster-v2.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:url" content="https://wordgarden.nl/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wordgarden.nl/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://wordgarden.nl/zh/">
+<link rel="alternate" hreflang="en" href="https://wordgarden.nl/en/">
+<link rel="alternate" hreflang="nl" href="https://wordgarden.nl/nl/">
+<link rel="alternate" hreflang="es" href="https://wordgarden.nl/es/">
+<link rel="alternate" hreflang="x-default" href="https://wordgarden.nl/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Word Garden Daily","description":"Learn vocabulary on iPhone, iPad, Mac and Apple Watch. Answer with a nod using AirPods, keep new words from ChatGPT or Claude, and review from a widget. English, Dutch, Chinese and Swedish. All features free.","url":"https://wordgarden.nl/en/","inLanguage":"en","operatingSystem":"iOS, iPadOS, macOS, watchOS","applicationCategory":"EducationalApplication","downloadUrl":"https://apps.apple.com/app/id6821732641","installUrl":"https://apps.apple.com/app/id6821732641","image":"https://wordgarden.nl/assets/zh/icon.png","screenshot":"https://wordgarden.nl/assets/en/poster-v2.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<meta name="apple-itunes-app" content="app-id=6821732641">
+<link rel="icon" type="image/png" href="/assets/zh/icon.png">
+<link rel="apple-touch-icon" href="/assets/zh/icon.png">
+<link rel="stylesheet" href="/light.css">
+<link rel="stylesheet" href="/responsive-v26.css?v=4c637ea7d143">
+<link rel="stylesheet" href="/language-menu.css?v=1">
+<link rel="stylesheet" href="/demo/hero.css?v=1">
+
+<style>
+/* Keep the original app pixels and transparent corners visible. */
+.mac-native-art {
+  aspect-ratio: 1.58;
+  display: grid;
+  place-items: center;
+  background: #f1f3ed;
+  border-radius: 16px;
+  padding: clamp(12px, 2vw, 24px);
+}
+.mac-showcase .mac-native-art img {
+  width: 100%; height: 100%; min-height: 0; object-fit: contain;
+  max-width: 100%; max-height: 100%;
+}
+.ipad-group .tablet-safari .safari-window {
+  aspect-ratio: auto;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+.ipad-group .tablet-safari .safari-window img {
+  position: static; display: block; width: 100%; height: auto;
+}
+
+.shortcut-demo, .shortcut-keys, .practice-top, .practice-actions, .dictionary-entry {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.shortcut-demo { flex-wrap: wrap; color: var(--muted); font-size: .95rem; }
+.shortcut-keys { gap: .3rem; }
+.shortcut-keys kbd {
+  padding: .3rem .6rem;
+  font: 600 1rem var(--font);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 7px;
+  background: white;
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.practice-demo, .dictionary-demo {
+  box-sizing: border-box;
+  width: min(100%, 22rem);
+  margin-top: 1rem;
+  border: 1px solid #d5e0d7;
+  border-radius: 16px;
+  color: var(--ink);
+  background: white;
+}
+.practice-demo { padding: 1rem 1.15rem; background: linear-gradient(140deg, #f1f7f1, white 80%); }
+.practice-top { justify-content: space-between; color: var(--green); font-size: .86rem; font-weight: 600; }
+.practice-word { display: grid; align-content: center; min-height: 5.3rem; gap: .1rem; }
+.practice-word strong { font-size: 1.65rem; line-height: 1.2; }
+.practice-word span, .dictionary-entry div span { color: var(--muted); }
+.practice-demo button, .dictionary-entry button {
+  min-height: 44px; padding: .45rem .8rem; font: inherit; font-size: .94rem;
+  border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); cursor: pointer;
+}
+.practice-actions button { flex: 1; }
+#practice-known, #dictionary-save[aria-pressed="true"] { background: var(--green-soft); color: #205438; border-color: #b7cfbd; }
+.practice-demo [hidden] { display: none; }
+.dictionary-demo summary { padding: .85rem 1rem; cursor: pointer; min-height: 44px; box-sizing: border-box; }
+.dictionary-demo summary::marker { color: var(--green); }
+.dictionary-demo mark { background: var(--green-soft); color: #205438; font-weight: 650; border-bottom: 1px solid var(--green); }
+.dictionary-entry { padding: .7rem 1rem; border-top: 1px solid var(--line); justify-content: space-between; }
+.dictionary-entry div { display: grid; gap: .2rem; }
+.practice-demo button:focus-visible, .dictionary-demo :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+.sentence-demo {
+  max-width: 29rem;
+  margin-top: 1rem;
+  overflow: hidden;
+  border: 1px solid #d5e0d7;
+  border-radius: 16px;
+  background: white;
+}
+.sentence-example { padding: .9rem 1rem; background: var(--green-soft); }
+.sentence-label { font-size: .85rem; font-weight: 600; color: var(--green); }
+.sentence-edit { margin-top: .35rem; font-size: 1.15rem; line-height: 1.5; }
+.sentence-edit del { color: #82504d; }
+.sentence-edit ins { color: #205438; font-weight: 650; }
+.provider-row, .claude-fallback summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: .7rem 1rem;
+  border-top: 1px solid #d5e0d7;
+  line-height: 1.4;
+}
+.provider-row span, .claude-fallback summary span {
+  grid-column: 1;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.claude-fallback summary { cursor: pointer; list-style: none; }
+.claude-fallback summary::-webkit-details-marker { display: none; }
+.claude-fallback summary::after {
+  content: "";
+  grid-column: 2; grid-row: 1 / 3;
+  width: .45rem; height: .45rem;
+  border: solid var(--green); border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.claude-fallback[open] summary::after { transform: rotate(225deg); }
+.claude-fallback summary:focus-visible { outline: 2px solid var(--green); outline-offset: -3px; }
+#ai .claude-fallback p { margin: 0; padding: 0 1rem .85rem; font-size: .9rem; line-height: 1.5; }
+
+/* One outline for the device card and one column for its image and content. */
+.secondary-device-group { border-color: var(--line); }
+.ipad-group { padding: clamp(16px, 2vw, 24px); }
+.ipad-group #safari {
+  scroll-margin-top: 6rem;
+  width: min(100%, 15rem);
+  margin-inline: auto;
+  align-items: stretch;
+  gap: 1.15rem;
+}
+.ipad-group #safari .tablet-safari {
+  height: auto;
+  min-height: 0;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+}
+.ipad-group #safari .safari-window,
+.ipad-group #safari .dictionary-demo { width: 100%; }
+.ipad-group .tablet-safari figcaption {
+  align-self: stretch;
+  margin: 0;
+  text-align: start;
+}
+.ipad-group .dictionary-demo {
+  border: 0;
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+}
+.ipad-group .dictionary-demo summary,
+.ipad-group .dictionary-entry { padding-inline: 0; }
+@media (max-width: 900px) {
+  .ipad-group #safari { width: min(100%, 20rem); }
+  .ipad-group { border-radius: 32px; }
+}
+
+.secondary-devices { background: #f3f5f2; }
+.secondary-devices .secondary-device-group {
+  border-color: #dce3db;
+  box-shadow: 0 2px 6px #20362405;
+}
+.secondary-device-group .copy > :last-child { margin-bottom: 0; }
+.practice-demo { width: min(100%, 23rem); }
+.practice-word strong { font-weight: 650; letter-spacing: -.025em; }
+.practice-actions button, .dictionary-entry button { transition: background-color .15s, border-color .15s; }
+@media (hover: hover) {
+  .practice-actions button:hover, .dictionary-entry button:hover { border-color: var(--green); }
+  .claude-fallback summary:hover { background: #f4f8f3; }
+}
+@media (min-width: 760px) {
+  #ai, #widgets {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 5vw, 72px);
+    align-items: center;
+  }
+  #ai .mac-ai-showcase { padding: 0; }
+  .practice-surface {
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 24px;
+    background: linear-gradient(120deg, #f3f5ec, #e4eee6);
+  }
+  .practice-surface .practice-demo {
+    margin: 0;
+    background: #fff;
+    box-shadow: 0 8px 24px #26482b0c;
+  }
+  .secondary-devices .secondary-device-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    gap: clamp(16px, 2vw, 24px);
+  }
+  .secondary-device-grid .ipad-group {
+    grid-row: span 2;
+    display: grid;
+    align-items: center;
+    border-radius: 26px;
+  }
+  .secondary-device-grid .ipad-group #safari { width: min(100%, 15rem); }
+  .secondary-device-grid .carplay-group, .secondary-device-grid .watch-group {
+    display: grid;
+    align-items: center;
+    padding: clamp(18px, 2.4vw, 32px);
+  }
+  .secondary-device-grid #carplay, .secondary-device-grid #apple-watch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(16px, 2vw, 28px);
+  }
+  .secondary-device-grid #carplay .stage, .secondary-device-grid #apple-watch .stage {
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+  .secondary-device-grid .watch-shot { max-height: 170px; }
+  .secondary-device-grid #carplay {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr);
+  }
+}
+@media (max-width: 759px) {
+  #widgets .copy h2 { margin-bottom: 0; }
+  .practice-surface .practice-demo { margin: 0; }
+  .secondary-devices .secondary-device-group { border-radius: 28px; }
+  .secondary-device-group #carplay, .secondary-device-group #apple-watch {
+    max-width: 20rem;
+    margin-inline: auto;
+    align-items: stretch;
+  }
+  #carplay .stage, #apple-watch .stage { min-height: 0; height: auto; padding: 0; }
+  #apple-watch .watch-shot { max-height: 180px; }
+}
+.scene-button{appearance:none;cursor:pointer;border:1px solid #b5c5b7;border-radius:12px;background:white;color:#1b4235;font:inherit;font-weight:600;line-height:1.2;padding:10px 15px;min-height:44px}
+.scene-button:focus-visible{outline:3px solid #276b9a;outline-offset:3px}.scene-button:hover{filter:brightness(.96)}
+#floating-window.scene-feature,#chat-words.scene-feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,5vw,72px);scroll-margin-top:78px}
+.scene-feature h2{margin:0;font-size:clamp(27px,3vw,44px);line-height:1.12;letter-spacing:-.035em}.scene-feature .eyebrow{margin-bottom:10px}
+.float-demo,.chat-demo{min-width:0;padding:clamp(16px,2.4vw,30px);border-radius:22px}.float-demo{background:#e8eff3}.chat-demo{background:#e7efe4}
+.scene-switch{display:inline-flex;gap:3px;border-radius:11px;padding:3px;background:#d7e2e8;margin-bottom:12px}.scene-switch button{min-height:38px;border:0;border-radius:8px;background:transparent;color:#345060;cursor:pointer;font:inherit;padding:5px 13px}.scene-switch button[aria-pressed=true]{background:white;color:#172f3b;box-shadow:0 1px 5px #21374722}
+.reading-stage{position:relative;min-height:215px;border-radius:14px;overflow:hidden;background:#fffdf6;color:#253f33;padding:19px}.reading-sheet{max-width:84%}.reading-sheet h3{margin:0 0 8px;font-family:Georgia,serif;font-size:24px}.reading-sheet p{margin:0;font-size:15px;line-height:1.45;color:#45574e}
+.floating-word{position:absolute;bottom:15px;right:15px;background:#153e32;color:white;border-radius:13px;box-shadow:0 4px 14px #253c4430;padding:12px 19px;min-width:42%;max-width:90%}.floating-word strong,.full-word strong{display:block;font-size:24px;line-height:1.1}.floating-word small{color:#e2edde}.full-word{min-height:175px;display:grid;align-content:center;justify-items:center;gap:5px}.full-word strong{font-size:40px}.chat-demo h3{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:15px}.chat-demo h3 img{height:23px;width:23px;border-radius:6px}.chat-bubble,.inbox-example{border-radius:14px;padding:15px 17px;background:#fffefa}.chat-bubble p,.inbox-example p{margin:0;line-height:1.4}.chat-bubble mark{background:#deebc7;color:inherit;padding:1px 3px;border-radius:4px}.chat-demo .scene-button{margin-top:12px;font-size:15px}.inbox-example{margin-top:12px;border-left:3px solid #538262}.inbox-example strong{font-size:22px}.inbox-example small{color:#465a50}.scene-feature [hidden]{display:none!important}
+#chat-words .copy h2 { margin-bottom: .55em; text-wrap: balance; }
+#chat-words .nw { display: inline-block; white-space: nowrap; }
+#chat-words .chat-links { margin: .7rem 0 0; font-size: .95rem; }
+#chat-words .chat-links a { color: #2e7349; font-weight: 600; text-underline-offset: .2em; }
+#chat-words .chat-availability {
+  border-inline-start: 2px solid #90ab91;
+  padding-inline-start: .7rem;
+  color: #48604e;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+#chat-result .scene-button { margin-top: 0; }
+#chat-books dl { margin: 0; }
+#chat-books dt { color: #47644e; font-size: .85rem; font-weight: 650; }
+#chat-books dd { margin: 2px 0 0; }
+#chat-books dd + dt { margin-top: 12px; padding-top: 12px; border-top: 1px solid #dce5d8; }
+#chat-books strong, #chat-books small { display: block; overflow-wrap: anywhere; }
+#chat-books strong { font-size: 1.05rem; line-height: 1.4; }
+#chat-books small { margin-top: 2px; font-size: .9rem; }
+.chat-steps { margin: 0 0 12px; padding: 0; list-style: none; counter-reset: chat-step; display: grid; gap: 8px; }
+.chat-steps li { counter-increment: chat-step; display: flex; align-items: baseline; gap: 9px; color: #2f4a37; font-size: .95rem; line-height: 1.4; }
+.chat-steps li::before { content: counter(chat-step); flex-shrink: 0; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fffefa; color: #2e7349; font-size: .8rem; font-weight: 650; }
+.chat-demo .inbox-example { margin-top: 0; }
+@media(min-width:701px){.chat-words-section{padding:42px 0}}
+@media(max-width:700px){#floating-window.scene-feature,#chat-words.scene-feature{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.chat-words-section{padding:28px 0}.reading-stage{min-height:210px}.chat-demo,.float-demo{padding:13px}}
+
+.site-header .store-link {
+  display: inline-flex;
+  min-height: 44px;
+  padding-inline: 16px;
+  background: var(--ink);
+  color: #fff;
+  flex-shrink: 0;
+}
+.site-header .store-link:hover { background: #353537; }
+
+
+.film-first { padding-block: clamp(24px, 3.5vw, 52px); }
+.film-first .wrap { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.film-first .film-intro { text-align: center; }
+.film-first h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 50px);
+}
+.film-first h1 br { display: none; }
+.film-first .film-intro .free-note { margin-top: 12px; }
+
+.ecosystem-showcase {
+  padding-block: clamp(30px, 4vw, 56px);
+  text-align: center;
+}
+.ecosystem-showcase h2 { margin: 0 0 clamp(16px, 2.4vw, 24px); }
+.device-family { margin: 0 auto; }
+.device-family picture { display: block; overflow: hidden; border-radius: clamp(16px, 2vw, 24px); }
+.device-family img { width: 100%; height: auto; }
+.device-family figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.lineup-artwork { position: relative; }
+.lineup-carplay-bezel {
+  position: absolute;
+  inset: 16.7% auto auto 75.25%;
+  width: 23.375%;
+  height: 25.1%;
+  border: clamp(1px, .24vw, 3px) solid #24282b;
+  border-top-color: #666b70;
+  border-bottom-color: #191b1d;
+  border-radius: 5.2% / 10.6%;
+  box-shadow: 0 1px 3px #10131855, inset 0 0 0 1px #bfc6cc45;
+  pointer-events: none;
+}
+
+.carplay-frame {
+  display: block;
+  width: 100%;
+  padding: clamp(5px, .8vw, 9px);
+  border: 1px solid #4b5054;
+  border-radius: clamp(13px, 1.6vw, 21px);
+  background: linear-gradient(155deg, #555b60, #222629 30%, #121417 72%, #393e42);
+  box-shadow: 0 9px 18px -8px #11182050;
+}
+.carplay-display {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 920 / 552;
+  border-radius: clamp(8px, 1.1vw, 13px);
+  background: #161617;
+}
+.carplay-display img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 107%;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.phone-gallery .phone-focus { padding-top: 0; }
+.phone-gallery { padding-block: clamp(26px, 4vw, 54px); }
+
+@media (min-width: 1000px) {
+  .site-header .wrap, .film-first .wrap, .ecosystem-showcase, .phone-gallery .wrap,
+  main .wrap, footer .wrap {
+    width: min(100%, 1200px);
+    max-width: none;
+  }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .phone-gallery .phone-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .phone-gallery .phone-swipe-hint { display: none; }
+}
+@media (max-width: 700px) {
+  .device-family { max-width: 460px; }
+  .lineup-carplay-bezel {
+    inset: 3.67% auto auto 51.06%;
+    width: 38.625%;
+    height: 17%;
+    border-radius: 5.4% / 11%;
+  }
+  .film-first .wrap { gap: 16px; }
+}
+@media (max-width: 480px) {
+  html { scroll-padding-top: 76px; }
+  .site-header .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    padding-block: 8px;
+  }
+  .site-header .brand { grid-area: 1 / 1; min-width: 0; }
+  .site-header .spacer { display: none; }
+  .site-header .lang-menu { grid-area: 1 / 2; }
+  .site-header .store-link { grid-area: 1 / 3; }
+}
+/* Hero: the title on one side, the real study demo inside an official iPhone frame on the other. */
+.top-hero { padding-block: clamp(20px, 4vw, 52px) clamp(28px, 4vw, 60px); background: linear-gradient(180deg, #fff 0%, #f4f6f1 100%); }
+.th-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(28px, 6vw, 96px); }
+.top-hero h1 { margin: 0; font-size: clamp(36px, 5.2vw, 64px); line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
+.top-hero h1 br { display: none; }
+.th-sub { margin: 16px 0 0; max-width: 30em; text-wrap: balance; color: #4f5a52; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; }
+.th-hint { margin: 10px 0 0; color: #2e7349; font-size: 15px; font-weight: 600; }
+.th-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.th-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.th-store { background: #1d1d1f; color: #fff; }
+.th-store:hover { background: #353537; }
+.th-try { background: #e6efe5; color: #1f5a37; }
+.th-try:hover { background: #d9e7d7; }
+.th-btn:focus-visible { outline: 3px solid #0066cc; outline-offset: 3px; }
+.top-hero .free-note { margin: 12px 0 0; }
+
+/* The frame is Apple's official PNG (apple-device-frames skill); the live screen is clipped by the frame's own screen hole. */
+.th-device { --pw: 330px; --s: .7649; }
+.phone-frame { position: relative; width: var(--pw); aspect-ratio: 720 / 1492; filter: drop-shadow(0 30px 40px rgba(30, 50, 35, .16)); }
+.phone-bezel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.phone-screen { position: absolute; left: 3.641%; top: 1.487%; width: 92.717%; height: 97.06%; overflow: hidden; background: #F6F3EA;
+  -webkit-mask: url(/assets/hero/iphone-screen-mask.png) 0 0 / 100% 100% no-repeat; mask: url(/assets/hero/iphone-screen-mask.png) 0 0 / 100% 100% no-repeat; mask-mode: luminance; }
+.phone-screen .hd { width: 400px; height: 868px; transform-origin: 0 0; transform: scale(var(--s)); overflow: hidden; }
+@media (min-width: 1100px) and (min-height: 880px) { .th-device { --pw: 350px; --s: .8113; } }
+@media (min-width: 761px) and (max-width: 1099px) { .th-device { --pw: 300px; --s: .6954; } }
+@media (min-width: 761px) and (max-height: 760px) { .th-device { --pw: 290px; --s: .6722; } }
+@media (max-width: 760px) {
+  .th-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .th-copy { display: contents; }
+  .top-hero h1 { order: 1; text-align: center; font-size: clamp(32px, 9vw, 40px); }
+  .th-sub { order: 2; text-align: center; margin: 10px auto 0; font-size: 16px; }
+  .th-hint { display: none; }
+  .th-device { order: 3; margin-top: 16px; }
+  .th-actions { order: 4; justify-content: center; margin-top: 16px; }
+  .th-btn { flex: 1 1 150px; }
+  .top-hero .free-note { order: 5; text-align: center; }
+  .phone-frame { width: auto; aspect-ratio: auto; filter: none; }
+  .phone-bezel { display: none; }
+  .phone-screen { position: static; width: auto; height: auto; overflow: visible; background: none; -webkit-mask: none; mask: none; }
+  .phone-screen .hd { width: auto; height: auto; transform: none; overflow: visible; }
+  .hd-status { display: none !important; }
+  .hd-app { padding: 0 !important; }
+  .hd-bar { display: none !important; }
+}
+
+/* AirPods: nod for "I know it", shake for "Not yet", a short muted loop from the approved film. */
+.air-section { padding-block: clamp(40px, 6vw, 88px); }
+.air-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 5vw, 72px); }
+.air-copy h2 { margin: 0 0 14px; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12; letter-spacing: -.035em; }
+.air-copy p { margin: 0 0 10px; font-size: 17px; line-height: 1.5; color: #33403a; }
+.air-copy .air-note { font-size: 14px; color: #5d6862; }
+.air-copy .air-note:first-of-type { margin-top: 18px; }
+.air-loop { position: relative; margin: 0; }
+.air-loop video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 22px; background: #eef1e8; }
+.loop-toggle { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.88); color: #1d1d1f; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.loop-toggle .i-play, .loop-toggle.is-paused .i-pause { display: none; }
+.loop-toggle.is-paused .i-play { display: block; }
+.loop-toggle:focus-visible { outline: 3px solid #0066cc; outline-offset: 3px; }
+@media (max-width: 760px) { .air-grid { grid-template-columns: minmax(0, 1fr); } .air-loop { order: -1; } .air-copy h2 { font-size: 30px; } .air-copy p { font-size: 16px; } }
+
+/* Widgets: real widget pictures. */
+.widget-shots { display: grid; gap: 14px; margin: 0; }
+.widget-shots figure { margin: 0; }
+.widget-shots img { display: block; width: 100%; height: auto; }
+.widget-phone { max-width: 440px; }
+.widget-phone img { border-radius: 26px; box-shadow: 0 10px 30px -18px rgba(0,0,0,.35); }
+.widget-mac img { border-radius: 16px; }
+.widget-shots figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.float-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; color: #45524a; }
+.float-note strong { color: var(--ink); }
+
+/* One devices section: the line-up picture, then iPad, CarPlay and Apple Watch. */
+.devices-head { text-align: center; margin-bottom: clamp(16px, 2.4vw, 26px); }
+.devices-head h2 { margin-bottom: 8px; }
+.devices-head p { margin: 0; color: var(--muted); }
+.secondary-devices .device-family { margin: 0 auto clamp(22px, 3vw, 36px); }
+.secondary-device-group .copy h3 { margin: 0 0 12px; font-size: 25px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; }
+@media (max-width: 900px) { .secondary-device-group .copy h3 { font-size: 26px; } }
+
+/* Closing call to action. */
+.closing { padding-block: clamp(40px, 6vw, 88px); }
+.closing-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; padding: clamp(28px, 5vw, 56px); border-radius: 32px; background: linear-gradient(135deg, #eef4ec, #f7f5ee); }
+.closing-icon { width: 72px; height: 72px; border-radius: 17px; display: block; margin-bottom: 18px; box-shadow: 0 6px 18px -8px rgba(0,0,0,.25); }
+.closing h2 { margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -.035em; }
+.closing p { margin: 12px 0 0; color: #4f5a52; font-size: 17px; }
+.closing-qr { margin: 0; text-align: center; }
+.closing-qr img { display: block; width: 132px; height: 132px; padding: 10px; border-radius: 18px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.closing-qr figcaption { max-width: 152px; margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+@media (max-width: 899px), (hover: none) { .closing-qr { display: none; } .closing-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .closing-grid { text-align: center; border-radius: 26px; } .closing-icon { margin-inline: auto; } .closing .th-actions { justify-content: center; } }
+
+/* Small phones (iPhone SE height): keep the answer buttons in the first screen. */
+@media (max-width: 430px) and (max-height: 700px) {
+  .top-hero { padding-top: 12px; }
+  .top-hero h1 { font-size: 28px; }
+  .th-sub { display: none; }
+  .phone-screen .hd .garden { --garden-h: 76; }
+  .phone-screen .hd-skeleton .garden { height: 76px; }
+  .th-device { margin-top: 12px; }
+}
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: #1d1d1f; color: #fff; font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: 10px; }
+/* Phone header: the brand stays on one line. */
+.site-header .brand span { white-space: nowrap; }
+@media (max-width: 480px) {
+  .site-header .brand { gap: 7px; }
+  .site-header .brand span { overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+  .site-header .store-link { padding-inline: 12px; }
+}
+@media (max-width: 340px) { .site-header .brand span { display: none; } }
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#hero-title" data-i="skipLink">Skip to content</a>
+<nav class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="/assets/zh/icon.png" alt=""><span>Word Garden Daily</span></a>
+    <div class="spacer"></div>
+    <div id="site-languages" class="lang-menu"></div>
+    <a class="btn btn-sm store-link" href="https://apps.apple.com/app/id6821732641">
+      <span class="visually-hidden" data-i="storeSmall">Download on the</span>
+      <span data-i="storeBig">App Store</span>
+    </a>
+  </div>
+</nav>
+
+<main>
+  <section class="top-hero" aria-labelledby="hero-title">
+    <div class="wrap th-grid">
+      <div class="th-copy">
+        <h1 id="hero-title" data-i="h1">Learn words<br> anywhere, any time</h1>
+        <p class="th-sub" data-i="heroSub">A vocabulary app for iPhone, iPad, Mac and Apple Watch: English, Dutch, Chinese and Swedish.</p>
+        <p class="th-hint" data-i="heroHint">This is the word card from the app. Give it a try.</p>
+        <div class="th-actions">
+          <a class="th-btn th-store" href="https://apps.apple.com/app/id6821732641"><svg width="17" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.7 2 5.8 1 7.4c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.7 1-1.5 1.5-3 1.5-3.1-.1 0-2.9-1.1-3-4.6ZM11.5 2.9c.7-.9 1.3-2.2 1.1-3.4-1.1 0-2.4.7-3.2 1.6-.7.8-1.3 2.1-1.1 3.3 1.2.1 2.4-.6 3.2-1.5Z"></path></svg><span class="visually-hidden" data-i="storeSmall">Download on the</span><span data-i="storeBig">App Store</span></a>
+          <a class="th-btn th-try" href="/demo/?lang=en" data-query-page="/demo/" data-i="heroFull">Open the full demo</a>
+        </div>
+        <p class="free-note" data-i="allFree">All features are free</p>
+      </div>
+      <div class="th-device">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div id="hero-demo" class="hd" role="group" aria-labelledby="hero-demo-label">
+              <div class="hd-status" aria-hidden="true"><span>9:41</span><span class="hd-icons"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"></rect><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"></rect><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"></rect></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.2 0 4.2.8 5.7 2.2l1.2-1.3A10 10 0 0 0 8 .8 10 10 0 0 0 1.1 3.5l1.2 1.3A8.2 8.2 0 0 1 8 2.6Zm0 3.5c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4.3a6.6 6.6 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.3c.5 0 .9.2 1.2.5L8 11.2 6.8 9.9c.3-.3.7-.5 1.2-.5Z" fill="currentColor"></path></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"></rect><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"></rect><path d="M24 4v4c.8-.3 1.3-1.1 1.3-2S24.8 4.3 24 4Z" fill="currentColor" opacity=".4"></path></svg></span></div>
+              <div class="hd-app">
+                <p class="hd-bar"><img src="/assets/zh/icon.png" alt="" width="24" height="24"><span id="hero-demo-label" data-demo="book" data-i="heroCardLabel">Try a word</span></p>
+                <div class="garden" data-demo="garden"></div>
+                <div data-demo="stage"></div>
+                <div class="hd-skeleton" aria-hidden="true"><div class="garden"></div><div class="card"></div></div>
+                <p class="visually-hidden" role="status" aria-live="polite" data-demo="status"></p>
+              </div>
+            </div>
+          </div>
+          <img class="phone-bezel" src="/assets/hero/iphone-frame.webp" alt="" width="720" height="1492" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="air-section" id="airpods" aria-labelledby="air-title">
+    <div class="wrap air-grid">
+      <div class="air-copy">
+        <p class="eyebrow">AirPods</p>
+        <h2 id="air-title" data-i="airTitle">Nod: I know it.<br>Shake: not yet.</h2>
+        <p data-i="airLead">Keep your phone in your pocket and listen with AirPods. Nod if you know the word, shake your head if you don’t, and the next one plays.</p>
+        <p data-i="airWhere">Works on iPhone, Apple Watch and Mac.</p>
+        <p class="air-note" data-i="airModels">Nodding needs headphones with head tracking: AirPods Pro, AirPods Max, AirPods (3rd generation), AirPods 4, Beats Fit Pro or Powerbeats Pro 2.</p>
+        <p class="air-note" data-i="airButtons">With other headphones, use the buttons: press twice for I know it, three times for Not yet.</p>
+      </div>
+      <figure class="air-loop">
+        <video muted="" loop="" playsinline="" preload="none" width="960" height="540" data-src="airpods-loop-v1.mp4" data-poster="airpods-loop-poster-v1.webp" aria-labelledby="air-title"></video>
+        <button type="button" class="loop-toggle"><span class="visually-hidden" data-i="loopPause">Pause animation</span><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"></rect><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"></rect></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5Z" fill="currentColor"></path></svg></button>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chat-words-section" aria-labelledby="chat-heading"><div class="wrap"><div class="feature scene-feature" id="chat-words">
+    <div class="copy">
+      <p class="eyebrow">ChatGPT · Claude</p>
+      <h2 id="chat-heading" data-i="chatHeading">Keep a word and the sentence it came from.</h2>
+      <p data-i="chatLead">Meet a new word in ChatGPT or Claude? Ask to save it. The word and its sentence go straight into Word Garden and come back when it’s time to review.</p>
+      <p class="chat-availability" data-i="chatAvailability">The Word Garden Daily plugin is available in ChatGPT and listed in the Claude connectors directory.</p>
+      <p class="chat-links"><a href="/connect/?lang=en" data-query-page="/connect/" data-i="connectLink">How to connect ChatGPT or Claude</a></p>
+    </div>
+    <div class="chat-demo">
+      <ol class="chat-steps">
+        <li data-i="chatStep1">Once connected, say “save this word”</li>
+        <li data-i="chatStep2">Open Word Garden: the word and sentence are already there</li>
+        <li data-i="chatStep3">It comes back when it’s time to review</li>
+      </ol>
+      <div id="chat-result" class="inbox-example">
+        <h3><img src="/assets/zh/icon.png" alt="" width="23" height="23" loading="lazy"><span data-i="chatInbox">Word Garden · Just saved</span></h3>
+        <div id="chat-books">
+          <dl>
+            <dt data-i="chatWordBook">My notebook</dt>
+            <dd><strong id="inbox-term" lang="nl">omweg</strong><small id="inbox-meaning">detour</small></dd>
+            <dt data-i="chatSentenceBook">My sentences</dt>
+            <dd><strong id="inbox-line" lang="nl">We nemen een omweg door de tuin.</strong><small id="inbox-line-meaning">We’re taking a detour through the garden.</small></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div></div></section>
+
+  <section class="film-section film-first" id="film" aria-labelledby="film-title">
+    <div class="wrap">
+      <h2 id="film-title" class="film-title" data-i="watch">See how it fits into your day</h2>
+      <div class="film">
+        <video controls="" playsinline="" preload="none" width="1920" height="1080" aria-labelledby="film-title" data-src="film-duo-unfold-v1.mp4" data-poster="poster-v2.jpg?v=v2">
+          <source data-film="" src="/assets/en/film-duo-unfold-v1.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="film-section phone-gallery" aria-labelledby="phone-focus-title">
+    <div class="wrap">
+<div class="phone-focus"><h2 id="phone-focus-title" data-i="phoneGalleryTitle">A few words whenever you have a minute</h2><p class="phone-swipe-hint" data-i="phoneFocusHint">Swipe to explore</p><div class="phone-track" tabindex="0" role="group" aria-labelledby="phone-focus-title"><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-study-v1.webp" data-alt-i="phoneStudyAlt" src="/assets/en/iphone-study-v1.webp" alt="iPhone flashcard with its definition and example" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneStudy">Word cards</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-listen-v1.webp" data-alt-i="phoneListenAlt" src="/assets/en/iphone-listen-v1.webp" alt="iPhone Listen &amp; learn and headphone-answer options" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneListen">Listen with AirPods</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-lookup-v1.webp" data-alt-i="phoneLookupAlt" src="/assets/en/iphone-lookup-v1.webp" alt="In-app dictionary results on iPhone" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneLookup">Quick lookup</figcaption></figure><figure class="phone-function-card" tabindex="0"><div class="iphone-shell"><img data-src="iphone-ai-chat-v1.webp" data-alt-i="phoneAIAlt" src="/assets/en/iphone-ai-chat-v1.webp" alt="Example of an in-app AI language conversation on iPhone" width="676" height="1400" loading="lazy" decoding="async"></div><figcaption data-i="phoneAI">Ask AI</figcaption></figure></div></div>
+    </div>
+  </section>
+
+<div class="wrap priority-features"><div class="feature reveal ai-overview platform-wide" id="ai">
+      <div class="copy">
+        <p class="eyebrow" data-i="f2e">AI</p>
+        <h2 data-i="f2t">Stuck?<br>Just ask AI</h2>
+        <div class="sentence-demo">
+          <div class="sentence-example">
+            <span class="sentence-label" data-i="correctionLabel">Sentence correction</span>
+            <div class="sentence-edit" data-i="editedSentence" aria-hidden="true" lang="en">Yesterday I <del>go</del> <ins>went</ins> for a walk.</div>
+            <span class="visually-hidden" data-i="readCorrection">Change “go” to “went”: Yesterday I went for a walk.</span>
+          </div>
+          <div class="provider-row">
+            <strong>Apple Intelligence</strong>
+            <span data-i="localFirst">First, on supported devices</span>
+          </div>
+          <details class="claude-fallback">
+            <summary><strong>Claude</strong><span data-i="cloudWhen">If needed, with your permission</span></summary>
+            <p data-i="cloudSentence">If your device can’t correct the sentence and you allow cloud answers, Word Garden can send it to Anthropic. This requires internet access.</p>
+          </details>
+        </div>
+      </div>
+      <figure class="platform-shot mac-ai-showcase">
+        <img class="official-device" data-src="mac-ai-chat-v1.webp" src="/assets/en/mac-ai-chat-v1.webp" alt="AI conversation, conversation history and sidebar on Mac." data-alt-i="macAIAlt" loading="lazy" width="1958" height="1200" decoding="async" style="display:block;width:100%;height:auto">
+        <figcaption data-i="macAIlabel">Mac · AI conversations and history</figcaption>
+      </figure>
+
+    </div><div class="feature reveal mac-overview platform-wide" id="mac">
+      <div class="copy">
+        <p class="eyebrow" data-i="f3e">Mac</p>
+        <h2 data-i="f3t">Look up any word<br>from any app</h2>
+        <div class="shortcut-demo">
+          <span class="shortcut-keys"><kbd><span aria-hidden="true">⇧</span><span class="visually-hidden">Shift</span></kbd><kbd><span aria-hidden="true">⌥</span><span class="visually-hidden">Option</span></kbd><kbd data-i="spaceKey">Space</kbd></span>
+          <span aria-hidden="true">→</span><span data-i="offlineLookup">Offline lookup</span>
+        </div>
+      </div>
+      <div class="mac-showcase">
+        <figure class="platform-shot">
+          <div class="mac-native-art"><img data-native="study" src="/field-guide/hardware/en-study.webp" alt="" width="1000" height="620" loading="lazy" decoding="async"></div>
+          <figcaption data-i="study">Review a word</figcaption>
+        </figure>
+        <figure class="platform-shot">
+          <div class="mac-native-art"><img data-native="lookup-light" src="/field-guide/hardware/en-lookup-light.webp" alt="" width="980" height="743" loading="lazy" decoding="async"></div>
+          <figcaption data-i="lookup">Look up a word</figcaption>
+        </figure>
+        <figure class="platform-shot">
+          <div class="mac-native-art"><img data-native="notes" src="/field-guide/hardware/en-notes.webp" alt="" width="1000" height="620" loading="lazy" decoding="async"></div>
+          <figcaption data-i="notes">Read your latest note</figcaption>
+        </figure>
+      </div>
+    </div><div class="feature reveal platform-wide" id="widgets">
+      <div class="copy">
+        <p class="eyebrow" data-i="f4e">Widgets</p>
+        <h2 data-i="f4t">Learn without<br>opening the app</h2>
+        <p data-i="f4p">Tap ✓ or ✗ on your iPhone Home Screen or Mac desktop to review a word.</p>
+        <p class="float-note" id="floating-window"><strong data-i="f6e">Floating window</strong> <span data-i="f6p">On iPhone or iPad, the current word and playback controls float over your other apps.</span></p>
+      </div>
+      <div class="widget-shots">
+        <figure class="widget-phone">
+          <img data-src="widget-iphone-v16.webp" src="/assets/en/widget-iphone-v16.webp" alt="iPhone Home Screen widget: three words, each with ✗ and ✓ buttons." data-alt-i="widgetPhoneAlt" width="960" height="449" loading="lazy" decoding="async">
+          <figcaption data-i="phoneWidgetLabel">iPhone Home Screen widget</figcaption>
+        </figure>
+        <figure class="widget-mac">
+          <img data-src="mac-widget-trio-1280-v1.webp" src="/assets/en/mac-widget-trio-1280-v1.webp" alt="Three Word Garden widgets on the Mac desktop: review, look-up and notes." data-alt-i="widgetMacAlt" width="1280" height="768" loading="lazy" decoding="async">
+          <figcaption data-i="macWidgetLabel">Mac desktop widgets</figcaption>
+        </figure>
+      </div>
+    </div>
+</div>
+
+  <section class="screen-section secondary-devices" id="devices" aria-labelledby="devices-title"><span id="ecosystem"></span><div class="wrap">
+    <div class="sec-head devices-head">
+      <h2 id="devices-title" data-i="devicesTitle">Switch devices, pick up where you left off</h2>
+      <p data-i="devicesLead">The same garden on iPhone, iPad, Mac and Apple Watch.</p>
+    </div>
+    <figure class="device-family">
+      <div class="lineup-artwork">
+        <picture>
+          <source media="(min-width:701px)" srcset="/assets/ecosystem-eight-mbp-desktop-1200.webp 1200w, /assets/ecosystem-eight-mbp-desktop-2400.webp 2400w" sizes="(max-width:1200px) calc(100vw - 48px), 1152px" width="2400" height="1100">
+          <img src="/assets/ecosystem-eight-aligned-mobile-800.webp" srcset="/assets/ecosystem-eight-aligned-mobile-800.webp 800w, /assets/ecosystem-eight-aligned-mobile-1600.webp 1600w" sizes="(max-width:508px) calc(100vw - 48px), 460px" width="1600" height="1800" data-alt-i="heroAlt" alt="Word Garden on iPad Pro, MacBook Pro, iPhone, an open iPhone Duo, two Apple Watches, AirPods and CarPlay." loading="lazy" decoding="async">
+        </picture>
+        <span class="lineup-carplay-bezel" aria-hidden="true"></span>
+      </div>
+      <figcaption data-i="heroArtNote">The open iPhone Duo shows the flashcard on the left and the example sentence on the right.</figcaption>
+    </figure>
+    <div class="secondary-device-grid"><article class="secondary-device-group ipad-group"><div class="feature reveal" id="safari">
+      <div class="copy">
+        <p class="eyebrow" data-i="f5e">Safari</p>
+        <h3 data-i="f5t">Select a word,<br>right in Safari</h3>
+        <details class="dictionary-demo" open="">
+          <summary><span id="lookup-sentence" data-i="sampleSentence" lang="nl">We lopen door de <mark>tuin</mark>.</span></summary>
+          <div class="dictionary-entry">
+            <div><strong id="dictionary-word" lang="nl">tuin</strong><span data-i="lookupMeaning">garden</span></div>
+            <button type="button" id="dictionary-save" aria-pressed="false"><span aria-hidden="true">☆</span> <span data-i="saveWord">Save</span></button>
+          </div>
+        </details>
+      </div>
+      <figure class="stage tablet-safari"><span class="safari-window"><img data-native="safari" src="/field-guide/hardware/en-safari.webp" alt="A selected word and its dictionary entry in Safari on iPad." data-alt-i="safariCaptureAlt" loading="lazy" width="1072" height="1400" decoding="async"></span><figcaption data-i="safariCaptureCaption">iPad · Safari lookup</figcaption></figure>
+    </div></article><article class="secondary-device-group carplay-group"><div class="feature reveal carplay-overview" id="carplay">
+      <div class="copy"><h3 data-i="ct">CarPlay</h3><p data-i="cp">Listen as you drive. Use the steering wheel controls to skip or repeat a word.</p></div>
+      <figure class="stage carplay-stage">
+        <div class="carplay-frame">
+          <div class="carplay-display">
+            <img src="/assets/carplay-film-v1.webp" data-alt-i="carplayAlt" alt="Illustration of the CarPlay Now Playing screen with a study card and playback controls." width="984" height="618" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption data-i="carplayCaption">CarPlay illustration · English with Chinese definitions</figcaption>
+      </figure>
+    </div></article><article class="secondary-device-group watch-group"><div class="feature flip reveal watch-overview" id="apple-watch">
+      <div class="copy">
+        <p class="eyebrow" data-i="wt">Apple Watch</p>
+        <h3 data-i="watchTitle">Learn right on your wrist</h3>
+        <p data-i="wp">Review offline on your watch, or listen with AirPods.</p>
+      </div>
+      <div class="stage"><img class="watch-shot" data-native="watch" src="/field-guide/hardware/en-watch.webp" alt="A vocabulary study card on Apple Watch." data-alt-i="watchAlt" loading="lazy" decoding="async"></div>
+    </div></article></div>
+  </div></section>
+
+  <section class="reveal" id="languages">
+    <div class="wrap sec-head tight">
+      <p class="eyebrow" data-i="le">Languages</p>
+      <h2 data-i="lt">Learn in many languages</h2>
+      <p data-i="lp">400,000+ offline dictionary entries across all languages.</p>
+    </div>
+    <div class="wrap langs">
+      <div class="row"><span class="lab" data-i="ll">Learn</span><span class="chip on">English</span><span class="chip on">中文</span><span class="chip on">Nederlands</span><span class="chip on">Svenska</span></div>
+      <div class="row"><span class="lab" data-i="lu">App language</span><span class="chip">中文</span><span class="chip">English</span><span class="chip">Nederlands</span><span class="chip">Español</span></div>
+      <div class="devices"><span>iPhone</span><span>iPad</span><span>Mac</span><span>Apple Watch</span><span>CarPlay</span></div>
+    </div>
+  </section>
+
+  <section class="closing" id="get" aria-labelledby="closing-title">
+    <div class="wrap"><div class="closing-grid">
+      <div class="closing-copy">
+        <img class="closing-icon" src="/assets/zh/icon.png" alt="" width="72" height="72" loading="lazy">
+        <h2 id="closing-title" data-i="ft">A little every day,<br>and your garden grows</h2>
+        <p data-i="fp">All features are free. Start today.</p>
+        <div class="th-actions">
+          <a class="th-btn th-store" href="https://apps.apple.com/app/id6821732641"><svg width="17" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.7 2 5.8 1 7.4c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.7 1-1.5 1.5-3 1.5-3.1-.1 0-2.9-1.1-3-4.6ZM11.5 2.9c.7-.9 1.3-2.2 1.1-3.4-1.1 0-2.4.7-3.2 1.6-.7.8-1.3 2.1-1.1 3.3 1.2.1 2.4-.6 3.2-1.5Z"></path></svg><span class="visually-hidden" data-i="storeSmall">Download on the</span><span data-i="storeBig">App Store</span></a>
+          <a class="th-btn th-try" href="/demo/?lang=en" data-query-page="/demo/" data-i="heroFull">Open the full demo</a>
+        </div>
+      </div>
+      <figure class="closing-qr">
+        <img src="/assets/hero/appstore-qr.svg" alt="" width="132" height="132" loading="lazy">
+        <figcaption data-i="qrNote">Scan with your iPhone to open the App Store</figcaption>
+      </figure>
+    </div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i="foot1">Use only when it is safe to do so.</p>
+    <p data-i="foot2">Apple, iPhone, iPad, Mac, Apple Watch, AirPods, Beats and CarPlay are trademarks of Apple Inc.</p>
+    <div class="footer-links">
+      <a href="/privacy.html#en" data-page="/privacy.html" data-i="privacy">Privacy Policy</a>
+      <a href="/support.html#en" data-page="/support.html" data-i="support">Support</a>
+      <a href="/open-data.html?lang=en" data-query-page="/open-data.html" data-i="openData">Open data</a>
+      <a href="/press/?lang=en" data-query-page="/press/" data-i="press">Press kit</a>
+      <span class="copyright">© 2026 Word Garden</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/language.js"></script>
+<script src="/language-menu.js?v=1"></script>
+<script>
+(function () {
+  var T = {
+    en: {
+      h1: 'Learn words<br> anywhere, any time',
+      lead: "Listen on a walk. Look up a word at your desk.",
+      storeSmall: 'Download on the', storeBig: 'App Store', watch: 'Introduction film', privacy: 'Privacy Policy', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
+      f1e: 'AirPods', f1t: 'Nod: got it.<br>Shake: not yet.', f1p: "Listen with your phone in your pocket. The next word plays automatically.",
+      f1a: 'Or answer from the Lock Screen or your AirPods stem', f1b: 'Sensitivity: low, medium, high or custom', f1n: "Gestures require AirPods with head tracking.",
+      f2e: 'AI', f2t: 'Stuck?<br>Just ask AI', f2p: "Ask how to say something, fix a sentence, or save a new word.",
+      f2a: 'On iPhone, iPad and Mac, with your history in sync', f2b: 'Words, sentence fixes and translations, sorted for you', f2n: "Cloud AI sends your input to Anthropic and requires internet access.",
+      f3e: 'Mac', f3t: 'Look up any word<br>from any app', f3p: "Press ⇧ ⌥ Space for an offline definition. Words you open are saved for review.",
+      key: 'Space', f3a: 'No window switching; Return opens the full entry', f3b: 'Offline dictionary, instant results',
+      f4e: 'Widgets', f4t: 'Learn without<br>opening the app', f4p: "Tap ✓ or ✗ on your iPhone Home Screen or Mac desktop to review a word.",
+      f4a: 'Small, medium and large', f4b: 'Your streak and today’s progress at a glance',
+      f5e: 'Safari', f5t: 'Select a word,<br>right in Safari', f5p: "Select a word for its offline definition and pronunciation. Tap ☆ to save it.",
+      f5a: 'No leaving the page, no internet needed', f5b: 'Phrases the dictionary lacks get each word’s meaning',
+      f6e: 'Floating window', f6t: 'Switch apps,<br>keep your word in view', f6p: "On iPhone or iPad, the current word and playback controls float over your other apps.",
+      f6a: 'Floats out by itself when you leave the app', f6b: 'On iPhone and iPad',
+      wt: 'Apple Watch', wp: "Review offline on your watch, or listen with AirPods.",
+      ct: 'CarPlay', cp: "Listen as you drive. Use the steering wheel controls to skip or repeat a word.",
+      se: 'Screens', st: 'Simple from day one', sp: 'Open it and start: ten words a group, then watch your garden grow.',
+      s1: 'Today’s garden', s2: 'Word cards', s3: 'Listen & learn', s4: 'Ask AI',
+      le: 'Languages', lt: 'Learn in many languages', ll: 'Learn', lu: 'App language', lp: "400,000+ offline dictionary entries across all languages.",
+      ft: 'A little every day,<br>and your garden grows', fp: 'All features are free. Start today.',
+      foot1: 'Use only when it is safe to do so.',
+      foot2: 'Apple, iPhone, iPad, Mac, Apple Watch, AirPods, Beats and CarPlay are trademarks of Apple Inc.'
+    },
+    // Dutch interface, learning Chinese (zh-nl)
+    nl: {
+      h1: 'Leer woorden<br> waar en wanneer je wilt',
+      lead: "Luister onderweg. Zoek aan je bureau een woord op.",
+      storeSmall: 'Download in de', storeBig: 'App Store', watch: 'Introductiefilm', privacy: 'Privacyverklaring', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
+      f1e: 'AirPods', f1t: 'Knikken: ken ik.<br>Schudden: nog niet.', f1p: "Luister met je telefoon op zak. Het volgende woord speelt vanzelf af.",
+      f1a: 'Of antwoord via het toegangsscherm of het steeltje van je AirPods', f1b: 'Gevoeligheid: laag, gemiddeld, hoog of aangepast', f1n: "Voor hoofdgebaren heb je AirPods met hoofdtracking nodig.",
+      f2e: 'AI', f2t: 'Vast?<br>Vraag het AI', f2p: "Vraag hoe je iets zegt, verbeter een zin of bewaar een nieuw woord.",
+      f2a: 'Op iPhone, iPad en Mac, met je geschiedenis gesynchroniseerd', f2b: 'Woorden, zinsverbeteringen en vertalingen, netjes gesorteerd', f2n: "Cloud-AI stuurt je invoer naar Anthropic en vereist internet.",
+      f3e: 'Mac', f3t: 'Zoek elk woord op<br>vanuit elke app', f3p: "Druk op ⇧ ⌥ Spatie voor een offline definitie. Geopende woorden worden bewaard om te oefenen.",
+      key: 'Spatie', f3a: 'Geen ander venster nodig; Return toont de volledige uitleg', f3b: 'Offline woordenboek, direct resultaat',
+      f4e: 'Widgets', f4t: 'Leren zonder<br>de app te openen', f4p: "Tik op ✓ of ✗ op je iPhone-beginscherm of Mac-bureaublad om een woord te herhalen.",
+      f4a: 'Klein, middelgroot en groot', f4b: 'Je reeks en de voortgang van vandaag in één oogopslag',
+      f5e: 'Safari', f5t: 'Selecteer een woord,<br>gewoon in Safari', f5p: "Selecteer een woord voor de offline betekenis en uitspraak. Tik op ☆ om het te bewaren.",
+      f5a: 'Je blijft op de pagina, ook zonder internet', f5b: 'Staat een uitdrukking niet in het woordenboek, dan krijg je de betekenis per woord',
+      f6e: 'Zwevend venster', f6t: 'Wissel van app,<br>je woord blijft in beeld', f6p: "Op iPhone en iPad zweven het woord en de afspeelknoppen boven je andere apps.",
+      f6a: 'Komt vanzelf tevoorschijn als je de app verlaat', f6b: 'Op iPhone en iPad',
+      wt: 'Apple Watch', wp: "Oefen offline op je horloge of luister met AirPods.",
+      ct: 'CarPlay', cp: "Luister onderweg. Ga met de stuurknoppen naar het volgende woord of herhaal het huidige.",
+      se: 'Schermen', st: 'Eenvoudig vanaf dag één', sp: 'Open de app en begin: tien woorden per groep, en zie je tuin groeien.',
+      s1: 'De tuin van vandaag', s2: 'Woordkaarten', s3: 'Luisteren en leren', s4: 'Vraag het AI',
+      le: 'Talen', lt: 'Leer in meerdere talen', ll: 'Leren', lu: 'Apptaal', lp: "Samen ruim 400.000 woordenboekartikelen, ook offline.",
+      ft: 'Elke dag een beetje,<br>en je tuin groeit', fp: 'Alle functies zijn gratis. Begin vandaag.',
+      foot1: 'Gebruik de app alleen als het veilig is.',
+      foot2: 'Apple, iPhone, iPad, Mac, Apple Watch, AirPods, Beats en CarPlay zijn handelsmerken van Apple Inc.'
+    },
+    // Spanish interface, learning Dutch (nl-es)
+    es: {
+      h1: 'Aprende palabras<br> donde y cuando quieras',
+      lead: "Escucha mientras paseas. Consulta palabras en tu escritorio.",
+      storeSmall: 'Descárgalo en el', storeBig: 'App Store', watch: 'Vídeo de presentación', privacy: 'Política de privacidad', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
+      f1e: 'AirPods', f1t: 'Asientes: lo sé.<br>Niegas: aún no.', f1p: "Escucha con el móvil en el bolsillo. La siguiente palabra suena automáticamente.",
+      f1a: 'O responde desde la pantalla bloqueada o el tallo de tus AirPods', f1b: 'Sensibilidad: baja, media, alta o personalizada', f1n: "Los gestos requieren AirPods con seguimiento de la cabeza.",
+      f2e: 'IA', f2t: '¿Te atascas?<br>Pregunta a la IA', f2p: "Pregunta cómo se dice algo, corrige una frase o guarda una palabra.",
+      f2a: 'En iPhone, iPad y Mac, con tu historial sincronizado', f2b: 'Palabras, correcciones y traducciones, ordenadas para ti', f2n: "La IA en la nube envía lo que escribes a Anthropic y necesita internet.",
+      f3e: 'Mac', f3t: 'Busca cualquier palabra<br>desde cualquier app', f3p: "Pulsa ⇧ ⌥ Espacio para consultar el diccionario sin conexión. Las palabras que abras se guardan para repasar.",
+      key: 'Espacio', f3a: 'Sin cambiar de ventana; Intro abre la entrada completa', f3b: 'Diccionario sin conexión, resultados al instante',
+      f4e: 'Widgets', f4t: 'Aprende sin<br>abrir la app', f4p: "Repasa una palabra tocando ✓ o ✗ en la pantalla de inicio del iPhone o en el escritorio del Mac.",
+      f4a: 'Pequeño, mediano y grande', f4b: 'Tu racha y el progreso de hoy de un vistazo',
+      f5e: 'Safari', f5t: 'Selecciona una palabra<br>en Safari', f5p: "Selecciona una palabra para ver su definición sin conexión y oírla. Toca ☆ para guardarla.",
+      f5a: 'Sin salir de la página y sin conexión', f5b: 'Si una expresión no está en el diccionario, verás el significado de cada palabra',
+      f6e: 'Ventana flotante', f6t: 'Cambia de app,<br>tu palabra sigue a la vista', f6p: "En el iPhone y el iPad, la palabra y los controles de audio flotan sobre otras apps.",
+      f6a: 'Aparece sola al salir de la app', f6b: 'En iPhone y iPad',
+      wt: 'Apple Watch', wp: "Repasa sin conexión en el reloj o escucha con los AirPods.",
+      ct: 'CarPlay', cp: "Escucha al volante. Usa los mandos del volante para saltar o repetir una palabra.",
+      se: 'Pantallas', st: 'Fácil desde el primer día', sp: 'Ábrela y empieza: diez palabras por grupo, y mira cómo crece tu jardín.',
+      s1: 'El jardín de hoy', s2: 'Tarjetas', s3: 'Escucha y aprende', s4: 'Pregunta a la IA',
+      le: 'Idiomas', lt: 'Aprende en varios idiomas', ll: 'Aprender', lu: 'Idioma de la app', lp: "Más de 400.000 entradas sin conexión entre todos los idiomas.",
+      ft: 'Un poco cada día,<br>y tu jardín crece', fp: 'Todas las funciones son gratis. Empieza hoy.',
+      foot1: 'Usa la app solo cuando sea seguro.',
+      foot2: 'Apple, iPhone, iPad, Mac, Apple Watch, AirPods, Beats y CarPlay son marcas comerciales de Apple Inc.'
+    }
+  };
+  T.en.heroArtNote = 'Devices and interfaces shown for illustration';
+  T.nl.heroArtNote = 'Apparaten en schermen ter illustratie';
+  T.es.heroArtNote = 'Dispositivos e interfaces ilustrativos';
+  T.en.ecoIntro = 'Make learning part of your day';
+  T.nl.ecoIntro = 'Leren past in je dag';
+  T.es.ecoIntro = 'Aprender forma parte de tu día';
+  T.en.aiDemoQ = 'How do I say “I’m feeling down” in Chinese?';
+  T.en.aiDemoA = '我心情不好。'; T.en.aiDemoDetail = 'wǒ xīnqíng bù hǎo'; T.en.aiDemoCaption = 'Example conversation';
+  T.nl.aiDemoQ = 'Hoe zeg je “ik voel me rot” in het Chinees?';
+  T.nl.aiDemoA = '我心情不好。'; T.nl.aiDemoDetail = 'wǒ xīnqíng bù hǎo'; T.nl.aiDemoCaption = 'Voorbeeldgesprek';
+  T.es.aiDemoQ = '¿Cómo se dice “estoy de bajón” en neerlandés?';
+  T.es.aiDemoA = 'Ik voel me rot.'; T.es.aiDemoDetail = 'Estoy de bajón.'; T.es.aiDemoCaption = 'Conversación de ejemplo';
+  T.en.support = 'Support'; T.en.openData = 'Open data';
+  T.nl.support = 'Ondersteuning'; T.nl.openData = 'Open data';
+  T.es.support = 'Soporte'; T.es.openData = 'Datos abiertos';
+  Object.assign(T.en,{"languageLabel": "Language", "ecosystemLabel": "One garden. Learn anywhere.", "tabPocket": "Everyday", "tabDesk": "Desk", "tabListen": "Listen", "scenePocket": "Learn on your iPhone. Answer with a nod.", "sceneDesk": "Learn on a bigger screen. Look up words as you work.", "sceneListen": "Learn on your wrist. Listen in the car.", "filmEyebrow": "See it in everyday life", "filmCopy": "From listening to quick look-ups. Meet Word Garden."});
+  Object.assign(T.nl,{"languageLabel": "Taal", "ecosystemLabel": "Eén tuin. Overal leren.", "tabPocket": "Bij je", "tabDesk": "Bureau", "tabListen": "Luisteren", "scenePocket": "Leer op je iPhone. Antwoord met een knik.", "sceneDesk": "Leer op een groter scherm. Zoek woorden op terwijl je werkt.", "sceneListen": "Leer op je pols. Luister in de auto.", "filmEyebrow": "Zo past het in je dag", "filmCopy": "Van luisterend leren tot even opzoeken. Ontdek Word Garden."});
+  Object.assign(T.es,{"languageLabel": "Idioma", "ecosystemLabel": "Un jardín. Aprende donde quieras.", "tabPocket": "Contigo", "tabDesk": "Escritorio", "tabListen": "Escuchar", "scenePocket": "Aprende en el iPhone. Responde asintiendo.", "sceneDesk": "Aprende en una pantalla grande. Busca palabras mientras trabajas.", "sceneListen": "Aprende en la muñeca. Escucha en el coche.", "filmEyebrow": "Mira cómo encaja en tu día", "filmCopy": "De escuchar y aprender a buscar una palabra. Descubre Word Garden."});
+  Object.assign(T.en,{"macOverview": "Learn and look up words on your Mac, or answer directly from a desktop widget.", "watchTitle": "Learn right on your wrist"});
+  Object.assign(T.nl,{"macOverview": "Leer en zoek woorden op je Mac, of antwoord direct via een bureaubladwidget.", "watchTitle": "Leren, gewoon op je pols"});
+  Object.assign(T.es,{"macOverview": "Aprende y busca palabras en el Mac, o responde desde un widget del escritorio.", "watchTitle": "Aprende desde tu muñeca"});
+  Object.assign(T.en,{"allFree": "All features are free", "macQuickLabel": "Mac · Quick lookup", "macAIlabel": "Mac · AI conversations and history", "macWidgetLabel": "Mac desktop widget", "phoneWidgetLabel": "iPhone Home Screen widget", "galleryMac": "Mac · Learn at your desk", "galleryIpad": "iPad · A bigger word card", "galleryPhone": "iPhone · Learn on the go", "galleryWatch": "Apple Watch · Learn on your wrist", "ipadWidgetLabel": "iPad · Large widget preview"});
+  Object.assign(T.nl,{"allFree": "Alle functies zijn gratis", "macQuickLabel": "Mac · Snel opzoeken", "macAIlabel": "Mac · AI-gesprekken en geschiedenis", "macWidgetLabel": "Mac-bureaubladwidget", "phoneWidgetLabel": "Widget op je iPhone-beginscherm", "galleryMac": "Mac · Leren aan je bureau", "galleryIpad": "iPad · Woordkaarten op groot scherm", "galleryPhone": "iPhone · Onderweg leren", "galleryWatch": "Apple Watch · Leren op je pols", "ipadWidgetLabel": "iPad · Voorbeeld van grote widget"});
+  Object.assign(T.es,{"allFree": "Todas las funciones son gratis", "macQuickLabel": "Mac · Consulta rápida", "macAIlabel": "Mac · Conversaciones e historial de IA", "macWidgetLabel": "Widget del escritorio del Mac", "phoneWidgetLabel": "Widget del inicio del iPhone", "galleryMac": "Mac · Aprende en tu escritorio", "galleryIpad": "iPad · Tarjetas en pantalla grande", "galleryPhone": "iPhone · Aprende donde estés", "galleryWatch": "Apple Watch · Aprende en tu muñeca", "ipadWidgetLabel": "iPad · Vista previa del widget grande"});
+  Object.assign(T.en,{"notesPreviewLabel": "Feature preview · Offscreen render of the Mac Notes widget"});
+  Object.assign(T.nl,{"notesPreviewLabel": "Voorproefje · Offscreen-render van de Mac-widget voor notities"});
+  Object.assign(T.es,{"notesPreviewLabel": "Vista previa de la función · Renderizado fuera de pantalla del widget de notas para Mac"});
+  Object.assign(T.en,{"phoneFocusTitle": "Start on iPhone", "phoneFocusHint": "Swipe to explore", "phoneStudy": "Word cards", "phoneListen": "Listen with AirPods", "phoneLookup": "Quick lookup", "phoneAI": "Ask AI", "secondaryTitle": "Learn on these devices, too", "phoneStudyAlt": "iPhone flashcard with its definition and example", "phoneListenAlt": "iPhone Listen & learn and headphone-answer options", "phoneLookupAlt": "In-app dictionary results on iPhone", "phoneAIAlt": "Example of an in-app AI language conversation on iPhone"});
+  Object.assign(T.nl,{"phoneFocusTitle": "Begin op je iPhone", "phoneFocusHint": "Veeg voor meer", "phoneStudy": "Woordkaarten", "phoneListen": "Leren met AirPods", "phoneLookup": "Snel opzoeken", "phoneAI": "Vraag AI", "secondaryTitle": "Leer ook op deze apparaten", "phoneStudyAlt": "Woordkaart met betekenis en voorbeeldzin op iPhone", "phoneListenAlt": "Luisterend leren en antwoorden met koptelefoon op iPhone", "phoneLookupAlt": "Zoekresultaten in de iPhone-app", "phoneAIAlt": "Voorbeeld van een AI-taalgesprek in de iPhone-app"});
+  Object.assign(T.es,{"phoneFocusTitle": "Empieza en el iPhone", "phoneFocusHint": "Desliza para ver más", "phoneStudy": "Tarjetas", "phoneListen": "Aprende con AirPods", "phoneLookup": "Busca palabras", "phoneAI": "Pregunta a la IA", "secondaryTitle": "Aprende también en estos dispositivos", "phoneStudyAlt": "Tarjeta de estudio con definición y ejemplo en el iPhone", "phoneListenAlt": "Escucha y aprende con las opciones de auriculares en el iPhone", "phoneLookupAlt": "Resultados del diccionario en la app del iPhone", "phoneAIAlt": "Ejemplo de consulta de idiomas con IA en la app del iPhone"});
+  Object.assign(T.en,{"heroAlt": "Word Garden on iPad Pro, MacBook Pro, iPhone, an open iPhone Duo, two Apple Watches, AirPods and CarPlay.", "heroArtNote": "The open iPhone Duo shows the flashcard on the left and the example sentence on the right."});
+  Object.assign(T.nl,{"heroAlt": "Word Garden op iPad Pro, MacBook Pro, iPhone, een opengeklapte iPhone Duo, twee Apple Watches, AirPods en CarPlay.", "heroArtNote": "Op de opengeklapte iPhone Duo staat links de woordkaart en rechts de voorbeeldzin."});
+  Object.assign(T.es,{"heroAlt": "Word Garden en iPad Pro, MacBook Pro, iPhone, un iPhone Duo abierto, dos Apple Watch, AirPods y CarPlay.", "heroArtNote": "El iPhone Duo abierto muestra la tarjeta a la izquierda y la frase de ejemplo a la derecha."});
+  var HTML_LANG = { zh: 'zh-Hans', en: 'en', nl: 'nl', es: 'es' };
+  Object.assign(T.en,{"chatConceptTag": "Conversation illustration", "chatConceptPrompt": "Teach me a natural Dutch sentence.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Key word", "chatWord": "gezellig", "chatWordMeaning": "cosy and sociable", "chatSentenceLabel": "Key sentence", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "I’m going out to clear my head."});
+  Object.assign(T.nl,{"chatConceptTag": "Gespreksillustratie", "chatConceptPrompt": "Leer me een natuurlijke Chinese zin.", "chatConceptAnswer": "<mark>开心</mark> · blij.<br><mark>今天我很开心。</mark>", "chatWordLabel": "Belangrijk woord", "chatWord": "开心", "chatWordMeaning": "blij", "chatSentenceLabel": "Belangrijke zin", "chatSentence": "今天我很开心。", "chatSentenceMeaning": "Vandaag ben ik heel blij."});
+  Object.assign(T.es,{"chatConceptTag": "Conversación ilustrativa", "chatConceptPrompt": "Enséñame una frase natural en neerlandés.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Palabra clave", "chatWord": "gezellig", "chatWordMeaning": "acogedor y agradable", "chatSentenceLabel": "Frase clave", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "Voy a salir a despejarme."});
+  Object.assign(T.en, {"press": "Press kit", "study": "Review a word", "lookup": "Look up a word", "notes": "Read your latest note", "carplayCaption": "CarPlay illustration · English with Chinese definitions", "carplayAlt": "Illustration of the CarPlay Now Playing screen with a study card and playback controls.", "macAIAlt": "AI conversation, conversation history and sidebar on Mac.", "ipadAlt": "A vocabulary study card on iPad.", "ipadCaption": "iPad · Study cards", "watchAlt": "A vocabulary study card on Apple Watch."});
+  Object.assign(T.nl, {"press": "Perskit", "study": "Herhaal een woord", "lookup": "Zoek een woord op", "notes": "Lees je laatste notitie", "carplayCaption": "CarPlay-illustratie · Engels met Chinese betekenissen", "carplayAlt": "Illustratie van het CarPlay-scherm ‘Huidige’ met een leerkaart en afspeelknoppen.", "macAIAlt": "AI-gesprek, gespreksgeschiedenis en navigatiekolom op de Mac.", "ipadAlt": "Een leerkaart op de iPad.", "ipadCaption": "iPad · Leerkaarten", "watchAlt": "Een leerkaart op de Apple Watch."});
+  Object.assign(T.es, {"press": "Kit de prensa", "study": "Repasa una palabra", "lookup": "Consulta una palabra", "notes": "Lee tu última nota", "carplayCaption": "Ilustración de CarPlay · inglés con definiciones en chino", "carplayAlt": "Ilustración de la pantalla «En reproducción» de CarPlay con una ficha de estudio y los controles de reproducción.", "macAIAlt": "Conversación con IA, historial y barra lateral en el Mac.", "ipadAlt": "Una ficha de vocabulario en el iPad.", "ipadCaption": "iPad · Fichas de estudio", "watchAlt": "Una ficha de vocabulario en el Apple Watch."});
+  var zh = {};
+  document.querySelectorAll('[data-i]').forEach(function (el) { zh[el.dataset.i] = el.innerHTML; });
+  document.querySelectorAll('[data-alt-i]').forEach(function (el) { zh[el.dataset.altI] = el.alt; });
+  T.zh = zh;
+  Object.assign(T.en, {"repeatRound": "Another round?", "spaceKey": "Space", "offlineLookup": "Offline lookup", "wordReview": "Word review", "againWord": "Review again", "knownWord": "Got it", "restart": "Start again", "sampleSentence": "We lopen door de <mark>tuin</mark>.", "lookupMeaning": "garden", "saveWord": "Save", "savedWord": "Saved", "reviewComplete": "Review complete"});
+  Object.assign(T.nl, {"repeatRound": "Nog een ronde?", "spaceKey": "Spatie", "offlineLookup": "Offline opzoeken", "wordReview": "Woorden oefenen", "againWord": "Nog eens", "knownWord": "Ken ik", "restart": "Opnieuw", "sampleSentence": "我们走进了<mark>花园</mark>。", "lookupMeaning": "tuin", "saveWord": "Bewaar", "savedWord": "Bewaard", "reviewComplete": "Ronde voltooid"});
+  Object.assign(T.es, {"repeatRound": "¿Otra ronda?", "spaceKey": "Espacio", "offlineLookup": "Diccionario sin conexión", "wordReview": "Repasar palabras", "againWord": "Otra vez", "knownWord": "Lo sé", "restart": "Volver a empezar", "sampleSentence": "We lopen door de <mark>tuin</mark>.", "lookupMeaning": "jardín", "saveWord": "Guardar", "savedWord": "Guardado", "reviewComplete": "Repaso completado"});
+  Object.assign(T.zh, {"repeatRound": "再练一轮？", "spaceKey": "空格", "offlineLookup": "离线查词", "wordReview": "单词复习", "againWord": "再练一次", "knownWord": "记得了", "restart": "再来一轮", "sampleSentence": "We walked through the <mark>garden</mark>.", "lookupMeaning": "花园", "saveWord": "收藏", "savedWord": "已收藏", "reviewComplete": "复习完成"});
+  Object.assign(T.en, {"correctionLabel": "Sentence correction", "localFirst": "First, on supported devices", "cloudWhen": "If needed, with your permission", "cloudSentence": "If your device can’t correct the sentence and you allow cloud answers, Word Garden can send it to Anthropic. This requires internet access.", "editedSentence": "Yesterday I <del>go</del> <ins>went</ins> for a walk.", "readCorrection": "Change “go” to “went”: Yesterday I went for a walk."});
+  Object.assign(T.zh, {"correctionLabel": "句子纠错", "localFirst": "优先在支持的设备上处理", "cloudWhen": "设备无法作答时，经你允许使用", "cloudSentence": "如果设备无法修改这句话，而且你已允许云端回答，单词花园可以联网将句子发送给 Anthropic。", "editedSentence": "Yesterday I <del>go</del> <ins>went</ins> for a walk.", "readCorrection": "把 go 改为 went。改好的句子是 Yesterday I went for a walk."});
+  Object.assign(T.nl, {"correctionLabel": "Zinscorrectie", "localFirst": "Eerst op je apparaat, als het dit ondersteunt", "cloudWhen": "Zo nodig, met jouw toestemming", "cloudSentence": "Kan je apparaat de zin niet verbeteren en sta je cloudantwoorden toe? Dan kan Word Garden de zin via internet naar Anthropic sturen.", "editedSentence": "Gisteren <del>loop</del> <ins>liep</ins> ik naar huis.", "readCorrection": "Vervang “loop” door “liep”. Gisteren liep ik naar huis."});
+  Object.assign(T.es, {"correctionLabel": "Corrección de frases", "localFirst": "Primero en dispositivos compatibles", "cloudWhen": "Si hace falta, con tu permiso", "cloudSentence": "Si tu dispositivo no puede corregir la frase y permites las respuestas en la nube, Word Garden puede enviarla a Anthropic. Requiere internet.", "editedSentence": "Ayer <del>salgo</del> <ins>salí</ins> a caminar.", "readCorrection": "Cambia «salgo» por «salí». Ayer salí a caminar."});
+
+  Object.assign(T.zh, {safariCaptureCaption:'iPad · Safari 查词',safariCaptureAlt:'iPad 上选中网页单词后打开的查词浮窗。'});
+  Object.assign(T.en, {safariCaptureCaption:'iPad · Safari lookup',safariCaptureAlt:'A selected word and its dictionary entry in Safari on iPad.'});
+  Object.assign(T.es, {safariCaptureCaption:'iPad · Consulta en Safari',safariCaptureAlt:'Una palabra seleccionada y su definición en Safari en el iPad.'});
+  Object.assign(T.nl, {safariCaptureCaption:'iPad · Opzoeken in Safari',safariCaptureAlt:'Een geselecteerd woord en de betekenis ervan in Safari op de iPad.'});
+  var scenes = {
+    zh: {heroSub:"在 iPhone、iPad、Mac 和 Apple Watch 上背单词：英语、荷兰语、中文、瑞典语。", heroLangs:{en:"英语",nl:"荷兰语",zh:"中文",sv:"瑞典语"}, heroTry:"在浏览器里试试", heroCardLabel:"试一个词", heroKnow:"记得", heroNotYet:"想不起", heroSaidKnow:"你选了：记得", heroSaidMissed:"你选了：想不起", heroMore:"接着学完 10 个词", heroListen:"听发音", connectLink:"怎么连接 ChatGPT 或 Claude", chatLinkGpt:"在 ChatGPT 中查看插件", chatLinkClaude:"在 Claude 目录中查看连接器", chatStep1:"连接一次后，说“保存这个词”", chatStep2:"打开单词花园，词和整句已经在里面", chatStep3:"到时间，它会回来让你复习", phoneGalleryTitle:'iPhone 上的四种用法',floatHeading:'切到别的 App，词卡还在。',viewChoice:'切换演示画面',viewCard:'词卡',viewReading:'阅读',walkTitle:'周末散步',walkLine:'沿着小路往前走，花园就在拐角处。',chatHeading:'<span class="nw">把聊到的词和句子</span><span class="nw">留给下次复习。</span>', chatLead:"在 ChatGPT 或 Claude 里遇到生词，说一句“保存”，词和整句就进入你的单词花园，到了该复习的时候再回来。", chatAvailability:"Word Garden Daily 插件已在 ChatGPT 中提供，也已列入 Claude 的连接器目录。",
+      chatExample:'对话示例', trySave:'收藏这个词和整句', undoSave:'撤销示例收藏', chatInbox:"单词花园 · 刚保存", chatSync:'在 App 中同步', chatWordBook:'生词本', chatSentenceBook:'生句本', chatSaved:'示例收件箱已收到一个词和一句话。', chatSynced:'同步完成，可在生词本和生句本里复习。',
+      phrase:['We took a ','detour',' through the garden.'], meaning:'绕路', sentenceMeaning:'我们绕道穿过了花园。', studyLanguage:'en'},
+    en: {heroSub:"A vocabulary app for iPhone, iPad, Mac and Apple Watch: English, Dutch, Chinese and Swedish.", heroLangs:{en:"English",nl:"Dutch",zh:"Chinese",sv:"Swedish"}, heroTry:"Try it in your browser", heroCardLabel:"Try a word", heroKnow:"I know it", heroNotYet:"Not yet", heroSaidKnow:"You said: I know it", heroSaidMissed:"You said: Not yet", heroMore:"Keep going: 10 words", heroListen:"Listen", connectLink:"How to connect ChatGPT or Claude", chatLinkGpt:"See the plugin in ChatGPT", chatLinkClaude:"See the connector in Claude", chatStep1:"Once connected, say “save this word”", chatStep2:"Open Word Garden: the word and sentence are already there", chatStep3:"It comes back when it’s time to review", phoneGalleryTitle:'Four ways to use your iPhone',ecosystemTitle:'Learn words across your Apple devices',floatHeading:'Switch apps. Keep your word in view.',viewChoice:'Switch demo view',viewCard:'Word card',viewReading:'Reading',walkTitle:'The weekend walk',walkLine:'Follow the little path. The garden is just around the corner.',chatHeading:'Keep a word and the sentence it came from.', chatLead:"Meet a new word in ChatGPT or Claude? Ask to save it. The word and its sentence go straight into Word Garden and come back when it’s time to review.", chatAvailability:"The Word Garden Daily plugin is available in ChatGPT and listed in the Claude connectors directory.",
+      chatExample:'Example conversation', trySave:'Save this word and sentence', undoSave:'Undo example save', chatInbox:"Word Garden · Just saved", chatSync:'Sync in the app', chatWordBook:'My notebook', chatSentenceBook:'My sentences', chatSaved:'The sample inbox received one word and one sentence.', chatSynced:'Synced to your word and sentence notebooks.',
+      phrase:['We nemen een ','omweg',' door de tuin.'], meaning:'detour', sentenceMeaning:'We’re taking a detour through the garden.', studyLanguage:'nl'},
+    nl: {heroSub:"Woordjes leren op iPhone, iPad, Mac en Apple Watch: Engels, Nederlands, Chinees en Zweeds.", heroLangs:{en:"Engels",nl:"Nederlands",zh:"Chinees",sv:"Zweeds"}, heroTry:"Probeer het in je browser", heroCardLabel:"Probeer een woord", heroKnow:"Ken ik", heroNotYet:"Nog niet", heroSaidKnow:"Jouw antwoord: Ken ik", heroSaidMissed:"Jouw antwoord: Nog niet", heroMore:"Ga verder: 10 woorden", heroListen:"Luister", connectLink:"Zo koppel je ChatGPT of Claude", chatLinkGpt:"Bekijk de plug-in in ChatGPT", chatLinkClaude:"Bekijk de connector in Claude", chatStep1:"Na één keer koppelen: zeg „bewaar dit woord”", chatStep2:"Open Word Garden: het woord en de zin staan al klaar", chatStep3:"Het komt terug als het tijd is om te herhalen", phoneGalleryTitle:'Vier manieren om te leren op je iPhone',ecosystemTitle:'Leer woorden op je Apple-apparaten',floatHeading:'Wissel van app. Houd je woord in beeld.',viewChoice:'Wissel van voorbeeld',viewCard:'Woordkaart',viewReading:'Lezen',walkTitle:'Een weekendwandeling',walkLine:'Volg het smalle pad. De tuin ligt net om de hoek.',chatHeading:'Bewaar een woord én de zin waarin het staat.', chatLead:"Kom je in ChatGPT of Claude een nieuw woord tegen? Vraag om het te bewaren. Het woord en de zin gaan direct naar Word Garden en komen terug als het tijd is om te herhalen.", chatAvailability:"De Word Garden Daily-plug-in is beschikbaar in ChatGPT en staat in de connectorcatalogus van Claude.",
+      chatExample:'Voorbeeldgesprek', trySave:'Bewaar dit woord en deze zin', undoSave:'Voorbeeld ongedaan maken', chatInbox:"Word Garden · Net bewaard", chatSync:'Synchroniseer in de app', chatWordBook:'Mijn woordenschrift', chatSentenceBook:'Mijn zinnen', chatSaved:'De voorbeeldinbox heeft één woord en één zin ontvangen.', chatSynced:'Het woord en de zin staan nu in je boekjes.',
+      phrase:['我们','绕路','去了花园。'], meaning:'een omweg maken', sentenceMeaning:'We zijn met een omweg naar de tuin gegaan.', studyLanguage:'zh-Hans'},
+    es: {heroSub:"Vocabulario en iPhone, iPad, Mac y Apple Watch: inglés, neerlandés, chino y sueco.", heroLangs:{en:"Inglés",nl:"Neerlandés",zh:"Chino",sv:"Sueco"}, heroTry:"Pruébalo en el navegador", heroCardLabel:"Prueba una palabra", heroKnow:"Lo sé", heroNotYet:"Todavía no", heroSaidKnow:"Has dicho: Lo sé", heroSaidMissed:"Has dicho: Todavía no", heroMore:"Sigue: 10 palabras", heroListen:"Escuchar", connectLink:"Cómo conectar ChatGPT o Claude", chatLinkGpt:"Ver el plugin en ChatGPT", chatLinkClaude:"Ver el conector en Claude", chatStep1:"Tras conectar una vez, di «guarda esta palabra»", chatStep2:"Abre Word Garden: la palabra y la frase ya están ahí", chatStep3:"Vuelve cuando toque repasarla", phoneGalleryTitle:'Cuatro formas de aprender en el iPhone',ecosystemTitle:'Aprende palabras en tus dispositivos Apple',floatHeading:'Cambia de app sin perder la palabra.',viewChoice:'Cambiar la vista de ejemplo',viewCard:'Tarjeta',viewReading:'Lectura',walkTitle:'Un paseo de fin de semana',walkLine:'Sigue el sendero. El jardín está justo a la vuelta de la esquina.',chatHeading:'Guarda una palabra junto con su frase.', chatLead:"¿Encuentras una palabra nueva en ChatGPT o Claude? Pídele que la guarde. La palabra y su frase pasan directamente a Word Garden y vuelven cuando toque repasarlas.", chatAvailability:"El plugin Word Garden Daily está disponible en ChatGPT y figura en el directorio de conectores de Claude.",
+      chatExample:'Conversación de ejemplo', trySave:'Guardar esta palabra y su frase', undoSave:'Deshacer el guardado', chatInbox:"Word Garden · Recién guardado", chatSync:'Sincronizar en la app', chatWordBook:'Mi cuaderno', chatSentenceBook:'Mis frases', chatSaved:'La bandeja de ejemplo ha recibido una palabra y una frase.', chatSynced:'La palabra y la frase ya están en tus cuadernos.',
+      phrase:['We nemen een ','omweg',' door de tuin.'], meaning:'rodeo', sentenceMeaning:'Damos un rodeo por el jardín.', studyLanguage:'nl'}
+  };
+  Object.keys(scenes).forEach(function (lang) { Object.assign(T[lang],scenes[lang]); });
+
+  // 2026-12-24 product page: hero demo, AirPods, benefit headings, real widget pictures, closing call to action.
+  var NEW = {
+    zh: { skipLink: '跳到正文', phoneGalleryTitle: '有空就拿出手机，学几个词', loopPlay: '播放动画', loopPause: '暂停动画' },
+    en: {
+      skipLink: 'Skip to content', heroHint: 'This is the word card from the app. Give it a try.', heroFull: 'Open the full demo',
+      airTitle: 'Nod: I know it.<br>Shake: not yet.',
+      airLead: 'Keep your phone in your pocket and listen with AirPods. Nod if you know the word, shake your head if you don’t, and the next one plays.',
+      airWhere: 'Works on iPhone, Apple Watch and Mac.',
+      airModels: 'Nodding needs headphones with head tracking: AirPods Pro, AirPods Max, AirPods (3rd generation), AirPods 4, Beats Fit Pro or Powerbeats Pro 2.',
+      airButtons: 'With other headphones, use the buttons: press twice for I know it, three times for Not yet.',
+      loopPlay: 'Play animation', loopPause: 'Pause animation',
+      watch: 'See how it fits into your day', phoneGalleryTitle: 'A few words whenever you have a minute',
+      widgetPhoneAlt: 'iPhone Home Screen widget: three words, each with ✗ and ✓ buttons.',
+      widgetMacAlt: 'Three Word Garden widgets on the Mac desktop: review, look-up and notes.',
+      phoneWidgetLabel: 'iPhone Home Screen widget', macWidgetLabel: 'Mac desktop widgets',
+      devicesTitle: 'Switch devices, pick up where you left off', devicesLead: 'The same garden on iPhone, iPad, Mac and Apple Watch.',
+      qrNote: 'Scan with your iPhone to open the App Store'
+    },
+    nl: {
+      skipLink: 'Naar de inhoud', heroHint: 'Dit is de woordkaart uit de app. Probeer maar.', heroFull: 'Open de volledige demo',
+      airTitle: 'Knik: ken ik.<br>Schud: nog niet.',
+      airLead: 'Telefoon in je zak, AirPods in. Knik als je het woord kent, schud je hoofd als je het nog niet weet, en het volgende woord begint.',
+      airWhere: 'Werkt op iPhone, Apple Watch en Mac.',
+      airModels: 'Knikken werkt met koptelefoons met hoofdtracking: AirPods Pro, AirPods Max, AirPods (3e generatie), AirPods 4, Beats Fit Pro of Powerbeats Pro 2.',
+      airButtons: 'Met een andere koptelefoon gebruik je de knoppen: twee keer drukken is Ken ik, drie keer is Nog niet.',
+      loopPlay: 'Animatie afspelen', loopPause: 'Animatie pauzeren',
+      watch: 'Zie hoe het in je dag past', phoneGalleryTitle: 'Een paar woorden, wanneer je even tijd hebt',
+      widgetPhoneAlt: 'Widget op het iPhone-beginscherm: drie woorden, elk met de knoppen ✗ en ✓.',
+      widgetMacAlt: 'Drie Word Garden-widgets op het Mac-bureaublad: herhalen, opzoeken en notities.',
+      phoneWidgetLabel: 'Widget op je iPhone-beginscherm', macWidgetLabel: 'Widgets op het Mac-bureaublad',
+      devicesTitle: 'Wissel van apparaat en ga verder waar je was', devicesLead: 'Dezelfde tuin op iPhone, iPad, Mac en Apple Watch.',
+      qrNote: 'Scan met je iPhone om de App Store te openen'
+    },
+    es: {
+      skipLink: 'Ir al contenido', heroHint: 'Esta es la tarjeta de la app. Pruébala.', heroFull: 'Abrir la demo completa',
+      airTitle: 'Asiente: lo sé.<br>Niega: todavía no.',
+      airLead: 'Con el móvil en el bolsillo y los AirPods puestos: asiente si sabes la palabra, niega con la cabeza si todavía no, y suena la siguiente.',
+      airWhere: 'Funciona en iPhone, Apple Watch y Mac.',
+      airModels: 'Para asentir hacen falta auriculares con seguimiento de la cabeza: AirPods Pro, AirPods Max, AirPods (3.ª generación), AirPods 4, Beats Fit Pro o Powerbeats Pro 2.',
+      airButtons: 'Con otros auriculares, usa los botones: dos pulsaciones para Lo sé, tres para Todavía no.',
+      loopPlay: 'Reproducir la animación', loopPause: 'Pausar la animación',
+      watch: 'Mira cómo encaja en tu día', phoneGalleryTitle: 'Unas palabras siempre que tengas un minuto',
+      widgetPhoneAlt: 'Widget de la pantalla de inicio del iPhone: tres palabras, cada una con los botones ✗ y ✓.',
+      widgetMacAlt: 'Tres widgets de Word Garden en el escritorio del Mac: repaso, búsqueda y notas.',
+      phoneWidgetLabel: 'Widget de la pantalla de inicio del iPhone', macWidgetLabel: 'Widgets del escritorio del Mac',
+      devicesTitle: 'Cambia de dispositivo y sigue donde lo dejaste', devicesLead: 'El mismo jardín en iPhone, iPad, Mac y Apple Watch.',
+      qrNote: 'Escanea con el iPhone para abrir la App Store'
+    }
+  };
+  Object.keys(NEW).forEach(function (lang) { Object.assign(T[lang], NEW[lang]); });
+  T.en.f4e = 'Widgets'; T.nl.f4e = 'Widgets'; T.es.f4e = 'Widgets';
+  T.en.storeSmall = 'Download on the'; T.nl.storeSmall = 'Download in de'; T.es.storeSmall = 'Descárgalo en el';
+
+  var HTML_LANG = { zh: 'zh-Hans', en: 'en', nl: 'nl', es: 'es' };
+  var params = new URLSearchParams(location.search);
+  var prerender = params.get('prerender');
+  var lang = prerender || document.documentElement.dataset.ui || 'zh';
+  if (!T[lang]) lang = 'zh';
+  var t = T[lang];
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var decks = {
+    en: { language: 'nl', words: [['tuin', 'garden']] },
+    nl: { language: 'zh-Hans', words: [['花园', 'tuin']] },
+    es: { language: 'nl', words: [['tuin', 'jardín']] },
+    zh: { language: 'en', words: [['garden', '花园']] }
+  };
+
+  // The page's text in its own language (also what the prerender step saves as /zh/, /en/, /nl/ and /es/).
+  function applyText() {
+    document.documentElement.lang = HTML_LANG[lang];
+    document.querySelectorAll('[data-i]').forEach(function (el) { if (t[el.dataset.i] != null) el.innerHTML = t[el.dataset.i]; });
+    document.querySelectorAll('[data-alt-i]').forEach(function (el) { if (t[el.dataset.altI] != null) el.alt = t[el.dataset.altI]; });
+    document.querySelectorAll('[data-page]').forEach(function (el) { el.href = el.dataset.page + '#' + lang; });
+    document.querySelectorAll('[data-query-page]').forEach(function (el) { el.href = el.dataset.queryPage + '?lang=' + lang; });
+    document.querySelectorAll('img[data-native]').forEach(function (img) { img.src = '/field-guide/hardware/' + lang + '-' + img.dataset.native + '.webp'; });
+    document.querySelectorAll('img[data-src]').forEach(function (img) { img.src = '/assets/' + lang + '/' + img.dataset.src; });
+    var folder = lang === 'es' ? '/assets/es/' : '/assets/';
+    var lineup = document.querySelector('.lineup-artwork picture');
+    lineup.querySelectorAll('source, img').forEach(function (el) {
+      el.setAttribute('srcset', el.getAttribute('srcset').replace(/\/assets\/(es\/)?/g, folder));
+      if (el.tagName === 'IMG') el.setAttribute('src', el.getAttribute('src').replace(/\/assets\/(es\/)?/g, folder));
+    });
+    document.querySelector('source[data-film]').src = '/assets/' + lang + '/film-duo-unfold-v1.mp4';
+    document.querySelector('.sentence-edit').lang = lang === 'zh' ? 'en' : lang;
+    var scene = scenes[lang], phrase = scene.phrase;
+    var term = document.getElementById('inbox-term'), line = document.getElementById('inbox-line');
+    term.textContent = phrase[1]; term.lang = scene.studyLanguage; line.textContent = phrase.join(''); line.lang = scene.studyLanguage;
+    document.getElementById('inbox-meaning').textContent = scene.meaning;
+    document.getElementById('inbox-line-meaning').textContent = scene.sentenceMeaning;
+    document.getElementById('lookup-sentence').lang = decks[lang].language;
+    var word = document.getElementById('dictionary-word');
+    word.textContent = decks[lang].words[0][0]; word.lang = decks[lang].language;
+    document.querySelector('.dictionary-demo').open = true;
+  }
+  applyText();
+  if (prerender) { document.documentElement.dataset.prerendered = lang; return; }
+
+  // Spanish has no own copy of a few pictures: fall back to English.
+  if (lang !== 'zh' && lang !== 'en') {
+    document.querySelectorAll('img[data-src]').forEach(function (img) {
+      img.addEventListener('error', function once() { img.removeEventListener('error', once); img.src = '/assets/en/' + img.dataset.src; });
+    });
+  }
+
+  var languageMenu = WordGardenLanguageMenu.init(document.getElementById('site-languages'), function (next) {
+    WordGardenLanguage.remember(next);
+    location.href = '/' + next + '/' + location.hash;
+  });
+  languageMenu.set(lang);
+
+  var saveButton = document.getElementById('dictionary-save');
+  saveButton.addEventListener('click', function () {
+    var saved = saveButton.getAttribute('aria-pressed') !== 'true';
+    saveButton.setAttribute('aria-pressed', String(saved));
+    saveButton.firstElementChild.textContent = saved ? '★' : '☆';
+    saveButton.lastElementChild.textContent = saved ? t.savedWord : t.saveWord;
+  });
+
+  // Film poster only when the film comes near.
+  var film = document.querySelector('#film video');
+  var air = document.querySelector('.air-loop video');
+  var toggle = document.querySelector('.loop-toggle');
+  var userPaused = reduce, airVisible = false;
+  function airState() {
+    var playing = !air.paused;
+    toggle.classList.toggle('is-paused', !playing);
+    toggle.querySelector('.visually-hidden').textContent = playing ? t.loopPause : t.loopPlay;
+  }
+  function airPlay() {
+    if (!air.getAttribute('src')) air.src = '/assets/' + lang + '/' + air.dataset.src;
+    var p = air.play(); if (p && p.catch) p.catch(function () { airState(); });
+  }
+  air.addEventListener('play', airState); air.addEventListener('pause', airState);
+  toggle.addEventListener('click', function () {
+    if (air.paused) { userPaused = false; airPlay(); } else { userPaused = true; air.pause(); }
+  });
+  airState();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var v = e.target;
+        if (!v.getAttribute('poster')) v.setAttribute('poster', '/assets/' + lang + '/' + v.dataset.poster);
+      });
+    }, { rootMargin: '600px 0px' }).observe(film);
+    var near = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting && !air.getAttribute('poster')) air.setAttribute('poster', '/assets/' + lang + '/' + air.dataset.poster); });
+    }, { rootMargin: '600px 0px' });
+    near.observe(air);
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        airVisible = e.isIntersecting;
+        if (airVisible && !userPaused) airPlay(); else if (!airVisible) air.pause();
+      });
+    }, { threshold: 0.35 }).observe(air);
+  } else {
+    film.setAttribute('poster', '/assets/' + lang + '/' + film.dataset.poster);
+    air.setAttribute('poster', '/assets/' + lang + '/' + air.dataset.poster);
+  }
+
+  // Keep the focused phone card fully visible, including the last snap item.
+  document.querySelectorAll('.phone-track').forEach(function (track) {
+    var cards = Array.prototype.slice.call(track.querySelectorAll('.phone-function-card'));
+    cards.forEach(function (card) {
+      card.addEventListener('focus', function () {
+        requestAnimationFrame(function () {
+          if (document.activeElement !== card || track.scrollWidth <= track.clientWidth) return;
+          var left = track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+          track.scrollTo({ left: left, behavior: 'auto' });
+        });
+      });
+    });
+    track.addEventListener('keydown', function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey || ['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(event.key) < 0) return;
+      var index = cards.indexOf(document.activeElement);
+      var next = event.key === 'Home' ? 0 : event.key === 'End' ? cards.length - 1 : Math.max(0, Math.min(cards.length - 1, index + (event.key === 'ArrowRight' ? 1 : -1)));
+      event.preventDefault();
+      cards[next].focus();
+    });
+  });
+
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('lift'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('lift'); io.observe(el); } });
+  }
+})();
+</script>
+<script src="/demo/hero.js?v=1" defer=""></script>
+
+
+</body></html>

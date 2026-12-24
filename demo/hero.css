@@ -1,0 +1,116 @@
+/* The homepage hero's study demo (demo-src/hero.ts → core.ts, the same demo as /demo).
+ * Card and garden styles are /demo's (demo.css), scoped to .hd so they never touch the rest of the homepage.
+ * Colours: the app's "garden" skin (Apps/iOS/Theme/Skin.swift). */
+.hd {
+  --bg: #F6F3EA; --card: #FFFDF8; --ink: #24332A; --muted: #5F6D62; --line: #E4DDCB; --chip: #EFEADC;
+  --primary: #3E7FB5; --mint: #DCEAF6; --leaf: #5E9A57; --leaf-soft: #E3EFD9; --sand: #EEE6D2; --sand-ink: #7A5A24;
+  --petal: #F2C14E; --petal-heart: #E08A3C;
+  --green: #3D7A38; --green-soft: #E3EFD9; --amber: #9A5B10; --amber-soft: #FBF1E3; --blue: #2F6F9F;
+  --know: #3D7A38; --know-ink: #fff; --next: #24332A; --next-ink: #FFFDF8; --store-ink: #fff;
+  --sun: rgba(242,193,78,.45); --sun-glow: rgba(242,193,78,.16); --far: rgba(94,154,87,.10); --near: rgba(94,154,87,.13);
+  color: var(--ink);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei UI", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-align: start;
+}
+.hd * { box-sizing: border-box; }
+.hd button { font: inherit; }
+.hd :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.hd a { color: var(--green); }
+
+/* The phone's screen: laid out at 400 × 869 points, then scaled into the frame's screen hole. */
+.hd-status { display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 16px 34px 0 44px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.hd-status svg { display: block; }
+.hd-status .hd-icons { display: flex; align-items: center; gap: 6px; }
+.hd-app { padding: 6px 16px 16px; }
+/* Inside the phone frame: the app's tall home garden, and the screen scrolls like the app if a panel is long. */
+.phone-screen .hd .garden { --garden-h: 270; --garden-h-full: 190; }
+.phone-screen .hd-app { height: calc(100% - 54px); overflow-y: auto; scrollbar-width: none; }
+.phone-screen .hd-app::-webkit-scrollbar { display: none; }
+.phone-screen .hd-skeleton .garden { height: 270px; }
+.hd-bar { display: flex; align-items: center; gap: 8px; min-height: 32px; margin: 2px 2px 10px; font-size: 15px; font-weight: 600; }
+.hd-bar img { width: 24px; height: 24px; border-radius: 6px; }
+
+.hd .garden { position: relative; margin-bottom: 10px; border-radius: 20px; overflow: hidden; background: var(--card); box-shadow: inset 0 0 0 .5px var(--line); }
+.hd .garden-art { display: block; width: 100%; height: calc(var(--garden-h, 104) * 1px); }
+.hd .garden.is-full .garden-art { height: calc(var(--garden-h-full, 150) * 1px); }
+.hd .g-sky-top { stop-color: var(--mint); } .hd .g-sky-bottom { stop-color: var(--card); }
+.hd .g-sun { fill: var(--sun); } .hd .g-sun-glow { fill: var(--sun-glow); }
+.hd .g-far { fill: var(--far); } .hd .g-near { fill: var(--near); }
+.hd .g-soil { fill: var(--sand); } .hd .g-seed { fill: var(--sand-ink); }
+.hd .g-stem { fill: none; stroke: var(--leaf); stroke-width: 4; stroke-linecap: round; }
+.hd .g-leaf { fill: var(--leaf); } .hd .g-flower ellipse { fill: var(--petal); } .hd .g-heart { fill: var(--petal-heart); }
+.hd .garden-count { position: absolute; top: 8px; right: 10px; margin: 0; padding: 2px 10px; border-radius: 999px; background: rgba(255,253,248,.85); font-size: 13px; font-weight: 600; color: var(--ink); }
+.hd .g-grow.grew { transform-box: fill-box; transform-origin: 50% 100%; animation: hd-grow .45s ease-out; }
+@keyframes hd-grow { from { opacity: .55; scale: .92; } to { opacity: 1; scale: 1; } }
+
+.hd .card { background: var(--card); border-radius: 20px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 30px -24px rgba(0,0,0,.28); }
+.hd .card-top { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+.hd .bar { flex: 1; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.hd .bar i { display: block; height: 100%; background: var(--leaf); border-radius: 4px; transition: width .25s; }
+.hd .term-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.hd .term { font-size: 38px; line-height: 1.1; letter-spacing: -.02em; font-weight: 650; overflow-wrap: anywhere; }
+.hd .phonetic { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.hd .speaker { display: inline-grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--chip); color: var(--ink); cursor: pointer; }
+.hd .speaker.small { width: 40px; height: 40px; }
+.hd .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.hd .actions.stack { flex-direction: column; align-items: stretch; }
+.hd .btn-answer, .hd .btn-next, .hd .btn-ghost, .hd .btn-store { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 18px; border-radius: 14px; border: 0; cursor: pointer; font-size: 17px; font-weight: 600; text-decoration: none; text-align: center; }
+.hd .btn-answer { flex: 1 1 120px; }
+.hd .btn-answer.know { background: var(--know); color: var(--know-ink); }
+.hd .btn-answer.not-yet { background: var(--amber-soft); color: var(--amber); }
+.hd .btn-next { flex: 1 1 160px; background: var(--next); color: var(--next-ink); }
+.hd .btn-ghost { flex: 1 1 160px; background: var(--chip); color: var(--ink); font-weight: 500; }
+.hd .btn-store { background: var(--primary); color: var(--store-ink); }
+.hd .back { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.hd .your-answer { display: inline-block; margin: 0; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.hd .your-answer.is-known { background: var(--green-soft); color: var(--green); }
+.hd .your-answer.is-missed { background: var(--amber-soft); color: var(--amber); }
+.hd .meaning { margin: 8px 0 0; font-size: 20px; font-weight: 600; line-height: 1.35; }
+.hd .pos { color: var(--muted); font-size: 14px; font-weight: 400; }
+.hd .example-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; }
+.hd .example { flex: 1; margin: 0; font-size: 17px; line-height: 1.55; }
+.hd .piece { display: inline; padding: 1px; margin: 0; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted var(--leaf); text-underline-offset: .25em; }
+.hd .piece.is-word { font-weight: 650; background: var(--leaf-soft); }
+.hd .translation { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.hd .hint { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+.hd .summary h2, .hd .done h2 { margin: 0; font-size: 21px; letter-spacing: -.02em; }
+.hd .score { margin: 4px 0 10px; color: var(--muted); font-size: 14px; }
+.hd .review-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.hd .review-list li { display: grid; grid-template-columns: 20px minmax(0, auto) minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--chip); font-size: 14px; }
+.hd .review-list li.is-known { grid-template-columns: 20px minmax(0, auto) minmax(0, 1fr); }
+.hd .review-list .mark { font-weight: 700; text-align: center; }
+.hd .review-list .is-known .mark { color: var(--green); }
+.hd .review-list .is-back .mark { color: var(--amber); }
+.hd .review-list strong { font-size: 15px; }
+.hd .review-list .gloss { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd .review-list .state { font-size: 12px; color: var(--muted); }
+.hd .review-list .is-back .state { color: var(--amber); font-weight: 600; }
+.hd .review-list .is-known .state { display: none; }
+.hd .done { text-align: center; }
+.hd .done img { width: 56px; height: 56px; border-radius: 13px; margin: 0 auto 10px; display: block; }
+.hd .done p { color: var(--muted); margin: 8px auto 0; font-size: 15px; }
+.hd .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Before the script runs: the same shapes, so nothing jumps. */
+.hd-skeleton .garden { height: 104px; }
+.hd-skeleton .card { height: 196px; }
+.hd.is-ready .hd-skeleton { display: none; }
+
+/* The look-up sheet (the dialog lives in <body>, shared with /demo). */
+.lookup { border: 0; background: #FFFDF8; color: #24332A; padding: 0; border-radius: 20px; width: min(92vw, 420px); box-shadow: 0 24px 60px -20px rgba(0,0,0,.35); }
+.lookup::backdrop { background: rgba(0,0,0,.25); }
+.lookup-inner { padding: 22px; }
+.lookup-label { margin: 0; color: #3D7A38; font-size: 13px; font-weight: 600; }
+.lookup h2 { margin: 4px 0 0; font-size: 30px; }
+.lookup .phonetic { margin: 4px 0 0; color: #5F6D62; font-size: 15px; }
+.lookup-meaning { white-space: pre-line; font-size: 17px; margin: 10px 0 18px; }
+.lookup .btn-ghost { width: 100%; display: inline-flex; align-items: center; justify-content: center; min-height: 50px; border: 0; border-radius: 14px; background: #EFEADC; color: #24332A; font: inherit; font-weight: 500; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { .hd .g-grow.grew { animation: none; } .hd .bar i { transition: none; } }
+/* Phones show the card without a frame: the page is already on a phone. */
+@media (max-width: 760px) {
+  .phone-screen .hd .garden { --garden-h: 104; --garden-h-full: 150; }
+  .phone-screen .hd-app { height: auto; overflow: visible; }
+  .phone-screen .hd-skeleton .garden { height: 104px; }
+}
