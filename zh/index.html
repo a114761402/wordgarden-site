@@ -549,8 +549,8 @@
 .fh-store { background: rgba(0,0,0,.5); color: #fff; border-color: rgba(255,255,255,.22); }
 .fh-store:hover { background: rgba(0,0,0,.66); }
 .fh-play-round { display: none; }
-.fh-video { position: absolute; inset: 0; z-index: 3; display: none; background: #000; }
-.fh-video video { width: 100%; height: 100%; display: block; background: #000; }
+.fh-video { position: absolute; inset: 0; z-index: 3; display: none; background: #eeeee3; }
+.fh-video video { width: 100%; height: 100%; display: block; background: #eeeee3; }
 .fh-stage.playing .fh-video { display: block; }
 .fh-stage.playing .fh-copy { visibility: hidden; }
 
@@ -566,7 +566,7 @@
 
 .fh .fh-mobile-actions { display: none; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
 /* Below 900 px the copy sits above the picture and the stage is the film's own shape. */
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .fh { padding-top: 6px; }
   .fh-stage { display: flex; flex-direction: column-reverse; aspect-ratio: auto; background: none; color: var(--ink); border-radius: 0; overflow: visible; }
   .fh-media { position: relative; inset: auto; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #1c2436; }
@@ -593,7 +593,7 @@
   .fh-media { aspect-ratio: 4 / 3; }
   .fh-copy { padding-bottom: 12px; }
 }
-@media (max-width: 899px) and (min-width: 600px) { .fh-copy { padding-bottom: 18px; } }
+@media (max-width: 1023px) and (min-width: 600px) { .fh-copy { padding-bottom: 18px; } .fh-media { width: min(100%, calc((100svh - 400px) * 16 / 9)); min-width: 520px; margin-inline: auto; } }
 
 .fam { padding: clamp(36px, 4.4vw, 60px) 0 0; }
 .fam-head { text-align: center; margin: 0 auto clamp(18px, 2.4vw, 28px); max-width: 760px; }
@@ -655,8 +655,8 @@
 .chat-words-section #chat-words.feature { padding-block: 0; border-bottom: 0; }
 
 #features { scroll-margin-top: -32px; }
-@media (min-width: 900px) { .fh-chapters ol { flex-wrap: wrap; overflow: visible; } }
-@media (max-width: 899px) {
+@media (min-width: 1024px) { .fh-chapters ol { flex-wrap: wrap; overflow: visible; } }
+@media (max-width: 1023px) {
   .fh { padding-top: 18px; }
   .fh-play-round { width: auto; height: 52px; margin: -26px 0 0; transform: translateX(-50%); padding: 0 20px 0 18px; gap: 8px; border-radius: 999px; font: inherit; font-weight: 600; }
   .fh-play-round svg { width: 18px; height: 18px; }
@@ -665,7 +665,41 @@
 @media (max-width: 599px) { .fh-stage.playing .fh-media { aspect-ratio: 16 / 9; } }
 .fam .device-family img { aspect-ratio: 2400 / 1100; }
 @media (max-width: 700px) { .fam .device-family img { aspect-ratio: 1600 / 1800; } }
-@media (min-width: 900px) { html:not([data-ui="zh"]) .fh h1 { font-size: clamp(36px, 3.5vw, 50px); } }
+@media (min-width: 1024px) { html:not([data-ui="zh"]) .fh h1 { font-size: clamp(36px, 3.5vw, 50px); } }
+
+/* 2026-12-24 polish: bright 16:9 film stage, one row of buttons and chapters. */
+.fh .nw { white-space: nowrap; }
+@media (min-width: 1024px) {
+  .fh-stage { aspect-ratio: 16 / 9; color: var(--ink); background: linear-gradient(180deg, #f4f2e7 0%, #ecece0 40%, #e2eadb 75%, #dce7d6 100%); }
+  .fh-still { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }
+  .fh-copy { width: 60%; background: none; padding: 0 0 0 clamp(36px, 5vw, 72px); }
+  .fh h1 { color: var(--ink); }
+  .fh-sub { color: #4f5a52; }
+  .fh-actions { flex-wrap: nowrap; gap: 8px; }
+  .fh-btn { padding: 0 18px; font-size: 15px; min-height: 46px; }
+  .fh-play { background: var(--green); color: #fff; }
+  .fh-play:hover { background: #255f3c; }
+  .fh-play .fh-len { color: rgba(255,255,255,.78); }
+  .fh-try { background: #fff; color: #1f5a37; border-color: rgba(31,90,55,.18); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .fh-try:hover { background: #f4f8f3; }
+  .fh-store { background: #1d1d1f; color: #fff; border-color: transparent; }
+  .fh-store:hover { background: #353537; }
+  .fh-chapters ol { flex-wrap: nowrap; overflow: visible; justify-content: space-between; gap: 6px; }
+  .fh-chapters li { flex: 1 1 auto; }
+  .fh-chapters button { width: 100%; justify-content: center; padding: 8px 10px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .fh-copy { width: 64%; padding-left: 40px; }
+  .fh h1 { font-size: clamp(34px, 4.2vw, 46px); }
+  html:not([data-ui="zh"]) .fh h1 { font-size: clamp(32px, 3.6vw, 40px); }
+  .fh-sub { font-size: 16px; }
+  .fh-btn { padding: 0 14px; font-size: 14px; min-height: 44px; }
+  .fh-chapters button { font-size: 13px; padding: 8px 6px; gap: 6px; }
+}
+@media (max-width: 1023px) {
+  .fh-media { background: #e8ece0; }
+  .fh-play-round { left: 28%; color: #fff; background: #1d1d1f; box-shadow: 0 10px 26px -12px rgba(0,0,0,.45); }
+}
 </style>
 </head>
 <body id="top">
@@ -694,15 +728,15 @@
       <div class="fh-stage" id="film">
         <div class="fh-media">
           <picture class="fh-still">
-            <source media="(max-width: 599px)" srcset="/assets/zh/film-still-4x3-v1.webp" width="960" height="720" data-lang-src="">
-            <img src="/assets/zh/film-still-1280-v1.webp" srcset="/assets/zh/film-still-1280-v1.webp 1280w, /assets/zh/film-still-1920-v1.webp 1920w" sizes="(min-width: 900px) 900px, 100vw" width="1920" height="1080" alt="" fetchpriority="high" data-lang-src="">
+            <source media="(max-width: 599px)" srcset="/assets/zh/film-still-light-4x3-v1.webp" width="960" height="720" data-lang-src="">
+            <img src="/assets/zh/film-still-light-1280-v1.webp" srcset="/assets/zh/film-still-light-1280-v1.webp 1280w, /assets/zh/film-still-light-1920-v1.webp 1920w" sizes="(min-width: 1120px) 1072px, 100vw" width="1920" height="1080" alt="" fetchpriority="high" data-lang-src="">
           </picture>
           <div class="fh-video"></div>
           <button type="button" class="fh-play-round"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 4.5v17l14-8.5Z" fill="currentColor"></path></svg><span class="visually-hidden" data-i="playFilm">播放短片</span><span class="fh-round-len" aria-hidden="true">1:31</span></button>
         </div>
         <div class="fh-copy">
           <h1 id="hero-title" data-i="h1">让背单词成为生活</h1>
-          <p class="fh-sub" data-i="fhSub">在 iPhone、iPad、Mac 和 Apple Watch 上背单词，所有功能免费。</p>
+          <p class="fh-sub" data-i="fhSub">在 iPhone、iPad、Mac 和 Apple Watch 上<span class="nw">背单词，</span><span class="nw">所有功能免费。</span></p>
           <div class="fh-actions">
             <button type="button" class="fh-btn fh-play"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1v14l12-7Z" fill="currentColor"></path></svg><span data-i="playFilm">播放短片</span><span class="fh-len" id="film-length">1:31</span></button>
             <a class="fh-btn fh-try" href="/demo/?lang=zh" data-query-page="/demo/" data-i="tryDemo">在浏览器里试试</a>
@@ -719,7 +753,7 @@
         <ol>
           <li><button type="button" data-t="0"><span class="t">0:00</span><span data-i="ch1">点头作答</span></button></li>
           <li><button type="button" data-t="10"><span class="t">0:10</span><span data-i="ch2">跑步时背</span></button></li>
-          <li><button type="button" data-t="19"><span class="t">0:19</span><span data-i="ch3">从聊天里存词</span></button></li>
+          <li><button type="button" data-t="19"><span class="t">0:19</span><span data-i="ch3">聊天里存词</span></button></li>
           <li><button type="button" data-t="34"><span class="t">0:34</span><span data-i="ch4">复习</span></button></li>
           <li><button type="button" data-t="39"><span class="t">0:39</span><span data-i="ch5">AI 改句子</span></button></li>
           <li><button type="button" data-t="46"><span class="t">0:46</span><span data-i="ch6">所有设备</span></button></li>
@@ -1095,9 +1129,9 @@
   var P = {
     zh: {
       skipLink: '跳到正文', navFilm: '短片', navFeatures: '功能', navChat: 'ChatGPT 与 Claude', navDemo: '在线试用',
-      fhSub: '在 iPhone、iPad、Mac 和 Apple Watch 上背单词，所有功能免费。',
+      fhSub: '在 iPhone、iPad、Mac 和 Apple Watch 上<span class="nw">背单词，</span><span class="nw">所有功能免费。</span>',
       playFilm: '播放短片', tryDemo: '在浏览器里试试', chaptersLabel: '短片章节', filmLabel: '单词花园介绍短片',
-      ch1: '点头作答', ch2: '跑步时背', ch3: '从聊天里存词', ch4: '复习', ch5: 'AI 改句子', ch6: '所有设备', ch7: '一键查词',
+      ch1: '点头作答', ch2: '跑步时背', ch3: '聊天里存词', ch4: '复习', ch5: 'AI 改句子', ch6: '所有设备', ch7: '一键查词',
       featuresTitle: '手边有什么，就用什么学', chatHeading: '<span class="nw">把聊到的词和句子</span><span class="nw">留给下次复习</span>', chatLead: '在 ChatGPT 或 Claude 里遇到生词，说一句“保存这个词”，词和整句就进入你的单词花园，到了该复习的时候再回来。', heroAlt: '单词花园在 iPad Pro、MacBook Pro、iPhone、展开的 iPhone Duo、两款 Apple Watch、AirPods 和 CarPlay 上。', widgetMacAlt: 'Mac 桌面上的单词花园小组件：复习、进度和查词。', qrNote: '用 iPhone 扫码，在&nbsp;App&nbsp;Store 打开',
       tabStudy: '背单词', tabLookup: '查词', tabAI: 'AI', tabWidgets: '小组件', tabWatch: '手表与 CarPlay',
       airH: '点头记得，摇头想不起', airP: '戴上 AirPods 听词，手机放在口袋里，下一个词会自己播放。',
@@ -1110,9 +1144,9 @@
     },
     en: {
       skipLink: 'Skip to content', navFilm: 'Film', navFeatures: 'Features', navChat: 'ChatGPT & Claude', navDemo: 'Try it',
-      fhSub: 'A vocabulary app for iPhone, iPad, Mac and Apple Watch. All features are free.',
+      fhSub: 'A vocabulary app for iPhone, iPad, Mac and Apple Watch. <span class="nw">All features are free.</span>',
       playFilm: 'Play the film', tryDemo: 'Try it in your browser', chaptersLabel: 'Film chapters', filmLabel: 'Word Garden introduction film',
-      ch1: 'Nod to answer', ch2: 'On a run', ch3: 'Words from ChatGPT', ch4: 'Review', ch5: 'AI fixes sentences', ch6: 'Every device', ch7: 'Look up any word',
+      ch1: 'Nod to answer', ch2: 'On a run', ch3: 'From ChatGPT', ch4: 'Review', ch5: 'AI fixes it', ch6: 'All devices', ch7: 'Look up',
       featuresTitle: 'Learn with whatever is at hand', chatHeading: 'Keep a word and the sentence it came from', widgetMacAlt: 'Word Garden widgets on the Mac desktop: review, progress and look-up.', qrNote: 'Scan with your iPhone to open the&nbsp;App&nbsp;Store',
       tabStudy: 'Study', tabLookup: 'Look up', tabAI: 'AI', tabWidgets: 'Widgets', tabWatch: 'Watch & CarPlay',
       airH: 'Nod: I know it. Shake: not yet.', airP: 'Listen with AirPods, phone in your pocket, and the next word plays by itself.',
@@ -1127,9 +1161,9 @@
     },
     nl: {
       skipLink: 'Naar de inhoud', navFilm: 'Film', navFeatures: 'Functies', navChat: 'ChatGPT & Claude', navDemo: 'Probeer het',
-      fhSub: 'Woordjes leren op iPhone, iPad, Mac en Apple Watch. Alle functies zijn gratis.',
+      fhSub: 'Woordjes leren op iPhone, iPad, Mac en Apple Watch. <span class="nw">Alle functies zijn gratis.</span>',
       playFilm: 'Bekijk de film', tryDemo: 'Probeer het in je browser', chaptersLabel: 'Hoofdstukken van de film', filmLabel: 'Introductiefilm van Word Garden',
-      ch1: 'Knikken om te antwoorden', ch2: 'Tijdens het hardlopen', ch3: 'Woorden uit ChatGPT', ch4: 'Herhalen', ch5: 'AI verbetert je zin', ch6: 'Elk apparaat', ch7: 'Elk woord opzoeken',
+      ch1: 'Knikken', ch2: 'Hardlopen', ch3: 'Uit ChatGPT', ch4: 'Herhalen', ch5: 'AI-correctie', ch6: 'Alle apparaten', ch7: 'Opzoeken',
       featuresTitle: 'Leer met wat je bij de hand hebt', chatHeading: 'Bewaar een woord én de zin waarin het staat', widgetMacAlt: 'Word Garden-widgets op het Mac-bureaublad: herhalen, voortgang en opzoeken.', qrNote: 'Scan met je iPhone om de App&nbsp;Store te openen',
       tabStudy: 'Leren', tabLookup: 'Opzoeken', tabAI: 'AI', tabWidgets: 'Widgets', tabWatch: 'Watch en CarPlay',
       airH: 'Knik: ken ik. Schud: nog niet.', airP: 'Luister met AirPods, je telefoon in je zak, en het volgende woord begint vanzelf.',
@@ -1144,9 +1178,9 @@
     },
     es: {
       skipLink: 'Ir al contenido', navFilm: 'Vídeo', navFeatures: 'Funciones', navChat: 'ChatGPT y Claude', navDemo: 'Pruébalo',
-      fhSub: 'Vocabulario en iPhone, iPad, Mac y Apple Watch. Todas las funciones son gratis.',
+      fhSub: 'Vocabulario en iPhone, iPad, Mac y Apple Watch. <span class="nw">Todas las funciones son gratis.</span>',
       playFilm: 'Ver el vídeo', tryDemo: 'Pruébalo en el navegador', chaptersLabel: 'Capítulos del vídeo', filmLabel: 'Vídeo de presentación de Word Garden',
-      ch1: 'Asiente para responder', ch2: 'Mientras corres', ch3: 'Palabras de ChatGPT', ch4: 'Repaso', ch5: 'La IA corrige tu frase', ch6: 'Todos tus dispositivos', ch7: 'Busca cualquier palabra',
+      ch1: 'Asentir', ch2: 'Corriendo', ch3: 'Desde ChatGPT', ch4: 'Repaso', ch5: 'La IA corrige', ch6: 'Dispositivos', ch7: 'Buscar',
       featuresTitle: 'Aprende con lo que tengas a mano', chatHeading: 'Guarda una palabra junto con su frase', widgetMacAlt: 'Widgets de Word Garden en el escritorio del Mac: repaso, progreso y búsqueda.', qrNote: 'Escanea con el iPhone para abrir la App&nbsp;Store',
       tabStudy: 'Estudiar', tabLookup: 'Buscar', tabAI: 'IA', tabWidgets: 'Widgets', tabWatch: 'Watch y CarPlay',
       airH: 'Asiente: lo sé. Niega: todavía no.', airP: 'Escucha con los AirPods, el móvil en el bolsillo, y la siguiente palabra suena sola.',
@@ -1228,6 +1262,7 @@
       film.controls = true; film.playsInline = true; film.preload = 'auto';
       film.setAttribute('aria-label', t.filmLabel);
       film.src = '/assets/' + lang + '/film-duo-unfold-v1.mp4';
+      var still = stage.querySelector('.fh-still img'); if (still && still.currentSrc) film.poster = still.currentSrc;
       film.addEventListener('timeupdate', markChapter);
       holder.appendChild(film);
       stage.classList.add('playing');
