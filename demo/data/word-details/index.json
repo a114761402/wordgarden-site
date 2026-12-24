@@ -1,0 +1,31 @@
+{
+ "version": 2,
+ "key": "dictionaryKey",
+ "shards": 128,
+ "languages": {
+  "en": {
+   "words": 14656,
+   "shards": 128,
+   "bytes": 20076671,
+   "notes": "zh"
+  },
+  "nl": {
+   "words": 9960,
+   "shards": 128,
+   "bytes": 10519084,
+   "notes": "zh"
+  },
+  "sv": {
+   "words": 9931,
+   "shards": 128,
+   "bytes": 10790636,
+   "notes": "zh"
+  },
+  "zh": {
+   "words": 10969,
+   "shards": 128,
+   "bytes": 9353739,
+   "notes": "en"
+  }
+ }
+}

@@ -192,6 +192,8 @@ html{scroll-padding-top:76px;}
 .th-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap;}
 .th-store{background:#1d1d1f;color:#fff;}
 .th-store:hover{background:#353537;}
+.th-try{background:#e6efe5;color:#1f5a37;}
+.th-try:hover{background:#d9e7d7;}
 .th-btn:focus-visible{outline:3px solid #0066cc;outline-offset:3px;}
 @media (max-width: 760px){
 .th-actions{order:4;justify-content:center;margin-top:16px;}
@@ -247,6 +249,8 @@ html{scroll-padding-top:76px;}
 .fh-play{background:#fff;color:#1d1d1f;}
 .fh-play:hover{background:#eef1f5;}
 .fh-len{color:#6b7280;font-weight:500;font-variant-numeric:tabular-nums;}
+.fh-try{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.fh-try:hover{background:rgba(255,255,255,.26);}
 .fh-store{background:rgba(0,0,0,.5);color:#fff;border-color:rgba(255,255,255,.22);}
 .fh-store:hover{background:rgba(0,0,0,.66);}
 .fh-play-round{display:none;}
@@ -273,6 +277,8 @@ html{scroll-padding-top:76px;}
 .fh-sub{color:var(--muted);font-size:16px;margin-top:10px;}
 .fh-actions{order:3;justify-content:center;margin-top:16px;}
 .fh-play{display:none;}
+.fh-try{background:#e6efe5;color:#1f5a37;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;}
+.fh-try:hover{background:#d9e7d7;}
 .fh-store{background:#1d1d1f;border-color:transparent;}
 .fh-store:hover{background:#353537;}
 .fh-play-round{display:flex;position:absolute;left:50%;top:50%;z-index:2;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;align-items:center;justify-content:center;border:0;cursor:pointer;color:#1d1d1f;background:rgba(255,255,255,.92);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);padding-left:4px;}
@@ -372,6 +378,8 @@ html:not([data-ui="zh"]) .fh h1{font-size:clamp(36px, 3.5vw, 50px);}}
 .fh-play{background:var(--green);color:#fff;}
 .fh-play:hover{background:#255f3c;}
 .fh-play .fh-len{color:rgba(255,255,255,.78);}
+.fh-try{background:#fff;color:#1f5a37;border-color:rgba(31,90,55,.18);-webkit-backdrop-filter:none;backdrop-filter:none;}
+.fh-try:hover{background:#f4f8f3;}
 .fh-store{background:#1d1d1f;color:#fff;border-color:transparent;}
 .fh-store:hover{background:#353537;}
 .fh-chapters ol{flex-wrap:nowrap;overflow:visible;justify-content:space-between;gap:6px;}
@@ -422,6 +430,7 @@ footer .wrap{border-top:0;}
       <a href="#film" data-i="navFilm">短片</a>
       <a href="#features" data-i="navFeatures">功能</a>
       <a href="#chat-words" data-i="navChat">ChatGPT 与 Claude</a>
+      <a href="/demo/?lang=zh" data-query-page="/demo/" data-i="navDemo">在线试用</a>
     </div>
     <div class="spacer"></div>
     <div id="site-languages" class="lang-menu"></div>
@@ -449,11 +458,13 @@ footer .wrap{border-top:0;}
           <p class="fh-sub" data-i="fhSub"><span class="nw">学英语、中文、荷兰语或瑞典语。</span>iPhone、iPad、Mac 和 Apple Watch 上全部免费。</p>
           <div class="fh-actions">
             <button type="button" class="fh-btn fh-play"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1v14l12-7Z" fill="currentColor"></path></svg><span data-i="playFilm">播放短片</span><span class="fh-len" id="film-length">1:31</span></button>
+            <a class="fh-btn fh-try" href="/demo/?lang=zh" data-query-page="/demo/" data-i="tryDemo">在浏览器里试试</a>
             <a class="fh-btn fh-store" href="https://apps.apple.com/app/id6821732641"><svg width="15" height="18" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.7 2 5.8 1 7.4c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.7 1-1.5 1.5-3 1.5-3.1-.1 0-2.9-1.1-3-4.6ZM11.5 2.9c.7-.9 1.3-2.2 1.1-3.4-1.1 0-2.4.7-3.2 1.6-.7.8-1.3 2.1-1.1 3.3 1.2.1 2.4-.6 3.2-1.5Z"></path></svg><span class="visually-hidden" data-i="storeSmall">下载于</span><span data-i="storeBig">App Store</span></a>
           </div>
         </div>
       </div>
       <div class="fh-mobile-actions">
+        <a class="fh-btn fh-try" href="/demo/?lang=zh" data-query-page="/demo/" data-i="tryDemo">在浏览器里试试</a>
         <a class="fh-btn fh-store" href="https://apps.apple.com/app/id6821732641"><span class="visually-hidden" data-i="storeSmall">下载于</span><span data-i="storeBig">App Store</span></a>
       </div>
       <div class="fh-chapters" role="group" aria-labelledby="chapters-label">
@@ -599,6 +610,7 @@ footer .wrap{border-top:0;}
         <p data-i="fp">所有功能免费，今天就开始。</p>
         <div class="th-actions">
           <a class="th-btn th-store" href="https://apps.apple.com/app/id6821732641"><svg width="17" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.7 2 5.8 1 7.4c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.7 1-1.5 1.5-3 1.5-3.1-.1 0-2.9-1.1-3-4.6ZM11.5 2.9c.7-.9 1.3-2.2 1.1-3.4-1.1 0-2.4.7-3.2 1.6-.7.8-1.3 2.1-1.1 3.3 1.2.1 2.4-.6 3.2-1.5Z"></path></svg><span class="visually-hidden" data-i="storeSmall">下载于</span><span data-i="storeBig">App Store</span></a>
+          <a class="th-btn th-try" href="/demo/?lang=zh" data-query-page="/demo/" data-i="tryDemo">在浏览器里试试</a>
         </div>
       </div>
       <figure class="closing-qr">

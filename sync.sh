@@ -25,7 +25,7 @@ runtime = ['press/index.html', 'privacy.html', 'support.html', 'open-data.html',
            'assets/ecosystem-eight-mbp-mobile-800.webp', 'assets/ecosystem-eight-mbp-mobile-1600.webp',
            'assets/ecosystem-eight-aligned-mobile-800.webp', 'assets/ecosystem-eight-aligned-mobile-1600.webp']
 pairs = [(source / name, destination / name) for name in runtime]
-# The browser demo is built by launch-2026-11-18/demo-src/build.sh (page, script, word data and recordings).
+# The browser demo is the web app itself, built by launch-2026-11-18/demo-app/build.sh (data and recordings: demo-app/data.ts).
 # /cn/: the plain Chinese page (no AI features or connector names); /connect/: ChatGPT and Claude setup; the browser demo.
 for path in sorted([*(source / 'cn').rglob('*'), *(source / 'connect').rglob('*'), *(source / 'demo').rglob('*')]):
     if path.is_file() and not path.name.startswith('.'):

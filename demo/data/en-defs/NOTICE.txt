@@ -1,0 +1,15 @@
+English–English definitions (英英释义) for English words learnt through Chinese.
+
+Most definitions were written for Word Garden in the style of learner's dictionaries (simple defining words, at most three
+senses), by AI (Claude, Anthropic, 2026-11), and checked automatically for format; they may contain mistakes.
+They are shared under CC BY 4.0. The words they do not cover use:
+
+Open English WordNet 2025 edition, https://github.com/globalwordnet/english-wordnet
+(english-wordnet-2025.xml.gz, SHA-256 9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe, and its
+index.sense for the order of senses, most common first).
+Open English WordNet is licensed under Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+It is derived from Princeton WordNet 3.1 (WordNet 3.1 Copyright 2011 by Princeton University).
+
+Changes: only the words of Word Garden's English books and lookup dictionary are kept; at most three
+definitions per word (two of the main part of speech, one of the next), parts of speech ordered as in
+the Chinese meaning; examples and relations left out. Built by scripts/build-en-defs.mts.

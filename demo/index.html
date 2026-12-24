@@ -2,64 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Try Word Garden</title>
-<meta name="description" content="Study ten real words in your browser with Word Garden's own study engine. No account needed.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F3EA">
+<title>Word Garden in your browser</title>
+<meta name="description" content="Word Garden, right in your browser: study words, look things up, open wordbooks. No account needed.">
 <link rel="canonical" href="https://wordgarden.nl/demo/">
-<meta property="og:title" content="Try Word Garden">
-<meta property="og:description" content="Study ten real words in your browser. No account needed.">
+<meta property="og:title" content="Word Garden in your browser">
+<meta property="og:description" content="Study words, look things up, open wordbooks. No account needed.">
 <meta property="og:url" content="https://wordgarden.nl/demo/">
 <meta property="og:image" content="https://wordgarden.nl/assets/en/poster-v2.jpg">
 <link rel="icon" type="image/png" href="/assets/zh/icon.png">
 <link rel="apple-touch-icon" href="/assets/zh/icon.png">
-<link rel="stylesheet" href="/language-menu.css?v=2">
-<link rel="stylesheet" href="/demo/demo.css?v=6">
-<link rel="preload" href="/demo/demo.js?v=9" as="script">
-<script>/* Start fetching the chosen pair's words with the page (same choice as demo.js: ?pair, the pair picked for this page language, its default). */
-(function(){var D=['en-zh','nl-en','nl-zh','nl-es','zh-en','zh-nl','sv-en','sv-zh'],F={en:'nl-en',nl:'zh-nl',es:'nl-es',zh:'en-zh'},p=new URLSearchParams(location.search),s=null,q=null;
-try{s=localStorage.getItem('wg.site.lang')}catch(e){}
-var m=function(v){v=typeof v==='string'?v.trim().toLowerCase().split(/[-_]/)[0]:'';return F[v]?v:null},ui=m(p.get('lang'))||m(s)||m(navigator.language)||'en';
-try{q=localStorage.getItem('wg.demo.pair.'+ui)}catch(e){}
-var pair=[p.get('pair'),q].filter(function(v){return D.indexOf(v)>=0})[0]||F[ui];
-var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='/demo/data/'+pair+'.json?v=1';document.head.appendChild(l)})()</script>
+<style>html,body{margin:0;background:#F6F3EA}</style>
+  <script type="module" crossorigin src="/demo/app/index-eCV1Yriz.js"></script>
+  <link rel="stylesheet" crossorigin href="/demo/app/style-CDBVOiDz.css">
 </head>
-<body>
-<nav class="demo-nav">
-  <div class="wrap">
-    <a class="brand" href="/" data-home><img src="/assets/icon-96-v1.webp" alt="" width="28" height="28"><span>Word Garden<span class="brand-daily"> Daily</span></span></a>
-    <div class="spacer"></div>
-    <div id="site-languages" class="lang-menu"></div>
-    <a class="nav-store" href="https://apps.apple.com/app/id6821732641">App Store</a>
-  </div>
-</nav>
-<main class="wrap demo">
-  <header class="demo-head">
-    <h1 data-s="title">Try Word Garden</h1>
-    <p data-s="lead">Ten real words on the same study engine as the app.</p>
-    <label class="pair"><span data-s="learning">Learning</span>
-      <select id="pair"></select>
-    </label>
-  </header>
-  <div id="garden" class="garden" data-demo="garden"></div>
-  <div id="stage" class="stage" data-demo="stage"></div>
-  <p id="status" class="visually-hidden" role="status" aria-live="polite" data-demo="status"></p>
-  <footer class="demo-foot">
-    <p><span data-s="saved">Your progress stays in this browser.</span> <button type="button" id="restart" class="link-button" data-s="restart">Start over</button></p>
-    <p><a href="/" data-home data-s="home">Back to wordgarden.nl</a></p>
-    <details><summary data-s="credits">Credits</summary><p data-s="creditsText"></p></details>
-  </footer>
-</main>
-<dialog id="lookup" class="lookup" aria-labelledby="lookup-term">
-  <div class="lookup-inner">
-    <p class="lookup-label" data-s="lookup">Look-up</p>
-    <h2 id="lookup-term"></h2>
-    <p id="lookup-phonetic" class="phonetic"></p>
-    <p id="lookup-meaning" class="lookup-meaning"></p>
-    <button type="button" id="lookup-close" class="btn-ghost" data-s="close">Close</button>
-  </div>
-</dialog>
-<script src="/language.js"></script>
-<script src="/language-menu.js?v=2"></script>
-<script src="/demo/demo.js?v=9"></script>
+<body data-skin="garden" data-scheme="light">
+<div id="root"></div>
 </body>
 </html>

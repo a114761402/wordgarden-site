@@ -1,0 +1,10 @@
+Example sentences and translations in this folder come from Tatoeba (https://tatoeba.org),
+exported on 2026-11-07, and are used under the Creative Commons Attribution 2.0 France licence
+(CC BY 2.0 FR, https://creativecommons.org/licenses/by/2.0/fr/). Some sentences are CC0.
+Each entry keeps its Tatoeba sentence number (https://tatoeba.org/sentences/show/<number>),
+where the original author is listed. Chinese sentences were converted to simplified characters.
+Selection: scripts/examples/build_examples.py.
+
+Swedish words that Tatoeba does not cover use example sentences (with English translations) from
+English Wiktionary via kaikki.org, under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/);
+these entries have id 0. Selection: scripts/examples/add_wiktionary_sv.py.

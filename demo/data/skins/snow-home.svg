@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD9F2"/><stop offset=".55" stop-color="#E3EEF8"/><stop offset="1" stop-color="#EEF3F8"/></linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C7E6"/><stop offset="1" stop-color="#D5E4F2"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB3D8"/><stop offset="1" stop-color="#CFE0F0"/></linearGradient>
+    <linearGradient id="slopeL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F7FB"/></linearGradient>
+    <linearGradient id="slopeR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF1F8"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3F8" stop-opacity="0"/><stop offset="1" stop-color="#EEF3F8"/></linearGradient>
+    <g id="pine">
+      <rect x="-1.4" y="-4" width="2.8" height="6" fill="#5B4A3A"/>
+      <path d="M0-34 9-20H5l7 10H7l8 10H-15l8-10h-5l7-10h-4z" fill="#2F6F73"/>
+      <path d="M0-34 5-26c-2 1-3-1-5 1-2-2-3 0-5-1zM-6-20c2 1.6 4-1 6 1 2-2 4 .6 6-1l3 4c-3 1.5-5-1.500-9 1-4-2.500-6 .5-9-1zM-9-10c3 1.800 6-1.200 9 1 3-2.200 6 .8 9-1l2.500 3.200c-4 1.800-7-1.200-11.500 1-4.500-2.200-7.500 .8-11.500-1z" fill="#FFFFFF" opacity=".92"/>
+    </g>
+  </defs>
+  <rect width="460" height="460" fill="url(#sky)"/>
+  <circle cx="92" cy="92" r="26" fill="#FFF6DA" opacity=".9"/>
+  <circle cx="92" cy="92" r="40" fill="#FFF6DA" opacity=".35"/>
+  <!-- far range -->
+  <path d="M0 196 34 150l22 20 46-64 34 44 28-26 46 58 44-78 20 22 36-52 44 62 30-34 36 44v120H0z" fill="url(#far)"/>
+  <path d="M102 106 86 128l9-4 7 9 8-10 9 7zM254 150l-13 22 8-4 6 8 7-9 8 6zM310 120l-14 20 8-3 6 8 7-9 8 5z" fill="#FFFFFF" opacity=".95"/>
+  <!-- nearer peaks, left and right -->
+  <path d="M-10 262V206l54-58 30 34 22-20 86 100z" fill="url(#mid)"/>
+  <path d="M250 262 322 176l22 22 50-64 76 86v42z" fill="url(#mid)"/>
+  <path d="M44 148 24 170l12-5 9 11 9-12 14 8zM394 134l-20 26 12-6 9 12 9-13 14 9z" fill="#FFFFFF"/>
+  <!-- lift line in the distance -->
+  <path d="M250 232 356 150" stroke="#5E7FA3" stroke-width=".9" opacity=".55"/>
+  <g stroke="#5E7FA3" stroke-width="1" fill="none" opacity=".6"><path d="M281 208v8m-3.500 0h7v5h-7zM318 180v8m-3.500 0h7v5h-7z"/></g>
+  <!-- the two runs -->
+  <path d="M460 222C388 228 306 262 200 350V460h260z" fill="url(#slopeR)"/>
+  <path d="M0 232C70 236 148 262 236 326c60 44 140 70 224 84v50H0z" fill="url(#slopeL)"/>
+  <path d="M0 232C70 236 148 262 236 326c60 44 140 70 224 84" fill="none" stroke="#D6E4F1" stroke-width="1.500"/>
+  <!-- pines at the edges -->
+  <use href="#pine" transform="translate(20 300) scale(1.150)"/><use href="#pine" transform="translate(44 318) scale(.9)"/>
+  <use href="#pine" transform="translate(440 292) scale(1.200)"/><use href="#pine" transform="translate(414 312) scale(.85)"/><use href="#pine" transform="translate(452 326) scale(.8)"/>
+  <!-- a skier, on the left run -->
+  <path d="M96 266C84 250 60 260 50 244 42 232 26 238 12 230M92 270C80 254 56 264 46 248 38 236 22 242 8 234" fill="none" stroke="#C8DAEC" stroke-width="1.800" stroke-linecap="round"/>
+  <g transform="translate(104 272) rotate(24) scale(1.300)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g fill="#FFFFFF" stroke="none" opacity=".95"><circle cx="-20" cy="-2" r="3.600"/><circle cx="-26" cy="-4" r="2.600"/></g>
+    <path d="M12-15-13-5M14-13-10-2" stroke="#1F3550" stroke-width="1.100"/>
+    <path d="M-16 0H14q3 0 4.500-2.500M-13 2.600H16q3 0 4.500-2.500" stroke="#1F3550" stroke-width="2"/>
+    <path d="M0 0 6-8-3-13" stroke="#1F3550" stroke-width="4.400"/>
+    <path d="M-3-13 7-22" stroke="#0F8B8D" stroke-width="7"/>
+    <path d="M7-21 13-14" stroke="#0F8B8D" stroke-width="3.600"/>
+    <circle cx="13.300" cy="-13.700" r="1.900" fill="#1F3550" stroke="none"/>
+    <circle cx="10.500" cy="-27" r="4.300" fill="#1F3550" stroke="none"/>
+    <path d="M12.500-27.500 14.800-26.800" stroke="#F4C542" stroke-width="1.800"/>
+  </g>
+  <!-- a snowboarder, carving down the right run -->
+  <path d="M366 264c12-14 34-6 46-22 8-10 22-6 36-14" fill="none" stroke="#C8DAEC" stroke-width="4.500" stroke-linecap="round"/>
+  <g transform="translate(356 270) rotate(-24) scale(-1.300 1.300)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g fill="#FFFFFF" stroke="none" opacity=".95"><circle cx="-19" cy="-2" r="4"/><circle cx="-25" cy="-5" r="3"/><circle cx="-30" cy="-2" r="2"/></g>
+    <path d="M-15-1.500Q-13 1-9 1H10q3 0 5-2.500" stroke="#F08A24" stroke-width="3.400"/>
+    <path d="M-7 0-9-8-2-14M7 0l2-8-11-6" stroke="#1F3550" stroke-width="4.400"/>
+    <path d="M-2-14 2-26" stroke="#D83A2E" stroke-width="7"/>
+    <path d="M2-25-9-20M2-25l11 3" stroke="#D83A2E" stroke-width="3.600"/>
+    <circle cx="-9.500" cy="-19.700" r="1.900" fill="#1F3550" stroke="none"/><circle cx="13.500" cy="-21.800" r="1.900" fill="#1F3550" stroke="none"/>
+    <circle cx="4" cy="-31.500" r="4.300" fill="#1F3550" stroke="none"/>
+    <path d="M5.500-32.500 8-32" stroke="#F4C542" stroke-width="1.800"/>
+  </g>
+  <rect y="330" width="460" height="130" fill="url(#fade)"/>
+</svg>

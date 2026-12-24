@@ -1,0 +1,3 @@
+en.json — the 15,000 most frequent English words, from wordfreq by Robyn Speer
+(https://github.com/rspeer/wordfreq), data licensed CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). Used to tell common words from hard ones.

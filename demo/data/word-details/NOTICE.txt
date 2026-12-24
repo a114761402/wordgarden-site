@@ -1,0 +1,12 @@
+Detailed entries (详细解释) for English, Dutch, Swedish and Chinese words.
+
+Written for Word Garden in 2026-11 by AI (ChatGPT, OpenAI, in chat sessions run by the developer) in the style of
+learner's dictionaries: senses with Chinese and English meanings, example sentences and collocations with
+translations, easily confused words, word origins and usage tips (in Chinese for English, Dutch and Swedish words; in
+English for Chinese words). They were checked automatically for format only and may contain mistakes.
+
+Built by scripts/build-word-details.mts from data/word-details/**/entries.jsonl (not in git); one folder per language,
+one file per dictionary shard (same hash as public/dictionaries), keyed by the normalised word; see index.json.
+
+2026-11-19: the Dutch entries (nl/) also carry Spanish: the sense meanings ("es"), and a fourth item in example and
+collocation rows, translated by AI (Claude, Anthropic) for learners with a Spanish interface. Same license as above.
