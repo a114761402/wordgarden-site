@@ -703,6 +703,7 @@ p.delete('lang');var q=p.toString();location.replace('/'+l+'/'+(q?'?'+q:'')+loca
   .fh-media { background: #e8ece0; }
   .fh-play-round { left: 28%; color: #fff; background: #1d1d1f; box-shadow: 0 10px 26px -12px rgba(0,0,0,.45); }
 }
+.lineup-artwork:not(.ready) .lineup-carplay-bezel { visibility: hidden; }
 </style>
 </head>
 <body id="top">
@@ -1353,6 +1354,14 @@ p.delete('lang');var q=p.toString();location.replace('/'+l+'/'+(q?'?'+q:'')+loca
     new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) airPoster(); }); }, { rootMargin: '600px 0px' }).observe(air);
     new IntersectionObserver(function (entries) { entries.forEach(function (e) { airVisible = e.isIntersecting; airUpdate(); }); }, { threshold: 0.35 }).observe(air);
   } else { airPoster(); }
+})();
+
+// The CarPlay outline belongs to the lineup picture: show it only once the picture is there.
+(function () {
+  var art = document.querySelector('.lineup-artwork'); if (!art) return;
+  var img = art.querySelector('img'); if (!img) return;
+  function ready() { if (img.naturalWidth > 0) art.classList.add('ready'); }
+  if (img.complete) ready(); img.addEventListener('load', ready);
 })();
 </script>
 
