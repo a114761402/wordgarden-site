@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   /* The app's "garden" skin (Apps/iOS/Theme/Skin.swift); dark mode uses its "night" skin. */
   --bg: #F6F3EA; --card: #FFFDF8; --ink: #24332A; --muted: #5F6D62; --line: #E4DDCB; --chip: #EFEADC; --chip-hover: #E7E0CE;
   --primary: #3E7FB5; --mint: #DCEAF6; --leaf: #5E9A57; --leaf-soft: #E3EFD9; --sand: #EEE6D2; --sand-ink: #7A5A24;
@@ -8,17 +8,6 @@
   --know: #3D7A38; --know-ink: #fff; --next: #24332A; --next-ink: #FFFDF8; --nav: rgba(246,243,234,.92); --store-ink: #fff;
   --sun: rgba(242,193,78,.45); --sun-glow: rgba(242,193,78,.16); --far: rgba(94,154,87,.10); --near: rgba(94,154,87,.13);
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei UI", "Helvetica Neue", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141B17; --card: #1D2621; --ink: #ECE8DD; --muted: #A9B3A9; --line: #2F3A33; --chip: #26302A; --chip-hover: #2F3A33;
-    --primary: #8EC1EA; --mint: #20364A; --leaf: #8CC583; --leaf-soft: #26372B; --sand: #3A3324; --sand-ink: #E7D2A6;
-    --petal: #F0C867; --petal-heart: #E9A05A; --missed: #E5A26A;
-    --green: #8CC583; --green-soft: #26372B; --amber: #E5A26A; --amber-soft: #3A2E22; --blue: #8EC1EA;
-    --know: #8CC583; --know-ink: #141B17; --next: #ECE8DD; --next-ink: #141B17; --nav: rgba(20,27,23,.92); --store-ink: #141B17;
-    --lang-menu-chip: #26302A; --lang-menu-chip-hover: #2F3A33; --lang-menu-ink: #ECE8DD; --lang-menu-muted: #A9B3A9; --lang-menu-bg: #1D2621; --lang-menu-line: #2F3A33; --lang-menu-focus: #8EC1EA;
-    --sun: rgba(236,232,221,.22); --sun-glow: rgba(236,232,221,.05); --far: rgba(140,197,131,.12); --near: rgba(140,197,131,.16);
-  }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
@@ -135,3 +124,12 @@ button { font: inherit; }
 @keyframes grow { from { opacity: .55; scale: .92; } to { opacity: 1; scale: 1; } }
 @media (max-width: 480px) { .garden-art { height: 104px; } .garden.is-full .garden-art { height: 150px; } .garden-count { top: 8px; right: 10px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .g-grow.grew { animation: none; } }
+
+/* Answers and new words scroll into view below the 65 px header (demo.js follow()). */
+.card { scroll-margin-top: 75px; }
+/* Short screens (phones in landscape): bring the first word closer to the first screen. */
+@media (max-height: 480px) {
+  .garden-art { height: 56px; }
+  .demo-head { padding: 12px 0 8px; }
+  .term-row, .actions { margin-top: 12px; }
+}

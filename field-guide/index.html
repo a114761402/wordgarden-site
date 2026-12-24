@@ -608,6 +608,7 @@
 .ft-media.air-loop video { width: 100%; height: auto; max-height: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; background: #e9eee6; }
 .ft-media.ft-card img { border-radius: 14px; box-shadow: 0 18px 40px -24px rgba(0,0,0,.35); max-height: 320px; }
 .ft-media.ft-phone img { height: 100%; }
+.ft-media picture { display: contents; }
 .ft-widgets { position: relative; }
 .ft-widgets .w-mac { border-radius: 14px; max-height: 300px; box-shadow: 0 18px 40px -24px rgba(0,0,0,.4); }
 .ft-widgets .w-phone { position: absolute; right: 0; bottom: 0; width: 46%; height: auto; max-height: none; border-radius: 16px; box-shadow: 0 16px 36px -18px rgba(0,0,0,.45); }
@@ -615,22 +616,29 @@
 .ft-pair .p-watch { height: 260px; width: auto; }
 .ft-pair .p-car { width: 62%; height: auto; border-radius: 16px; }
 .loop-toggle { position: absolute; right: 12px; bottom: 12px; }
-@media (max-width: 760px) {
-  .ft h2 { margin-bottom: 14px; }
-  .ft-tabs { justify-content: flex-start; width: auto; margin-inline: -20px; padding: 4px 20px; border-radius: 0; background: none; }
+@media (max-width: 700px) {
+  /* 7: run to the screen edges (the card is 20 px in) */
+  .ft-tabs { justify-content: flex-start; width: auto; max-width: none; margin-inline: -20px; padding: 4px 20px; border-radius: 0; background: none; }
   .ft-tabs [role=tab] { background: var(--card); padding: 0 16px; }
   .ft-tabs [role=tab][aria-selected="true"] { background: #1d1d1f; color: #fff; box-shadow: none; }
+}
+@media (max-width: 760px) {
+  .ft h2 { margin-bottom: 14px; }
   .ft-panel { grid-template-columns: minmax(0, 1fr); gap: 18px; min-height: 0; padding: 20px; border-radius: 22px; }
   .ft-copy p { font-size: 16px; }
   .ft-media { height: 240px; }
   .ft-media.air-loop { height: auto; }
   .ft-media.ft-card img { max-height: 240px; }
+  /* Study: the top of the framed iPhone, large enough to read, cut by the bottom of the box. AI: just the chat. */
+  .ft-media.ft-phone { align-items: flex-start; overflow: hidden; }
+  .ft-media.ft-phone img { width: 260px; height: auto; max-height: none; }
+  .ft-media.ft-ai img { border-radius: 14px; box-shadow: 0 18px 40px -24px rgba(0,0,0,.35); }
   .ft-widgets .w-mac { max-height: 200px; }
   .ft-pair .p-watch { height: 180px; }
 }
 
 .chat-words-section { padding-top: clamp(40px, 4.8vw, 64px) !important; padding-bottom: 0 !important; }
-@media (max-width: 760px) { #chat-result { display: none; } }
+@media (max-width: 700px) { #chat-result { display: none; } }
 
 .langs-line { padding: clamp(36px, 5vw, 56px) 0 0; }
 .langs-line p { margin: 0; text-align: center; color: var(--ink); font-size: 16px; line-height: 2; }
@@ -689,13 +697,41 @@
   .fh-play-round { left: 28%; color: #fff; background: #1d1d1f; box-shadow: 0 10px 26px -12px rgba(0,0,0,.45); }
 }
 .lineup-artwork:not(.ready) .lineup-carplay-bezel { visibility: hidden; }
+
+/* 2026-12-24 device audit */
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 1023px) {
+  .fh h1 { font-size: 28px; white-space: nowrap; }
+  .fh-sub { margin-top: 8px; max-width: none; white-space: normal; text-wrap: balance; font-size: 14px; }
+  .fh-actions { margin-top: 8px; }
+  .fh-copy { padding-bottom: 8px; }
+}
+@media (max-width: 700px) {
+  .fh-chapters ol { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+}
+@media (min-width: 701px) and (max-width: 1023px) {
+  /* All seven chapters visible: one row where they fit (smaller type), otherwise a second centred row. */
+  .fh-chapters ol { flex-wrap: wrap; justify-content: center; overflow: visible; gap: 4px; }
+  .fh-chapters button { font-size: 13px; padding: 8px 8px; gap: 5px; }
+}
+.ft-media.air-loop { height: auto; }
+.loop-toggle { top: 8px; right: 8px; bottom: auto; }
+.ft-tabs [role=tab]:focus-visible { outline-offset: -3px; }
+@media (max-width: 899px), (hover: none) {
+  .closing-grid { text-align: center; }
+  .closing-icon { margin-inline: auto; }
+  .closing .th-actions { justify-content: center; }
+}
+.closing-qr img { margin-inline: auto; }
+footer .wrap { border-top: 0; }
+#chat-words .chat-links a, .footer-links a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+.footer-links a[data-i="support"] { padding-inline: 8px; margin-inline: -8px; }
 </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main" data-i="skipLink">跳到正文</a>
 <nav class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="/assets/zh/icon.png" alt=""><span>Word Garden Daily</span></a>
+    <a class="brand" href="#top"><img src="/assets/icon-96-v1.webp" alt="" width="28" height="28"><span>Word Garden Daily</span></a>
     <div class="nav-links">
       <a href="#film" data-i="navFilm">短片</a>
       <a href="#features" data-i="navFeatures">功能</a>
@@ -725,7 +761,7 @@
         </div>
         <div class="fh-copy">
           <h1 id="hero-title" data-i="h1">让背单词成为生活</h1>
-          <p class="fh-sub" data-i="fhSub">在 iPhone、iPad、Mac 和 Apple Watch 上<span class="nw">背单词，</span><span class="nw">所有功能免费。</span></p>
+          <p class="fh-sub" data-i="fhSub"><span class="nw">学英语、中文、荷兰语或瑞典语。</span>iPhone、iPad、Mac 和 Apple Watch 上全部免费。</p>
           <div class="fh-actions">
             <button type="button" class="fh-btn fh-play"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1v14l12-7Z" fill="currentColor"/></svg><span data-i="playFilm">播放短片</span><span class="fh-len" id="film-length">1:31</span></button>
             <a class="fh-btn fh-try" href="/demo/" data-query-page="/demo/" data-i="tryDemo">在浏览器里试试</a>
@@ -798,7 +834,7 @@
             <h3 data-i="studyH">该复习的词，会按时回来</h3>
             <p data-i="studyP">词卡上有发音、释义和例句。记得就点“记得”，想不起的过一会儿再见。</p>
           </div>
-          <figure class="ft-media ft-phone"><img data-src="iphone-study-v1.webp" src="/assets/zh/iphone-study-v1.webp" data-alt-i="phoneStudyAlt" alt="iPhone 词卡显示释义和例句" width="676" height="1400" loading="lazy" decoding="async"></figure>
+          <figure class="ft-media ft-phone"><picture><source media="(max-width: 760px)" srcset="/assets/zh/study-phone-v1.webp" width="676" height="640" data-lang-src><img data-src="iphone-study-v1.webp" src="/assets/zh/iphone-study-v1.webp" data-alt-i="phoneStudyAlt" alt="iPhone 词卡显示释义和例句" width="676" height="1400" loading="lazy" decoding="async"></picture></figure>
         </div>
         <div class="ft-panel" role="tabpanel" id="panel-lookup" aria-labelledby="tab-lookup" tabindex="0" hidden>
           <div class="ft-copy">
@@ -812,7 +848,7 @@
             <h3 data-i="aiH">不会的，直接问 AI</h3>
             <p data-i="aiP">改句子、问用法。优先在支持的设备上用 Apple Intelligence；需要时经你允许再用 Claude。</p>
           </div>
-          <figure class="ft-media"><img data-src="mac-ai-chat-v1.webp" src="/assets/zh/mac-ai-chat-v1.webp" data-alt-i="macAIAlt" alt="Mac 上的 AI 对话、会话列表及导航侧栏。" width="1958" height="1200" loading="lazy" decoding="async"></figure>
+          <figure class="ft-media ft-ai"><picture><source media="(max-width: 760px)" srcset="/assets/zh/ai-chat-phone-v1.webp" width="760" height="600" data-lang-src><img data-src="mac-ai-chat-v1.webp" src="/assets/zh/mac-ai-chat-v1.webp" data-alt-i="macAIAlt" alt="Mac 上的 AI 对话、会话列表及导航侧栏。" width="1958" height="1200" loading="lazy" decoding="async"></picture></figure>
         </div>
         <div class="ft-panel" role="tabpanel" id="panel-widgets" aria-labelledby="tab-widgets" tabindex="0" hidden>
           <div class="ft-copy">
@@ -853,7 +889,7 @@
         <li data-i="chatStep3">到时间，它会回来让你复习</li>
       </ol>
       <div id="chat-result" class="inbox-example">
-        <h3><img src="/assets/zh/icon.png" alt="" width="23" height="23" loading="lazy"><span data-i="chatInbox">单词花园 · 刚保存</span></h3>
+        <h3><img src="/assets/icon-96-v1.webp" alt="" width="23" height="23" loading="lazy"><span data-i="chatInbox">单词花园 · 刚保存</span></h3>
         <div id="chat-books">
           <dl>
             <dt data-i="chatWordBook">生词本</dt>
@@ -875,7 +911,7 @@
   <section class="closing" id="get" aria-labelledby="closing-title">
     <div class="wrap"><div class="closing-grid">
       <div class="closing-copy">
-        <img class="closing-icon" src="/assets/zh/icon.png" alt="" width="72" height="72" loading="lazy">
+        <img class="closing-icon" src="/assets/icon-216-v1.webp" alt="" width="72" height="72" loading="lazy">
         <h2 id="closing-title" data-i="ft">每天一点点，<br>花园就长大了</h2>
         <p data-i="fp">所有功能免费，今天就开始。</p>
         <div class="th-actions">
@@ -909,285 +945,8 @@
 <script src="/language-menu.js?v=1"></script>
 <script>
 (function () {
-  var T = {
-    en: {
-      h1: 'Learn words<br> anywhere, any time',
-      lead: "Listen on a walk. Look up a word at your desk.",
-      storeSmall: 'Download on the', storeBig: 'App Store', watch: 'Introduction film', privacy: 'Privacy Policy', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
-      f1e: 'AirPods', f1t: 'Nod: got it.<br>Shake: not yet.', f1p: "Listen with your phone in your pocket. The next word plays automatically.",
-      f1a: 'Or answer from the Lock Screen or your AirPods stem', f1b: 'Sensitivity: low, medium, high or custom', f1n: "Gestures require AirPods with head tracking.",
-      f2e: 'AI', f2t: 'Stuck?<br>Just ask AI', f2p: "Ask how to say something, fix a sentence, or save a new word.",
-      f2a: 'On iPhone, iPad and Mac, with your history in sync', f2b: 'Words, sentence fixes and translations, sorted for you', f2n: "Cloud AI sends your input to Anthropic and requires internet access.",
-      f3e: 'Mac', f3t: 'Look up any word<br>from any app', f3p: "Press ⇧ ⌥ Space for an offline definition. Words you open are saved for review.",
-      key: 'Space', f3a: 'No window switching; Return opens the full entry', f3b: 'Offline dictionary, instant results',
-      f4e: 'Widgets', f4t: 'Learn without<br>opening the app', f4p: "Tap ✓ or ✗ on your iPhone Home Screen or Mac desktop to review a word.",
-      f4a: 'Small, medium and large', f4b: 'Your streak and today’s progress at a glance',
-      f5e: 'Safari', f5t: 'Select a word,<br>right in Safari', f5p: "Select a word for its offline definition and pronunciation. Tap ☆ to save it.",
-      f5a: 'No leaving the page, no internet needed', f5b: 'Phrases the dictionary lacks get each word’s meaning',
-      f6e: 'Floating window', f6t: 'Switch apps,<br>keep your word in view', f6p: "On iPhone or iPad, the current word and playback controls float over your other apps.",
-      f6a: 'Floats out by itself when you leave the app', f6b: 'On iPhone and iPad',
-      wt: 'Apple Watch', wp: "Review offline on your watch, or listen with AirPods.",
-      ct: 'CarPlay', cp: "Listen as you drive. Use the steering wheel controls to skip or repeat a word.",
-      se: 'Screens', st: 'Simple from day one', sp: 'Open it and start: ten words a group, then watch your garden grow.',
-      s1: 'Today’s garden', s2: 'Word cards', s3: 'Listen & learn', s4: 'Ask AI',
-      le: 'Languages', lt: 'Learn in many languages', ll: 'Learn', lu: 'App language', lp: "400,000+ offline dictionary entries across all languages.",
-      ft: 'A little every day,<br>and your garden grows', fp: 'All features are free. Start today.',
-      foot1: 'Use only when it is safe to do so.',
-      foot2: 'Apple, iPhone, iPad, Mac, Apple Watch, AirPods, Beats and CarPlay are trademarks of Apple Inc.'
-    },
-    // Dutch interface, learning Chinese (zh-nl)
-    nl: {
-      h1: 'Leer woorden<br> waar en wanneer je wilt',
-      lead: "Luister onderweg. Zoek aan je bureau een woord op.",
-      storeSmall: 'Download in de', storeBig: 'App Store', watch: 'Introductiefilm', privacy: 'Privacyverklaring', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
-      f1e: 'AirPods', f1t: 'Knikken: ken ik.<br>Schudden: nog niet.', f1p: "Luister met je telefoon op zak. Het volgende woord speelt vanzelf af.",
-      f1a: 'Of antwoord via het toegangsscherm of het steeltje van je AirPods', f1b: 'Gevoeligheid: laag, gemiddeld, hoog of aangepast', f1n: "Voor hoofdgebaren heb je AirPods met hoofdtracking nodig.",
-      f2e: 'AI', f2t: 'Vast?<br>Vraag het AI', f2p: "Vraag hoe je iets zegt, verbeter een zin of bewaar een nieuw woord.",
-      f2a: 'Op iPhone, iPad en Mac, met je geschiedenis gesynchroniseerd', f2b: 'Woorden, zinsverbeteringen en vertalingen, netjes gesorteerd', f2n: "Cloud-AI stuurt je invoer naar Anthropic en vereist internet.",
-      f3e: 'Mac', f3t: 'Zoek elk woord op<br>vanuit elke app', f3p: "Druk op ⇧ ⌥ Spatie voor een offline definitie. Geopende woorden worden bewaard om te oefenen.",
-      key: 'Spatie', f3a: 'Geen ander venster nodig; Return toont de volledige uitleg', f3b: 'Offline woordenboek, direct resultaat',
-      f4e: 'Widgets', f4t: 'Leren zonder<br>de app te openen', f4p: "Tik op ✓ of ✗ op je iPhone-beginscherm of Mac-bureaublad om een woord te herhalen.",
-      f4a: 'Klein, middelgroot en groot', f4b: 'Je reeks en de voortgang van vandaag in één oogopslag',
-      f5e: 'Safari', f5t: 'Selecteer een woord,<br>gewoon in Safari', f5p: "Selecteer een woord voor de offline betekenis en uitspraak. Tik op ☆ om het te bewaren.",
-      f5a: 'Je blijft op de pagina, ook zonder internet', f5b: 'Staat een uitdrukking niet in het woordenboek, dan krijg je de betekenis per woord',
-      f6e: 'Zwevend venster', f6t: 'Wissel van app,<br>je woord blijft in beeld', f6p: "Op iPhone en iPad zweven het woord en de afspeelknoppen boven je andere apps.",
-      f6a: 'Komt vanzelf tevoorschijn als je de app verlaat', f6b: 'Op iPhone en iPad',
-      wt: 'Apple Watch', wp: "Oefen offline op je horloge of luister met AirPods.",
-      ct: 'CarPlay', cp: "Luister onderweg. Ga met de stuurknoppen naar het volgende woord of herhaal het huidige.",
-      se: 'Schermen', st: 'Eenvoudig vanaf dag één', sp: 'Open de app en begin: tien woorden per groep, en zie je tuin groeien.',
-      s1: 'De tuin van vandaag', s2: 'Woordkaarten', s3: 'Luisteren en leren', s4: 'Vraag het AI',
-      le: 'Talen', lt: 'Leer in meerdere talen', ll: 'Leren', lu: 'Apptaal', lp: "Samen ruim 400.000 woordenboekartikelen, ook offline.",
-      ft: 'Elke dag een beetje,<br>en je tuin groeit', fp: 'Alle functies zijn gratis. Begin vandaag.',
-      foot1: 'Gebruik de app alleen als het veilig is.',
-      foot2: 'Apple, iPhone, iPad, Mac, Apple Watch, AirPods, Beats en CarPlay zijn handelsmerken van Apple Inc.'
-    },
-    // Spanish interface, learning Dutch (nl-es)
-    es: {
-      h1: 'Aprende palabras<br> donde y cuando quieras',
-      lead: "Escucha mientras paseas. Consulta palabras en tu escritorio.",
-      storeSmall: 'Descárgalo en el', storeBig: 'App Store', watch: 'Vídeo de presentación', privacy: 'Política de privacidad', meta: 'iPhone · iPad · Mac · Apple Watch · CarPlay',
-      f1e: 'AirPods', f1t: 'Asientes: lo sé.<br>Niegas: aún no.', f1p: "Escucha con el móvil en el bolsillo. La siguiente palabra suena automáticamente.",
-      f1a: 'O responde desde la pantalla bloqueada o el tallo de tus AirPods', f1b: 'Sensibilidad: baja, media, alta o personalizada', f1n: "Los gestos requieren AirPods con seguimiento de la cabeza.",
-      f2e: 'IA', f2t: '¿Te atascas?<br>Pregunta a la IA', f2p: "Pregunta cómo se dice algo, corrige una frase o guarda una palabra.",
-      f2a: 'En iPhone, iPad y Mac, con tu historial sincronizado', f2b: 'Palabras, correcciones y traducciones, ordenadas para ti', f2n: "La IA en la nube envía lo que escribes a Anthropic y necesita internet.",
-      f3e: 'Mac', f3t: 'Busca cualquier palabra<br>desde cualquier app', f3p: "Pulsa ⇧ ⌥ Espacio para consultar el diccionario sin conexión. Las palabras que abras se guardan para repasar.",
-      key: 'Espacio', f3a: 'Sin cambiar de ventana; Intro abre la entrada completa', f3b: 'Diccionario sin conexión, resultados al instante',
-      f4e: 'Widgets', f4t: 'Aprende sin<br>abrir la app', f4p: "Repasa una palabra tocando ✓ o ✗ en la pantalla de inicio del iPhone o en el escritorio del Mac.",
-      f4a: 'Pequeño, mediano y grande', f4b: 'Tu racha y el progreso de hoy de un vistazo',
-      f5e: 'Safari', f5t: 'Selecciona una palabra<br>en Safari', f5p: "Selecciona una palabra para ver su definición sin conexión y oírla. Toca ☆ para guardarla.",
-      f5a: 'Sin salir de la página y sin conexión', f5b: 'Si una expresión no está en el diccionario, verás el significado de cada palabra',
-      f6e: 'Ventana flotante', f6t: 'Cambia de app,<br>tu palabra sigue a la vista', f6p: "En el iPhone y el iPad, la palabra y los controles de audio flotan sobre otras apps.",
-      f6a: 'Aparece sola al salir de la app', f6b: 'En iPhone y iPad',
-      wt: 'Apple Watch', wp: "Repasa sin conexión en el reloj o escucha con los AirPods.",
-      ct: 'CarPlay', cp: "Escucha al volante. Usa los mandos del volante para saltar o repetir una palabra.",
-      se: 'Pantallas', st: 'Fácil desde el primer día', sp: 'Ábrela y empieza: diez palabras por grupo, y mira cómo crece tu jardín.',
-      s1: 'El jardín de hoy', s2: 'Tarjetas', s3: 'Escucha y aprende', s4: 'Pregunta a la IA',
-      le: 'Idiomas', lt: 'Aprende en varios idiomas', ll: 'Aprender', lu: 'Idioma de la app', lp: "Más de 400.000 entradas sin conexión entre todos los idiomas.",
-      ft: 'Un poco cada día,<br>y tu jardín crece', fp: 'Todas las funciones son gratis. Empieza hoy.',
-      foot1: 'Usa la app solo cuando sea seguro.',
-      foot2: 'Apple, iPhone, iPad, Mac, Apple Watch, AirPods, Beats y CarPlay son marcas comerciales de Apple Inc.'
-    }
-  };
-  T.en.heroArtNote = 'Devices and interfaces shown for illustration';
-  T.nl.heroArtNote = 'Apparaten en schermen ter illustratie';
-  T.es.heroArtNote = 'Dispositivos e interfaces ilustrativos';
-  T.en.ecoIntro = 'Make learning part of your day';
-  T.nl.ecoIntro = 'Leren past in je dag';
-  T.es.ecoIntro = 'Aprender forma parte de tu día';
-  T.en.aiDemoQ = 'How do I say “I’m feeling down” in Chinese?';
-  T.en.aiDemoA = '我心情不好。'; T.en.aiDemoDetail = 'wǒ xīnqíng bù hǎo'; T.en.aiDemoCaption = 'Example conversation';
-  T.nl.aiDemoQ = 'Hoe zeg je “ik voel me rot” in het Chinees?';
-  T.nl.aiDemoA = '我心情不好。'; T.nl.aiDemoDetail = 'wǒ xīnqíng bù hǎo'; T.nl.aiDemoCaption = 'Voorbeeldgesprek';
-  T.es.aiDemoQ = '¿Cómo se dice “estoy de bajón” en neerlandés?';
-  T.es.aiDemoA = 'Ik voel me rot.'; T.es.aiDemoDetail = 'Estoy de bajón.'; T.es.aiDemoCaption = 'Conversación de ejemplo';
-  T.en.support = 'Support'; T.en.openData = 'Open data';
-  T.nl.support = 'Ondersteuning'; T.nl.openData = 'Open data';
-  T.es.support = 'Soporte'; T.es.openData = 'Datos abiertos';
-  Object.assign(T.en,{"languageLabel": "Language", "ecosystemLabel": "One garden. Learn anywhere.", "tabPocket": "Everyday", "tabDesk": "Desk", "tabListen": "Listen", "scenePocket": "Learn on your iPhone. Answer with a nod.", "sceneDesk": "Learn on a bigger screen. Look up words as you work.", "sceneListen": "Learn on your wrist. Listen in the car.", "filmEyebrow": "See it in everyday life", "filmCopy": "From listening to quick look-ups. Meet Word Garden."});
-  Object.assign(T.nl,{"languageLabel": "Taal", "ecosystemLabel": "Eén tuin. Overal leren.", "tabPocket": "Bij je", "tabDesk": "Bureau", "tabListen": "Luisteren", "scenePocket": "Leer op je iPhone. Antwoord met een knik.", "sceneDesk": "Leer op een groter scherm. Zoek woorden op terwijl je werkt.", "sceneListen": "Leer op je pols. Luister in de auto.", "filmEyebrow": "Zo past het in je dag", "filmCopy": "Van luisterend leren tot even opzoeken. Ontdek Word Garden."});
-  Object.assign(T.es,{"languageLabel": "Idioma", "ecosystemLabel": "Un jardín. Aprende donde quieras.", "tabPocket": "Contigo", "tabDesk": "Escritorio", "tabListen": "Escuchar", "scenePocket": "Aprende en el iPhone. Responde asintiendo.", "sceneDesk": "Aprende en una pantalla grande. Busca palabras mientras trabajas.", "sceneListen": "Aprende en la muñeca. Escucha en el coche.", "filmEyebrow": "Mira cómo encaja en tu día", "filmCopy": "De escuchar y aprender a buscar una palabra. Descubre Word Garden."});
-  Object.assign(T.en,{"macOverview": "Learn and look up words on your Mac, or answer directly from a desktop widget.", "watchTitle": "Learn right on your wrist"});
-  Object.assign(T.nl,{"macOverview": "Leer en zoek woorden op je Mac, of antwoord direct via een bureaubladwidget.", "watchTitle": "Leren, gewoon op je pols"});
-  Object.assign(T.es,{"macOverview": "Aprende y busca palabras en el Mac, o responde desde un widget del escritorio.", "watchTitle": "Aprende desde tu muñeca"});
-  Object.assign(T.en,{"allFree": "All features are free", "macQuickLabel": "Mac · Quick lookup", "macAIlabel": "Mac · AI conversations and history", "macWidgetLabel": "Mac desktop widget", "phoneWidgetLabel": "iPhone Home Screen widget", "galleryMac": "Mac · Learn at your desk", "galleryIpad": "iPad · A bigger word card", "galleryPhone": "iPhone · Learn on the go", "galleryWatch": "Apple Watch · Learn on your wrist", "ipadWidgetLabel": "iPad · Large widget preview"});
-  Object.assign(T.nl,{"allFree": "Alle functies zijn gratis", "macQuickLabel": "Mac · Snel opzoeken", "macAIlabel": "Mac · AI-gesprekken en geschiedenis", "macWidgetLabel": "Mac-bureaubladwidget", "phoneWidgetLabel": "Widget op je iPhone-beginscherm", "galleryMac": "Mac · Leren aan je bureau", "galleryIpad": "iPad · Woordkaarten op groot scherm", "galleryPhone": "iPhone · Onderweg leren", "galleryWatch": "Apple Watch · Leren op je pols", "ipadWidgetLabel": "iPad · Voorbeeld van grote widget"});
-  Object.assign(T.es,{"allFree": "Todas las funciones son gratis", "macQuickLabel": "Mac · Consulta rápida", "macAIlabel": "Mac · Conversaciones e historial de IA", "macWidgetLabel": "Widget del escritorio del Mac", "phoneWidgetLabel": "Widget del inicio del iPhone", "galleryMac": "Mac · Aprende en tu escritorio", "galleryIpad": "iPad · Tarjetas en pantalla grande", "galleryPhone": "iPhone · Aprende donde estés", "galleryWatch": "Apple Watch · Aprende en tu muñeca", "ipadWidgetLabel": "iPad · Vista previa del widget grande"});
-  Object.assign(T.en,{"notesPreviewLabel": "Feature preview · Offscreen render of the Mac Notes widget"});
-  Object.assign(T.nl,{"notesPreviewLabel": "Voorproefje · Offscreen-render van de Mac-widget voor notities"});
-  Object.assign(T.es,{"notesPreviewLabel": "Vista previa de la función · Renderizado fuera de pantalla del widget de notas para Mac"});
-  Object.assign(T.en,{"phoneFocusTitle": "Start on iPhone", "phoneFocusHint": "Swipe to explore", "phoneStudy": "Word cards", "phoneListen": "Listen with AirPods", "phoneLookup": "Quick lookup", "phoneAI": "Ask AI", "secondaryTitle": "Learn on these devices, too", "phoneStudyAlt": "iPhone flashcard with its definition and example", "phoneListenAlt": "iPhone Listen & learn and headphone-answer options", "phoneLookupAlt": "In-app dictionary results on iPhone", "phoneAIAlt": "Example of an in-app AI language conversation on iPhone"});
-  Object.assign(T.nl,{"phoneFocusTitle": "Begin op je iPhone", "phoneFocusHint": "Veeg voor meer", "phoneStudy": "Woordkaarten", "phoneListen": "Leren met AirPods", "phoneLookup": "Snel opzoeken", "phoneAI": "Vraag AI", "secondaryTitle": "Leer ook op deze apparaten", "phoneStudyAlt": "Woordkaart met betekenis en voorbeeldzin op iPhone", "phoneListenAlt": "Luisterend leren en antwoorden met koptelefoon op iPhone", "phoneLookupAlt": "Zoekresultaten in de iPhone-app", "phoneAIAlt": "Voorbeeld van een AI-taalgesprek in de iPhone-app"});
-  Object.assign(T.es,{"phoneFocusTitle": "Empieza en el iPhone", "phoneFocusHint": "Desliza para ver más", "phoneStudy": "Tarjetas", "phoneListen": "Aprende con AirPods", "phoneLookup": "Busca palabras", "phoneAI": "Pregunta a la IA", "secondaryTitle": "Aprende también en estos dispositivos", "phoneStudyAlt": "Tarjeta de estudio con definición y ejemplo en el iPhone", "phoneListenAlt": "Escucha y aprende con las opciones de auriculares en el iPhone", "phoneLookupAlt": "Resultados del diccionario en la app del iPhone", "phoneAIAlt": "Ejemplo de consulta de idiomas con IA en la app del iPhone"});
-  Object.assign(T.en,{"heroAlt": "Word Garden on iPad Pro, MacBook Pro, iPhone, an open iPhone Duo, two Apple Watches, AirPods and CarPlay.", "heroArtNote": "The open iPhone Duo shows the flashcard on the left and the example sentence on the right."});
-  Object.assign(T.nl,{"heroAlt": "Word Garden op iPad Pro, MacBook Pro, iPhone, een opengeklapte iPhone Duo, twee Apple Watches, AirPods en CarPlay.", "heroArtNote": "Op de opengeklapte iPhone Duo staat links de woordkaart en rechts de voorbeeldzin."});
-  Object.assign(T.es,{"heroAlt": "Word Garden en iPad Pro, MacBook Pro, iPhone, un iPhone Duo abierto, dos Apple Watch, AirPods y CarPlay.", "heroArtNote": "El iPhone Duo abierto muestra la tarjeta a la izquierda y la frase de ejemplo a la derecha."});
-  var HTML_LANG = { zh: 'zh-Hans', en: 'en', nl: 'nl', es: 'es' };
-  Object.assign(T.en,{"chatConceptTag": "Conversation illustration", "chatConceptPrompt": "Teach me a natural Dutch sentence.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Key word", "chatWord": "gezellig", "chatWordMeaning": "cosy and sociable", "chatSentenceLabel": "Key sentence", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "I’m going out to clear my head."});
-  Object.assign(T.nl,{"chatConceptTag": "Gespreksillustratie", "chatConceptPrompt": "Leer me een natuurlijke Chinese zin.", "chatConceptAnswer": "<mark>开心</mark> · blij.<br><mark>今天我很开心。</mark>", "chatWordLabel": "Belangrijk woord", "chatWord": "开心", "chatWordMeaning": "blij", "chatSentenceLabel": "Belangrijke zin", "chatSentence": "今天我很开心。", "chatSentenceMeaning": "Vandaag ben ik heel blij."});
-  Object.assign(T.es,{"chatConceptTag": "Conversación ilustrativa", "chatConceptPrompt": "Enséñame una frase natural en neerlandés.", "chatConceptAnswer": "Het is hier <mark>gezellig</mark>. <mark>Ik ga even uitwaaien.</mark>", "chatWordLabel": "Palabra clave", "chatWord": "gezellig", "chatWordMeaning": "acogedor y agradable", "chatSentenceLabel": "Frase clave", "chatSentence": "Ik ga even uitwaaien.", "chatSentenceMeaning": "Voy a salir a despejarme."});
-  Object.assign(T.en, {"press": "Press kit", "study": "Review a word", "lookup": "Look up a word", "notes": "Read your latest note", "carplayCaption": "CarPlay illustration · English with Chinese definitions", "carplayAlt": "Illustration of the CarPlay Now Playing screen with a study card and playback controls.", "macAIAlt": "AI conversation, conversation history and sidebar on Mac.", "ipadAlt": "A vocabulary study card on iPad.", "ipadCaption": "iPad · Study cards", "watchAlt": "A vocabulary study card on Apple Watch."});
-  Object.assign(T.nl, {"press": "Perskit", "study": "Herhaal een woord", "lookup": "Zoek een woord op", "notes": "Lees je laatste notitie", "carplayCaption": "CarPlay-illustratie · Engels met Chinese betekenissen", "carplayAlt": "Illustratie van het CarPlay-scherm ‘Huidige’ met een leerkaart en afspeelknoppen.", "macAIAlt": "AI-gesprek, gespreksgeschiedenis en navigatiekolom op de Mac.", "ipadAlt": "Een leerkaart op de iPad.", "ipadCaption": "iPad · Leerkaarten", "watchAlt": "Een leerkaart op de Apple Watch."});
-  Object.assign(T.es, {"press": "Kit de prensa", "study": "Repasa una palabra", "lookup": "Consulta una palabra", "notes": "Lee tu última nota", "carplayCaption": "Ilustración de CarPlay · inglés con definiciones en chino", "carplayAlt": "Ilustración de la pantalla «En reproducción» de CarPlay con una ficha de estudio y los controles de reproducción.", "macAIAlt": "Conversación con IA, historial y barra lateral en el Mac.", "ipadAlt": "Una ficha de vocabulario en el iPad.", "ipadCaption": "iPad · Fichas de estudio", "watchAlt": "Una ficha de vocabulario en el Apple Watch."});
-  var zh = {};
-  document.querySelectorAll('[data-i]').forEach(function (el) { zh[el.dataset.i] = el.innerHTML; });
-  document.querySelectorAll('[data-alt-i]').forEach(function (el) { zh[el.dataset.altI] = el.alt; });
-  T.zh = zh;
-  Object.assign(T.en, {"repeatRound": "Another round?", "spaceKey": "Space", "offlineLookup": "Offline lookup", "wordReview": "Word review", "againWord": "Review again", "knownWord": "Got it", "restart": "Start again", "sampleSentence": "We lopen door de <mark>tuin</mark>.", "lookupMeaning": "garden", "saveWord": "Save", "savedWord": "Saved", "reviewComplete": "Review complete"});
-  Object.assign(T.nl, {"repeatRound": "Nog een ronde?", "spaceKey": "Spatie", "offlineLookup": "Offline opzoeken", "wordReview": "Woorden oefenen", "againWord": "Nog eens", "knownWord": "Ken ik", "restart": "Opnieuw", "sampleSentence": "我们走进了<mark>花园</mark>。", "lookupMeaning": "tuin", "saveWord": "Bewaar", "savedWord": "Bewaard", "reviewComplete": "Ronde voltooid"});
-  Object.assign(T.es, {"repeatRound": "¿Otra ronda?", "spaceKey": "Espacio", "offlineLookup": "Diccionario sin conexión", "wordReview": "Repasar palabras", "againWord": "Otra vez", "knownWord": "Lo sé", "restart": "Volver a empezar", "sampleSentence": "We lopen door de <mark>tuin</mark>.", "lookupMeaning": "jardín", "saveWord": "Guardar", "savedWord": "Guardado", "reviewComplete": "Repaso completado"});
-  Object.assign(T.zh, {"repeatRound": "再练一轮？", "spaceKey": "空格", "offlineLookup": "离线查词", "wordReview": "单词复习", "againWord": "再练一次", "knownWord": "记得了", "restart": "再来一轮", "sampleSentence": "We walked through the <mark>garden</mark>.", "lookupMeaning": "花园", "saveWord": "收藏", "savedWord": "已收藏", "reviewComplete": "复习完成"});
-  Object.assign(T.en, {"correctionLabel": "Sentence correction", "localFirst": "First, on supported devices", "cloudWhen": "If needed, with your permission", "cloudSentence": "If your device can’t correct the sentence and you allow cloud answers, Word Garden can send it to Anthropic. This requires internet access.", "editedSentence": "Yesterday I <del>go</del> <ins>went</ins> for a walk.", "readCorrection": "Change “go” to “went”: Yesterday I went for a walk."});
-  Object.assign(T.zh, {"correctionLabel": "句子纠错", "localFirst": "优先在支持的设备上处理", "cloudWhen": "设备无法作答时，经你允许使用", "cloudSentence": "如果设备无法修改这句话，而且你已允许云端回答，单词花园可以联网将句子发送给 Anthropic。", "editedSentence": "Yesterday I <del>go</del> <ins>went</ins> for a walk.", "readCorrection": "把 go 改为 went。改好的句子是 Yesterday I went for a walk."});
-  Object.assign(T.nl, {"correctionLabel": "Zinscorrectie", "localFirst": "Eerst op je apparaat, als het dit ondersteunt", "cloudWhen": "Zo nodig, met jouw toestemming", "cloudSentence": "Kan je apparaat de zin niet verbeteren en sta je cloudantwoorden toe? Dan kan Word Garden de zin via internet naar Anthropic sturen.", "editedSentence": "Gisteren <del>loop</del> <ins>liep</ins> ik naar huis.", "readCorrection": "Vervang “loop” door “liep”. Gisteren liep ik naar huis."});
-  Object.assign(T.es, {"correctionLabel": "Corrección de frases", "localFirst": "Primero en dispositivos compatibles", "cloudWhen": "Si hace falta, con tu permiso", "cloudSentence": "Si tu dispositivo no puede corregir la frase y permites las respuestas en la nube, Word Garden puede enviarla a Anthropic. Requiere internet.", "editedSentence": "Ayer <del>salgo</del> <ins>salí</ins> a caminar.", "readCorrection": "Cambia «salgo» por «salí». Ayer salí a caminar."});
-
-  Object.assign(T.zh, {safariCaptureCaption:'iPad · Safari 查词',safariCaptureAlt:'iPad 上选中网页单词后打开的查词浮窗。'});
-  Object.assign(T.en, {safariCaptureCaption:'iPad · Safari lookup',safariCaptureAlt:'A selected word and its dictionary entry in Safari on iPad.'});
-  Object.assign(T.es, {safariCaptureCaption:'iPad · Consulta en Safari',safariCaptureAlt:'Una palabra seleccionada y su definición en Safari en el iPad.'});
-  Object.assign(T.nl, {safariCaptureCaption:'iPad · Opzoeken in Safari',safariCaptureAlt:'Een geselecteerd woord en de betekenis ervan in Safari op de iPad.'});
-  var scenes = {
-    zh: {heroSub:"在 iPhone、iPad、Mac 和 Apple Watch 上背单词：英语、荷兰语、中文、瑞典语。", heroLangs:{en:"英语",nl:"荷兰语",zh:"中文",sv:"瑞典语"}, heroTry:"在浏览器里试试", heroCardLabel:"试一个词", heroKnow:"记得", heroNotYet:"想不起", heroSaidKnow:"你选了：记得", heroSaidMissed:"你选了：想不起", heroMore:"接着学完 10 个词", heroListen:"听发音", connectLink:"怎么连接 ChatGPT 或 Claude", chatLinkGpt:"在 ChatGPT 中查看插件", chatLinkClaude:"在 Claude 目录中查看连接器", chatStep1:"连接一次后，说“保存这个词”", chatStep2:"打开单词花园，词和整句已经在里面", chatStep3:"到时间，它会回来让你复习", phoneGalleryTitle:'iPhone 上的四种用法',floatHeading:'切到别的 App，词卡还在。',viewChoice:'切换演示画面',viewCard:'词卡',viewReading:'阅读',walkTitle:'周末散步',walkLine:'沿着小路往前走，花园就在拐角处。',chatHeading:'<span class="nw">把聊到的词和句子</span><span class="nw">留给下次复习。</span>', chatLead:"在 ChatGPT 或 Claude 里遇到生词，说一句“保存”，词和整句就进入你的单词花园，到了该复习的时候再回来。", chatAvailability:"Word Garden Daily 插件已在 ChatGPT 中提供，也已列入 Claude 的连接器目录。",
-      chatExample:'对话示例', trySave:'收藏这个词和整句', undoSave:'撤销示例收藏', chatInbox:"单词花园 · 刚保存", chatSync:'在 App 中同步', chatWordBook:'生词本', chatSentenceBook:'生句本', chatSaved:'示例收件箱已收到一个词和一句话。', chatSynced:'同步完成，可在生词本和生句本里复习。',
-      phrase:['We took a ','detour',' through the garden.'], meaning:'绕路', sentenceMeaning:'我们绕道穿过了花园。', studyLanguage:'en'},
-    en: {heroSub:"A vocabulary app for iPhone, iPad, Mac and Apple Watch: English, Dutch, Chinese and Swedish.", heroLangs:{en:"English",nl:"Dutch",zh:"Chinese",sv:"Swedish"}, heroTry:"Try it in your browser", heroCardLabel:"Try a word", heroKnow:"I know it", heroNotYet:"Not yet", heroSaidKnow:"You said: I know it", heroSaidMissed:"You said: Not yet", heroMore:"Keep going: 10 words", heroListen:"Listen", connectLink:"How to connect ChatGPT or Claude", chatLinkGpt:"See the plugin in ChatGPT", chatLinkClaude:"See the connector in Claude", chatStep1:"Once connected, say “save this word”", chatStep2:"Open Word Garden: the word and sentence are already there", chatStep3:"It comes back when it’s time to review", phoneGalleryTitle:'Four ways to use your iPhone',ecosystemTitle:'Learn words across your Apple devices',floatHeading:'Switch apps. Keep your word in view.',viewChoice:'Switch demo view',viewCard:'Word card',viewReading:'Reading',walkTitle:'The weekend walk',walkLine:'Follow the little path. The garden is just around the corner.',chatHeading:'Keep a word and the sentence it came from.', chatLead:"Meet a new word in ChatGPT or Claude? Ask to save it. The word and its sentence go straight into Word Garden and come back when it’s time to review.", chatAvailability:"The Word Garden Daily plugin is available in ChatGPT and listed in the Claude connectors directory.",
-      chatExample:'Example conversation', trySave:'Save this word and sentence', undoSave:'Undo example save', chatInbox:"Word Garden · Just saved", chatSync:'Sync in the app', chatWordBook:'My notebook', chatSentenceBook:'My sentences', chatSaved:'The sample inbox received one word and one sentence.', chatSynced:'Synced to your word and sentence notebooks.',
-      phrase:['We nemen een ','omweg',' door de tuin.'], meaning:'detour', sentenceMeaning:'We’re taking a detour through the garden.', studyLanguage:'nl'},
-    nl: {heroSub:"Woordjes leren op iPhone, iPad, Mac en Apple Watch: Engels, Nederlands, Chinees en Zweeds.", heroLangs:{en:"Engels",nl:"Nederlands",zh:"Chinees",sv:"Zweeds"}, heroTry:"Probeer het in je browser", heroCardLabel:"Probeer een woord", heroKnow:"Ken ik", heroNotYet:"Nog niet", heroSaidKnow:"Jouw antwoord: Ken ik", heroSaidMissed:"Jouw antwoord: Nog niet", heroMore:"Ga verder: 10 woorden", heroListen:"Luister", connectLink:"Zo koppel je ChatGPT of Claude", chatLinkGpt:"Bekijk de plug-in in ChatGPT", chatLinkClaude:"Bekijk de connector in Claude", chatStep1:"Na één keer koppelen: zeg „bewaar dit woord”", chatStep2:"Open Word Garden: het woord en de zin staan al klaar", chatStep3:"Het komt terug als het tijd is om te herhalen", phoneGalleryTitle:'Vier manieren om te leren op je iPhone',ecosystemTitle:'Leer woorden op je Apple-apparaten',floatHeading:'Wissel van app. Houd je woord in beeld.',viewChoice:'Wissel van voorbeeld',viewCard:'Woordkaart',viewReading:'Lezen',walkTitle:'Een weekendwandeling',walkLine:'Volg het smalle pad. De tuin ligt net om de hoek.',chatHeading:'Bewaar een woord én de zin waarin het staat.', chatLead:"Kom je in ChatGPT of Claude een nieuw woord tegen? Vraag om het te bewaren. Het woord en de zin gaan direct naar Word Garden en komen terug als het tijd is om te herhalen.", chatAvailability:"De Word Garden Daily-plug-in is beschikbaar in ChatGPT en staat in de connectorcatalogus van Claude.",
-      chatExample:'Voorbeeldgesprek', trySave:'Bewaar dit woord en deze zin', undoSave:'Voorbeeld ongedaan maken', chatInbox:"Word Garden · Net bewaard", chatSync:'Synchroniseer in de app', chatWordBook:'Mijn woordenschrift', chatSentenceBook:'Mijn zinnen', chatSaved:'De voorbeeldinbox heeft één woord en één zin ontvangen.', chatSynced:'Het woord en de zin staan nu in je boekjes.',
-      phrase:['我们','绕路','去了花园。'], meaning:'een omweg maken', sentenceMeaning:'We zijn met een omweg naar de tuin gegaan.', studyLanguage:'zh-Hans'},
-    es: {heroSub:"Vocabulario en iPhone, iPad, Mac y Apple Watch: inglés, neerlandés, chino y sueco.", heroLangs:{en:"Inglés",nl:"Neerlandés",zh:"Chino",sv:"Sueco"}, heroTry:"Pruébalo en el navegador", heroCardLabel:"Prueba una palabra", heroKnow:"Lo sé", heroNotYet:"Todavía no", heroSaidKnow:"Has dicho: Lo sé", heroSaidMissed:"Has dicho: Todavía no", heroMore:"Sigue: 10 palabras", heroListen:"Escuchar", connectLink:"Cómo conectar ChatGPT o Claude", chatLinkGpt:"Ver el plugin en ChatGPT", chatLinkClaude:"Ver el conector en Claude", chatStep1:"Tras conectar una vez, di «guarda esta palabra»", chatStep2:"Abre Word Garden: la palabra y la frase ya están ahí", chatStep3:"Vuelve cuando toque repasarla", phoneGalleryTitle:'Cuatro formas de aprender en el iPhone',ecosystemTitle:'Aprende palabras en tus dispositivos Apple',floatHeading:'Cambia de app sin perder la palabra.',viewChoice:'Cambiar la vista de ejemplo',viewCard:'Tarjeta',viewReading:'Lectura',walkTitle:'Un paseo de fin de semana',walkLine:'Sigue el sendero. El jardín está justo a la vuelta de la esquina.',chatHeading:'Guarda una palabra junto con su frase.', chatLead:"¿Encuentras una palabra nueva en ChatGPT o Claude? Pídele que la guarde. La palabra y su frase pasan directamente a Word Garden y vuelven cuando toque repasarlas.", chatAvailability:"El plugin Word Garden Daily está disponible en ChatGPT y figura en el directorio de conectores de Claude.",
-      chatExample:'Conversación de ejemplo', trySave:'Guardar esta palabra y su frase', undoSave:'Deshacer el guardado', chatInbox:"Word Garden · Recién guardado", chatSync:'Sincronizar en la app', chatWordBook:'Mi cuaderno', chatSentenceBook:'Mis frases', chatSaved:'La bandeja de ejemplo ha recibido una palabra y una frase.', chatSynced:'La palabra y la frase ya están en tus cuadernos.',
-      phrase:['We nemen een ','omweg',' door de tuin.'], meaning:'rodeo', sentenceMeaning:'Damos un rodeo por el jardín.', studyLanguage:'nl'}
-  };
-  Object.keys(scenes).forEach(function (lang) { Object.assign(T[lang],scenes[lang]); });
-
-  // 2026-12-24 product page: hero demo, AirPods, benefit headings, real widget pictures, closing call to action.
-  var NEW = {
-    zh: { skipLink: '跳到正文', phoneGalleryTitle: '有空就拿出手机，学几个词', loopPlay: '播放动画', loopPause: '暂停动画' },
-    en: {
-      skipLink: 'Skip to content', heroHint: 'This is the word card from the app. Give it a try.', heroFull: 'Open the full demo',
-      airTitle: 'Nod: I know it.<br>Shake: not yet.',
-      airLead: 'Keep your phone in your pocket and listen with AirPods. Nod if you know the word, shake your head if you don’t, and the next one plays.',
-      airWhere: 'Works on iPhone, Apple Watch and Mac.',
-      airModels: 'Nodding needs headphones with head tracking: AirPods Pro, AirPods Max, AirPods (3rd generation), AirPods 4, Beats Fit Pro or Powerbeats Pro 2.',
-      airButtons: 'With other headphones, use the buttons: press twice for I know it, three times for Not yet.',
-      loopPlay: 'Play animation', loopPause: 'Pause animation',
-      watch: 'See how it fits into your day', phoneGalleryTitle: 'A few words whenever you have a minute',
-      widgetPhoneAlt: 'iPhone Home Screen widget: three words, each with ✗ and ✓ buttons.',
-      widgetMacAlt: 'Three Word Garden widgets on the Mac desktop: review, look-up and notes.',
-      phoneWidgetLabel: 'iPhone Home Screen widget', macWidgetLabel: 'Mac desktop widgets',
-      devicesTitle: 'Switch devices, pick up where you left off', devicesLead: 'The same garden on iPhone, iPad, Mac and Apple Watch.',
-      qrNote: 'Scan with your iPhone to open the App Store'
-    },
-    nl: {
-      skipLink: 'Naar de inhoud', heroHint: 'Dit is de woordkaart uit de app. Probeer maar.', heroFull: 'Open de volledige demo',
-      airTitle: 'Knik: ken ik.<br>Schud: nog niet.',
-      airLead: 'Telefoon in je zak, AirPods in. Knik als je het woord kent, schud je hoofd als je het nog niet weet, en het volgende woord begint.',
-      airWhere: 'Werkt op iPhone, Apple Watch en Mac.',
-      airModels: 'Knikken werkt met koptelefoons met hoofdtracking: AirPods Pro, AirPods Max, AirPods (3e generatie), AirPods 4, Beats Fit Pro of Powerbeats Pro 2.',
-      airButtons: 'Met een andere koptelefoon gebruik je de knoppen: twee keer drukken is Ken ik, drie keer is Nog niet.',
-      loopPlay: 'Animatie afspelen', loopPause: 'Animatie pauzeren',
-      watch: 'Zie hoe het in je dag past', phoneGalleryTitle: 'Een paar woorden, wanneer je even tijd hebt',
-      widgetPhoneAlt: 'Widget op het iPhone-beginscherm: drie woorden, elk met de knoppen ✗ en ✓.',
-      widgetMacAlt: 'Drie Word Garden-widgets op het Mac-bureaublad: herhalen, opzoeken en notities.',
-      phoneWidgetLabel: 'Widget op je iPhone-beginscherm', macWidgetLabel: 'Widgets op het Mac-bureaublad',
-      devicesTitle: 'Wissel van apparaat en ga verder waar je was', devicesLead: 'Dezelfde tuin op iPhone, iPad, Mac en Apple Watch.',
-      qrNote: 'Scan met je iPhone om de App Store te openen'
-    },
-    es: {
-      skipLink: 'Ir al contenido', heroHint: 'Esta es la tarjeta de la app. Pruébala.', heroFull: 'Abrir la demo completa',
-      airTitle: 'Asiente: lo sé.<br>Niega: todavía no.',
-      airLead: 'Con el móvil en el bolsillo y los AirPods puestos: asiente si sabes la palabra, niega con la cabeza si todavía no, y suena la siguiente.',
-      airWhere: 'Funciona en iPhone, Apple Watch y Mac.',
-      airModels: 'Para asentir hacen falta auriculares con seguimiento de la cabeza: AirPods Pro, AirPods Max, AirPods (3.ª generación), AirPods 4, Beats Fit Pro o Powerbeats Pro 2.',
-      airButtons: 'Con otros auriculares, usa los botones: dos pulsaciones para Lo sé, tres para Todavía no.',
-      loopPlay: 'Reproducir la animación', loopPause: 'Pausar la animación',
-      watch: 'Mira cómo encaja en tu día', phoneGalleryTitle: 'Unas palabras siempre que tengas un minuto',
-      widgetPhoneAlt: 'Widget de la pantalla de inicio del iPhone: tres palabras, cada una con los botones ✗ y ✓.',
-      widgetMacAlt: 'Tres widgets de Word Garden en el escritorio del Mac: repaso, búsqueda y notas.',
-      phoneWidgetLabel: 'Widget de la pantalla de inicio del iPhone', macWidgetLabel: 'Widgets del escritorio del Mac',
-      devicesTitle: 'Cambia de dispositivo y sigue donde lo dejaste', devicesLead: 'El mismo jardín en iPhone, iPad, Mac y Apple Watch.',
-      qrNote: 'Escanea con el iPhone para abrir la App Store'
-    }
-  };
-  Object.keys(NEW).forEach(function (lang) { Object.assign(T[lang], NEW[lang]); });
-  T.en.f4e = 'Widgets'; T.nl.f4e = 'Widgets'; T.es.f4e = 'Widgets';
-  T.en.storeSmall = 'Download on the'; T.nl.storeSmall = 'Download in de'; T.es.storeSmall = 'Descárgalo en el';
-
-  // 2026-12-24 film-first page.
-  var P = {
-    zh: {
-      skipLink: '跳到正文', navFilm: '短片', navFeatures: '功能', navChat: 'ChatGPT 与 Claude', navDemo: '在线试用',
-      fhSub: '在 iPhone、iPad、Mac 和 Apple Watch 上<span class="nw">背单词，</span><span class="nw">所有功能免费。</span>',
-      playFilm: '播放短片', tryDemo: '在浏览器里试试', chaptersLabel: '短片章节', filmLabel: '单词花园介绍短片',
-      ch1: '点头作答', ch2: '跑步时背', ch3: '聊天里存词', ch4: '复习', ch5: 'AI 改句子', ch6: '所有设备', ch7: '一键查词',
-      featuresTitle: '手边有什么，就用什么学', chatHeading: '<span class="nw">把聊到的词和句子</span><span class="nw">留给下次复习</span>', chatLead: '在 ChatGPT 或 Claude 里遇到生词，说一句“保存这个词”，词和整句就进入你的单词花园，到了该复习的时候再回来。', heroAlt: '单词花园在 iPad Pro、MacBook Pro、iPhone、展开的 iPhone Duo、两款 Apple Watch、AirPods 和 CarPlay 上。', widgetMacAlt: 'Mac 桌面上的单词花园小组件：复习、进度和查词。', qrNote: '用 iPhone 扫码，在&nbsp;App&nbsp;Store 打开',
-      tabStudy: '背单词', tabLookup: '查词', tabAI: 'AI', tabWidgets: '小组件', tabWatch: '手表与 CarPlay',
-      airH: '点头记得，摇头想不起', airP: '戴上 AirPods 听词，手机放在口袋里，下一个词会自己播放。',
-      studyH: '该复习的词，会按时回来', studyP: '词卡上有发音、释义和例句。记得就点“记得”，想不起的过一会儿再见。',
-      lookupH: '任何 App 里，一键查词', lookupP: '在 Mac 上按 ⇧⌥空格就能查。词典装在 App 里，不联网也能用。',
-      lookupAlt: 'Mac 快速查词窗口：输入一个词，显示音标、释义和相关词。',
-      aiH: '不会的，直接问 AI', aiP: '改句子、问用法。优先在支持的设备上用 Apple Intelligence；需要时经你允许再用 Claude。',
-      widgetsH: '不打开 App，也能背', watchH: '手腕上、车里，接着背', watchP: 'Apple Watch 上可以离线复习；开车时用 CarPlay 听词，用方向盘按键切换。',
-      loopPlay: '播放动画', loopPause: '暂停动画', langsLabel: '语言', ll: '可以学', lu: '界面'
-    },
-    en: {
-      skipLink: 'Skip to content', navFilm: 'Film', navFeatures: 'Features', navChat: 'ChatGPT & Claude', navDemo: 'Try it',
-      fhSub: 'A vocabulary app for iPhone, iPad, Mac and Apple Watch. <span class="nw">All features are free.</span>',
-      playFilm: 'Play the film', tryDemo: 'Try it in your browser', chaptersLabel: 'Film chapters', filmLabel: 'Word Garden introduction film',
-      ch1: 'Nod to answer', ch2: 'On a run', ch3: 'From ChatGPT', ch4: 'Review', ch5: 'AI fixes it', ch6: 'All devices', ch7: 'Look up',
-      featuresTitle: 'Learn with whatever is at hand', chatHeading: 'Keep a word and the sentence it came from', widgetMacAlt: 'Word Garden widgets on the Mac desktop: review, progress and look-up.', qrNote: 'Scan with your iPhone to open the&nbsp;App&nbsp;Store',
-      tabStudy: 'Study', tabLookup: 'Look up', tabAI: 'AI', tabWidgets: 'Widgets', tabWatch: 'Watch & CarPlay',
-      airH: 'Nod: I know it. Shake: not yet.', airP: 'Listen with AirPods, phone in your pocket, and the next word plays by itself.',
-      studyH: 'Words come back when it’s time to review', studyP: 'Each card has the sound, the meaning and an example. Tap I know it, or see the word again a little later.',
-      lookupH: 'Look up any word from any app', lookupP: 'On a Mac, press ⇧⌥Space. The dictionary is built in and works offline.',
-      lookupAlt: 'The quick look-up window on a Mac: a word with its pronunciation, meaning and related words.',
-      aiH: 'Stuck? Just ask AI', aiP: 'Fix a sentence or ask how a word is used. Apple Intelligence on supported devices comes first; Claude only with your permission.',
-      widgetsH: 'Learn without opening the app', watchH: 'On your wrist and in the car', watchP: 'Review offline on Apple Watch. In the car, listen with CarPlay and skip with the steering wheel buttons.',
-      macAIAlt: 'AI conversation on a Mac, with the chat list and sidebar.', watchAlt: 'A study card on Apple Watch.',
-      carplayAlt: 'Illustration of the CarPlay Now Playing screen with a word card and playback controls.',
-      langsLabel: 'Languages'
-    },
-    nl: {
-      skipLink: 'Naar de inhoud', navFilm: 'Film', navFeatures: 'Functies', navChat: 'ChatGPT & Claude', navDemo: 'Probeer het',
-      fhSub: 'Woordjes leren op iPhone, iPad, Mac en Apple Watch. <span class="nw">Alle functies zijn gratis.</span>',
-      playFilm: 'Bekijk de film', tryDemo: 'Probeer het in je browser', chaptersLabel: 'Hoofdstukken van de film', filmLabel: 'Introductiefilm van Word Garden',
-      ch1: 'Knikken', ch2: 'Hardlopen', ch3: 'Uit ChatGPT', ch4: 'Herhalen', ch5: 'AI-correctie', ch6: 'Alle apparaten', ch7: 'Opzoeken',
-      featuresTitle: 'Leer met wat je bij de hand hebt', chatHeading: 'Bewaar een woord én de zin waarin het staat', widgetMacAlt: 'Word Garden-widgets op het Mac-bureaublad: herhalen, voortgang en opzoeken.', qrNote: 'Scan met je iPhone om de App&nbsp;Store te openen',
-      tabStudy: 'Leren', tabLookup: 'Opzoeken', tabAI: 'AI', tabWidgets: 'Widgets', tabWatch: 'Watch en CarPlay',
-      airH: 'Knik: ken ik. Schud: nog niet.', airP: 'Luister met AirPods, je telefoon in je zak, en het volgende woord begint vanzelf.',
-      studyH: 'Woorden komen terug als het tijd is om te herhalen', studyP: 'Elke kaart heeft uitspraak, betekenis en een voorbeeldzin. Tik op Ken ik, of zie het woord iets later terug.',
-      lookupH: 'Zoek elk woord op vanuit elke app', lookupP: 'Druk op je Mac op ⇧⌥Spatie. Het woordenboek zit in de app en werkt offline.',
-      lookupAlt: 'Het snelle opzoekvenster op een Mac: een woord met uitspraak, betekenis en verwante woorden.',
-      aiH: 'Vast? Vraag het aan AI', aiP: 'Laat een zin verbeteren of vraag hoe je een woord gebruikt. Eerst Apple Intelligence op ondersteunde apparaten; Claude alleen met je toestemming.',
-      widgetsH: 'Leren zonder de app te openen', watchH: 'Om je pols en in de auto', watchP: 'Herhaal offline op je Apple Watch. In de auto luister je met CarPlay en ga je verder met de knoppen op het stuur.',
-      macAIAlt: 'AI-gesprek op een Mac, met de gesprekkenlijst en de zijbalk.', watchAlt: 'Een woordkaart op Apple Watch.',
-      carplayAlt: 'Illustratie van het CarPlay-scherm Speelt nu met een woordkaart en afspeelknoppen.',
-      langsLabel: 'Talen'
-    },
-    es: {
-      skipLink: 'Ir al contenido', navFilm: 'Vídeo', navFeatures: 'Funciones', navChat: 'ChatGPT y Claude', navDemo: 'Pruébalo',
-      fhSub: 'Vocabulario en iPhone, iPad, Mac y Apple Watch. <span class="nw">Todas las funciones son gratis.</span>',
-      playFilm: 'Ver el vídeo', tryDemo: 'Pruébalo en el navegador', chaptersLabel: 'Capítulos del vídeo', filmLabel: 'Vídeo de presentación de Word Garden',
-      ch1: 'Asentir', ch2: 'Corriendo', ch3: 'Desde ChatGPT', ch4: 'Repaso', ch5: 'La IA corrige', ch6: 'Dispositivos', ch7: 'Buscar',
-      featuresTitle: 'Aprende con lo que tengas a mano', chatHeading: 'Guarda una palabra junto con su frase', widgetMacAlt: 'Widgets de Word Garden en el escritorio del Mac: repaso, progreso y búsqueda.', qrNote: 'Escanea con el iPhone para abrir la App&nbsp;Store',
-      tabStudy: 'Estudiar', tabLookup: 'Buscar', tabAI: 'IA', tabWidgets: 'Widgets', tabWatch: 'Watch y CarPlay',
-      airH: 'Asiente: lo sé. Niega: todavía no.', airP: 'Escucha con los AirPods, el móvil en el bolsillo, y la siguiente palabra suena sola.',
-      studyH: 'Las palabras vuelven cuando toca repasarlas', studyP: 'Cada tarjeta tiene pronunciación, significado y un ejemplo. Toca Lo sé, o vuelve a verla un poco más tarde.',
-      lookupH: 'Busca cualquier palabra desde cualquier app', lookupP: 'En el Mac, pulsa ⇧⌥Espacio. El diccionario va incluido y funciona sin conexión.',
-      lookupAlt: 'La ventana de búsqueda rápida en un Mac: una palabra con su pronunciación, significado y palabras relacionadas.',
-      aiH: '¿Te atascas? Pregunta a la IA', aiP: 'Corrige una frase o pregunta cómo se usa una palabra. Primero Apple Intelligence en dispositivos compatibles; Claude solo con tu permiso.',
-      widgetsH: 'Aprende sin abrir la app', watchH: 'En la muñeca y en el coche', watchP: 'Repasa sin conexión en el Apple Watch. En el coche, escucha con CarPlay y pasa de palabra con los botones del volante.',
-      macAIAlt: 'Conversación con la IA en un Mac, con la lista de chats y la barra lateral.', watchAlt: 'Una tarjeta de estudio en el Apple Watch.',
-      carplayAlt: 'Ilustración de la pantalla Ahora suena de CarPlay con una tarjeta y los controles de reproducción.',
-      langsLabel: 'Idiomas'
-    }
-  };
-  T.zh = T.zh || {};
-  Object.keys(P).forEach(function (l) { T[l] = Object.assign(T[l] || {}, P[l]); });
-  T.en.storeSmall = 'Download on the'; T.nl.storeSmall = 'Download in de'; T.es.storeSmall = 'Descárgalo en el';
-  T.en.ll = T.en.ll || 'Learn'; T.en.lu = T.en.lu || 'App language';
-
+  // Page text, one entry per language; /<lang>/ pages keep only their own (prerender.cjs).
+  var T = /*WG-TEXT*/{"zh":{"aiH":"不会的，直接问 AI","aiP":"改句子、问用法。优先在支持的设备上用 Apple Intelligence；需要时经你允许再用 Claude。","airButtons":"其他耳机用按键答：按两下 = 记得，按三下 = 想不起。","airH":"点头记得，摇头想不起","airModels":"点头作答需要支持头部追踪的耳机：AirPods Pro、AirPods Max、AirPods（第 3 代）、AirPods 4、Beats Fit Pro 或 Powerbeats Pro 2。","airP":"戴上 AirPods 听词，手机放在口袋里，下一个词会自己播放。","carplayAlt":"CarPlay 的「正在播放」界面示意，显示学习词卡与播放控件。","ch1":"点头作答","ch2":"跑步时背","ch3":"聊天里存词","ch4":"复习","ch5":"AI 改句子","ch6":"所有设备","ch7":"一键查词","chaptersLabel":"短片章节","chatAvailability":"Word Garden Daily 插件已在 ChatGPT 中提供，也已列入 Claude 的连接器目录。","chatHeading":"\u003cspan class=\"nw\"\u003e把聊到的词和句子\u003c/span\u003e\u003cspan class=\"nw\"\u003e留给下次复习\u003c/span\u003e","chatInbox":"单词花园 · 刚保存","chatLead":"在 ChatGPT 或 Claude 里遇到生词，说一句“保存这个词”，词和整句就进入你的单词花园，到了该复习的时候再回来。","chatSentenceBook":"生句本","chatStep1":"连接一次后，说“保存这个词”","chatStep2":"打开单词花园，词和整句已经在里面","chatStep3":"到时间，它会回来让你复习","chatWordBook":"生词本","connectLink":"怎么连接 ChatGPT 或 Claude","devicesLead":"iPhone、iPad、Mac 和 Apple Watch 上是同一个花园。","devicesTitle":"换台设备，接着学","f4p":"在 iPhone 主屏幕或 Mac 桌面上点 ✓ 或 ✗，就复习了一个词。","featuresTitle":"手边有什么，就用什么学","fhSub":"\u003cspan class=\"nw\"\u003e学英语、中文、荷兰语或瑞典语。\u003c/span\u003eiPhone、iPad、Mac 和 Apple Watch 上全部免费。","filmLabel":"单词花园介绍短片","foot1":"请在安全的情况下使用。","foot2":"Apple、iPhone、iPad、Mac、Apple Watch、AirPods、Beats、CarPlay 是 Apple Inc. 的商标。","fp":"所有功能免费，今天就开始。","ft":"每天一点点，\u003cbr\u003e花园就长大了","h1":"让背单词成为生活","heroAlt":"单词花园在 iPad Pro、MacBook Pro、iPhone、展开的 iPhone Duo、两款 Apple Watch、AirPods 和 CarPlay 上。","langsLabel":"语言","ll":"可以学","lookupAlt":"Mac 快速查词窗口：输入一个词，显示音标、释义和相关词。","lookupH":"任何 App 里，一键查词","lookupP":"在 Mac 上按 ⇧⌥空格就能查。词典装在 App 里，不联网也能用。","loopPause":"暂停动画","loopPlay":"播放动画","lu":"界面","macAIAlt":"Mac 上的 AI 对话、会话列表及导航侧栏。","meaning":"绕路","navChat":"ChatGPT 与 Claude","navDemo":"在线试用","navFeatures":"功能","navFilm":"短片","openData":"开放数据","phoneStudyAlt":"iPhone 词卡显示释义和例句","phrase":["We took a ","detour"," through the garden."],"playFilm":"播放短片","press":"媒体资料","privacy":"隐私政策","qrNote":"用 iPhone 扫码，在&nbsp;App&nbsp;Store 打开","sentenceMeaning":"我们绕道穿过了花园。","skipLink":"跳到正文","storeBig":"App Store","storeSmall":"下载于","studyH":"该复习的词，会按时回来","studyLanguage":"en","studyP":"词卡上有发音、释义和例句。记得就点“记得”，想不起的过一会儿再见。","support":"支持","tabAI":"AI","tabLookup":"查词","tabStudy":"背单词","tabWatch":"手表与 CarPlay","tabWidgets":"小组件","tryDemo":"在浏览器里试试","watchAlt":"Apple Watch 上的学习词卡。","watchH":"手腕上、车里，接着背","watchP":"Apple Watch 上可以离线复习；开车时用 CarPlay 听词，用方向盘按键切换。","widgetMacAlt":"Mac 桌面上的单词花园小组件：复习、进度和查词。","widgetPhoneAlt":"iPhone 主屏幕小组件：三个词，每个词旁边有 ✗ 和 ✓ 按钮。","widgetsH":"不打开 App，也能背"},"en":{"aiH":"Stuck? Just ask AI","aiP":"Fix a sentence or ask how a word is used. Apple Intelligence on supported devices comes first; Claude only with your permission.","airButtons":"With other headphones, use the buttons: press twice for I know it, three times for Not yet.","airH":"Nod: I know it. Shake: not yet.","airModels":"Nodding needs headphones with head tracking: AirPods Pro, AirPods Max, AirPods (3rd generation), AirPods 4, Beats Fit Pro or Powerbeats Pro 2.","airP":"Listen with AirPods, phone in your pocket, and the next word plays by itself.","carplayAlt":"Illustration of the CarPlay Now Playing screen with a word card and playback controls.","ch1":"Nod to answer","ch2":"On a run","ch3":"From ChatGPT","ch4":"Review","ch5":"AI fixes it","ch6":"All devices","ch7":"Look up","chaptersLabel":"Film chapters","chatAvailability":"The Word Garden Daily plugin is available in ChatGPT and listed in the Claude connectors directory.","chatHeading":"Keep a word and the sentence it came from","chatInbox":"Word Garden · Just saved","chatLead":"Meet a new word in ChatGPT or Claude? Ask to save it. The word and its sentence go straight into Word Garden and come back when it’s time to review.","chatSentenceBook":"My sentences","chatStep1":"Once connected, say “save this word”","chatStep2":"Open Word Garden: the word and sentence are already there","chatStep3":"It comes back when it’s time to review","chatWordBook":"My notebook","connectLink":"How to connect ChatGPT or Claude","devicesLead":"The same garden on iPhone, iPad, Mac and Apple Watch.","devicesTitle":"Switch devices, pick up where you left off","f4p":"Tap ✓ or ✗ on your iPhone Home Screen or Mac desktop to review a word.","featuresTitle":"Learn with whatever is at hand","fhSub":"Learn English, Chinese, Dutch or Swedish. Free on iPhone, iPad, Mac and Apple Watch.","filmLabel":"Word Garden introduction film","foot1":"Use only when it is safe to do so.","foot2":"Apple, iPhone, iPad, Mac, Apple Watch, AirPods, Beats and CarPlay are trademarks of Apple Inc.","fp":"All features are free. Start today.","ft":"A little every day,\u003cbr\u003eand your garden grows","h1":"Learn words\u003cbr\u003e anywhere, any time","heroAlt":"Word Garden on iPad Pro, MacBook Pro, iPhone, an open iPhone Duo, two Apple Watches, AirPods and CarPlay.","langsLabel":"Languages","ll":"Learn","lookupAlt":"The quick look-up window on a Mac: a word with its pronunciation, meaning and related words.","lookupH":"Look up any word from any app","lookupP":"On a Mac, press ⇧⌥Space. The dictionary is built in and works offline.","loopPause":"Pause animation","loopPlay":"Play animation","lu":"App language","macAIAlt":"AI conversation on a Mac, with the chat list and sidebar.","meaning":"detour","navChat":"ChatGPT & Claude","navDemo":"Try it","navFeatures":"Features","navFilm":"Film","openData":"Open data","phoneStudyAlt":"iPhone flashcard with its definition and example","phrase":["We nemen een ","omweg"," door de tuin."],"playFilm":"Play the film","press":"Press kit","privacy":"Privacy Policy","qrNote":"Scan with your iPhone to open the&nbsp;App&nbsp;Store","sentenceMeaning":"We’re taking a detour through the garden.","skipLink":"Skip to content","storeBig":"App Store","storeSmall":"Download on the","studyH":"Words come back when it’s time to review","studyLanguage":"nl","studyP":"Each card has the sound, the meaning and an example. Tap I know it, or see the word again a little later.","support":"Support","tabAI":"AI","tabLookup":"Look up","tabStudy":"Study","tabWatch":"Watch & CarPlay","tabWidgets":"Widgets","tryDemo":"Try it in your browser","watchAlt":"A study card on Apple Watch.","watchH":"On your wrist and in the car","watchP":"Review offline on Apple Watch. In the car, listen with CarPlay and skip with the steering wheel buttons.","widgetMacAlt":"Word Garden widgets on the Mac desktop: review, progress and look-up.","widgetPhoneAlt":"iPhone Home Screen widget: three words, each with ✗ and ✓ buttons.","widgetsH":"Learn without opening the app"},"nl":{"aiH":"Vast? Vraag het aan AI","aiP":"Laat een zin verbeteren of vraag hoe je een woord gebruikt. Eerst Apple Intelligence op ondersteunde apparaten; Claude alleen met je toestemming.","airButtons":"Met een andere koptelefoon gebruik je de knoppen: twee keer drukken is Ken ik, drie keer is Nog niet.","airH":"Knik: ken ik. Schud: nog niet.","airModels":"Knikken werkt met koptelefoons met hoofdtracking: AirPods Pro, AirPods Max, AirPods (3e generatie), AirPods 4, Beats Fit Pro of Powerbeats Pro 2.","airP":"Luister met AirPods, je telefoon in je zak, en het volgende woord begint vanzelf.","carplayAlt":"Illustratie van het CarPlay-scherm Speelt nu met een woordkaart en afspeelknoppen.","ch1":"Knikken","ch2":"Hardlopen","ch3":"Uit ChatGPT","ch4":"Herhalen","ch5":"AI-correctie","ch6":"Alle apparaten","ch7":"Opzoeken","chaptersLabel":"Hoofdstukken van de film","chatAvailability":"De Word Garden Daily-plug-in is beschikbaar in ChatGPT en staat in de connectorcatalogus van Claude.","chatHeading":"Bewaar een woord én de zin waarin het staat","chatInbox":"Word Garden · Net bewaard","chatLead":"Kom je in ChatGPT of Claude een nieuw woord tegen? Vraag om het te bewaren. Het woord en de zin gaan direct naar Word Garden en komen terug als het tijd is om te herhalen.","chatSentenceBook":"Mijn zinnen","chatStep1":"Na één keer koppelen: zeg „bewaar dit woord”","chatStep2":"Open Word Garden: het woord en de zin staan al klaar","chatStep3":"Het komt terug als het tijd is om te herhalen","chatWordBook":"Mijn woordenschrift","connectLink":"Zo koppel je ChatGPT of Claude","devicesLead":"Dezelfde tuin op iPhone, iPad, Mac en Apple Watch.","devicesTitle":"Wissel van apparaat en ga verder waar je was","f4p":"Tik op ✓ of ✗ op je iPhone-beginscherm of Mac-bureaublad om een woord te herhalen.","featuresTitle":"Leer met wat je bij de hand hebt","fhSub":"Leer Engels, Chinees, Nederlands of Zweeds. Gratis op iPhone, iPad, Mac en Apple Watch.","filmLabel":"Introductiefilm van Word Garden","foot1":"Gebruik de app alleen als het veilig is.","foot2":"Apple, iPhone, iPad, Mac, Apple Watch, AirPods, Beats en CarPlay zijn handelsmerken van Apple Inc.","fp":"Alle functies zijn gratis. Begin vandaag.","ft":"Elke dag een beetje,\u003cbr\u003een je tuin groeit","h1":"Leer woorden\u003cbr\u003e waar en wanneer je wilt","heroAlt":"Word Garden op iPad Pro, MacBook Pro, iPhone, een opengeklapte iPhone Duo, twee Apple Watches, AirPods en CarPlay.","langsLabel":"Talen","ll":"Leren","lookupAlt":"Het snelle opzoekvenster op een Mac: een woord met uitspraak, betekenis en verwante woorden.","lookupH":"Zoek elk woord op vanuit elke app","lookupP":"Druk op je Mac op ⇧⌥Spatie. Het woordenboek zit in de app en werkt offline.","loopPause":"Animatie pauzeren","loopPlay":"Animatie afspelen","lu":"Apptaal","macAIAlt":"AI-gesprek op een Mac, met de gesprekkenlijst en de zijbalk.","meaning":"een omweg maken","navChat":"ChatGPT & Claude","navDemo":"Probeer het","navFeatures":"Functies","navFilm":"Film","openData":"Open data","phoneStudyAlt":"Woordkaart met betekenis en voorbeeldzin op iPhone","phrase":["我们","绕路","去了花园。"],"playFilm":"Bekijk de film","press":"Perskit","privacy":"Privacyverklaring","qrNote":"Scan met je iPhone om de App&nbsp;Store te openen","sentenceMeaning":"We zijn met een omweg naar de tuin gegaan.","skipLink":"Naar de inhoud","storeBig":"App Store","storeSmall":"Download in de","studyH":"Woorden komen terug als het tijd is om te herhalen","studyLanguage":"zh-Hans","studyP":"Elke kaart heeft uitspraak, betekenis en een voorbeeldzin. Tik op Ken ik, of zie het woord iets later terug.","support":"Ondersteuning","tabAI":"AI","tabLookup":"Opzoeken","tabStudy":"Leren","tabWatch":"Watch en CarPlay","tabWidgets":"Widgets","tryDemo":"Probeer het in je browser","watchAlt":"Een woordkaart op Apple Watch.","watchH":"Om je pols en in de auto","watchP":"Herhaal offline op je Apple Watch. In de auto luister je met CarPlay en ga je verder met de knoppen op het stuur.","widgetMacAlt":"Word Garden-widgets op het Mac-bureaublad: herhalen, voortgang en opzoeken.","widgetPhoneAlt":"Widget op het iPhone-beginscherm: drie woorden, elk met de knoppen ✗ en ✓.","widgetsH":"Leren zonder de app te openen"},"es":{"aiH":"¿Te atascas? Pregunta a la IA","aiP":"Corrige una frase o pregunta cómo se usa una palabra. Primero Apple Intelligence en dispositivos compatibles; Claude solo con tu permiso.","airButtons":"Con otros auriculares, usa los botones: dos pulsaciones para Lo sé, tres para Todavía no.","airH":"Asiente: lo sé. Niega: todavía no.","airModels":"Para asentir hacen falta auriculares con seguimiento de la cabeza: AirPods Pro, AirPods Max, AirPods (3.ª generación), AirPods 4, Beats Fit Pro o Powerbeats Pro 2.","airP":"Escucha con los AirPods, el móvil en el bolsillo, y la siguiente palabra suena sola.","carplayAlt":"Ilustración de la pantalla Ahora suena de CarPlay con una tarjeta y los controles de reproducción.","ch1":"Asentir","ch2":"Corriendo","ch3":"Desde ChatGPT","ch4":"Repaso","ch5":"La IA corrige","ch6":"Dispositivos","ch7":"Buscar","chaptersLabel":"Capítulos del vídeo","chatAvailability":"El plugin Word Garden Daily está disponible en ChatGPT y figura en el directorio de conectores de Claude.","chatHeading":"Guarda una palabra junto con su frase","chatInbox":"Word Garden · Recién guardado","chatLead":"¿Encuentras una palabra nueva en ChatGPT o Claude? Pídele que la guarde. La palabra y su frase pasan directamente a Word Garden y vuelven cuando toque repasarlas.","chatSentenceBook":"Mis frases","chatStep1":"Tras conectar una vez, di «guarda esta palabra»","chatStep2":"Abre Word Garden: la palabra y la frase ya están ahí","chatStep3":"Vuelve cuando toque repasarla","chatWordBook":"Mi cuaderno","connectLink":"Cómo conectar ChatGPT o Claude","devicesLead":"El mismo jardín en iPhone, iPad, Mac y Apple Watch.","devicesTitle":"Cambia de dispositivo y sigue donde lo dejaste","f4p":"Repasa una palabra tocando ✓ o ✗ en la pantalla de inicio del iPhone o en el escritorio del Mac.","featuresTitle":"Aprende con lo que tengas a mano","fhSub":"Aprende inglés, chino, neerlandés o sueco. Gratis en iPhone, iPad, Mac y Apple Watch.","filmLabel":"Vídeo de presentación de Word Garden","foot1":"Usa la app solo cuando sea seguro.","foot2":"Apple, iPhone, iPad, Mac, Apple Watch, AirPods, Beats y CarPlay son marcas comerciales de Apple Inc.","fp":"Todas las funciones son gratis. Empieza hoy.","ft":"Un poco cada día,\u003cbr\u003ey tu jardín crece","h1":"Aprende palabras\u003cbr\u003e donde y cuando quieras","heroAlt":"Word Garden en iPad Pro, MacBook Pro, iPhone, un iPhone Duo abierto, dos Apple Watch, AirPods y CarPlay.","langsLabel":"Idiomas","ll":"Aprender","lookupAlt":"La ventana de búsqueda rápida en un Mac: una palabra con su pronunciación, significado y palabras relacionadas.","lookupH":"Busca cualquier palabra desde cualquier app","lookupP":"En el Mac, pulsa ⇧⌥Espacio. El diccionario va incluido y funciona sin conexión.","loopPause":"Pausar la animación","loopPlay":"Reproducir la animación","lu":"Idioma de la app","macAIAlt":"Conversación con la IA en un Mac, con la lista de chats y la barra lateral.","meaning":"rodeo","navChat":"ChatGPT y Claude","navDemo":"Pruébalo","navFeatures":"Funciones","navFilm":"Vídeo","openData":"Datos abiertos","phoneStudyAlt":"Tarjeta de estudio con definición y ejemplo en el iPhone","phrase":["We nemen een ","omweg"," door de tuin."],"playFilm":"Ver el vídeo","press":"Kit de prensa","privacy":"Política de privacidad","qrNote":"Escanea con el iPhone para abrir la App&nbsp;Store","sentenceMeaning":"Damos un rodeo por el jardín.","skipLink":"Ir al contenido","storeBig":"App Store","storeSmall":"Descárgalo en el","studyH":"Las palabras vuelven cuando toca repasarlas","studyLanguage":"nl","studyP":"Cada tarjeta tiene pronunciación, significado y un ejemplo. Toca Lo sé, o vuelve a verla un poco más tarde.","support":"Soporte","tabAI":"IA","tabLookup":"Buscar","tabStudy":"Estudiar","tabWatch":"Watch y CarPlay","tabWidgets":"Widgets","tryDemo":"Pruébalo en el navegador","watchAlt":"Una tarjeta de estudio en el Apple Watch.","watchH":"En la muñeca y en el coche","watchP":"Repasa sin conexión en el Apple Watch. En el coche, escucha con CarPlay y pasa de palabra con los botones del volante.","widgetMacAlt":"Widgets de Word Garden en el escritorio del Mac: repaso, progreso y búsqueda.","widgetPhoneAlt":"Widget de la pantalla de inicio del iPhone: tres palabras, cada una con los botones ✗ y ✓.","widgetsH":"Aprende sin abrir la app"}}/*WG-TEXT*/;
   var HTML_LANG = { zh: 'zh-Hans', en: 'en', nl: 'nl', es: 'es' };
   var params = new URLSearchParams(location.search);
   var prerender = params.get('prerender');
@@ -1213,13 +972,14 @@
       el.setAttribute('srcset', el.getAttribute('srcset').replace(/\/assets\/(es\/)?/g, folder));
       if (el.tagName === 'IMG') el.setAttribute('src', el.getAttribute('src').replace(/\/assets\/(es\/)?/g, folder));
     });
-    var scene = scenes[lang], phrase = scene.phrase;
+    var scene = t, phrase = scene.phrase;
     var term = document.getElementById('inbox-term'), line = document.getElementById('inbox-line');
     term.textContent = phrase[1]; term.lang = scene.studyLanguage; line.textContent = phrase.join(''); line.lang = scene.studyLanguage;
     document.getElementById('inbox-meaning').textContent = scene.meaning;
     document.getElementById('inbox-line-meaning').textContent = scene.sentenceMeaning;
   }
   applyText();
+  document.documentElement.classList.remove('wg-swap');
   if (prerender) { document.documentElement.dataset.prerendered = lang; return; }
 
   // Spanish has no own copy of a few pictures: fall back to English.
@@ -1245,22 +1005,37 @@
     chapterButtons.forEach(function (b) { if (now >= +b.dataset.t) current = b; });
     chapterButtons.forEach(function (b) { if (b === current) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
+  var endTimer = 0;
+  function closeFilm() {
+    if (!film) return;
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fs) { if (document.exitFullscreen) document.exitFullscreen().catch(function () {}); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); }
+    if (film.webkitDisplayingFullscreen && film.webkitExitFullscreen) film.webkitExitFullscreen();
+    film.pause(); film.remove(); film = null;
+    stage.classList.remove('playing'); markChapter();
+    var again = Array.prototype.filter.call(stage.querySelectorAll('.fh-play, .fh-play-round'), function (b) { return b.offsetParent !== null; })[0];
+    if (again) again.focus({ preventScroll: true });
+  }
   function startFilm(at) {
+    clearTimeout(endTimer);
     if (!film) {
       film = document.createElement('video');
       film.controls = true; film.playsInline = true; film.preload = 'auto';
       film.setAttribute('aria-label', t.filmLabel);
-      film.src = '/assets/' + lang + '/film-duo-unfold-v1.mp4';
+      // Phones get the 1280×720 copy (same frames, same sound); larger screens the 1080p film.
+      film.src = '/assets/' + lang + (matchMedia('(max-width: 700px)').matches ? '/film-duo-unfold-720-v1.mp4' : '/film-duo-unfold-v1.mp4');
       var still = stage.querySelector('.fh-still img'); if (still && still.currentSrc) film.poster = still.currentSrc;
       film.addEventListener('timeupdate', markChapter);
+      film.addEventListener('ended', function () { clearTimeout(endTimer); endTimer = setTimeout(closeFilm, 2000); });
+      ['seeking', 'play'].forEach(function (e) { film.addEventListener(e, function () { clearTimeout(endTimer); }); });
       holder.appendChild(film);
       stage.classList.add('playing');
     }
     var seek = function () { if (at != null) film.currentTime = at; var p = film.play(); if (p && p.catch) p.catch(function () {}); };
     if (film.readyState >= 1) seek(); else film.addEventListener('loadedmetadata', seek, { once: true });
     film.focus({ preventScroll: true });
-    var r = stage.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    var media = stage.querySelector('.fh-media'), r = media.getBoundingClientRect();
+    if (r.top < 65 || r.bottom > innerHeight) media.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
   }
   stage.querySelectorAll('.fh-play, .fh-play-round').forEach(function (b) { b.addEventListener('click', function () { startFilm(null); }); });
   chapterButtons.forEach(function (b) { b.addEventListener('click', function () { startFilm(+b.dataset.t); }); });
