@@ -197,4 +197,4 @@ footer p { margin: 0 0 10px; }
 .ai-demo-detail { margin: 0; font-size: 17px; color: var(--muted); }
 .ai-demo-caption { margin: 28px 0 0; padding-top: 16px; border-top: 1px solid #ececef; font-size: 14px; color: var(--muted); }
 @media (max-width: 360px) { .ai-stage { padding: 20px; } .ai-demo { padding: 18px; } .ai-demo-query { margin-left: 0; } .ai-demo-word { font-size: 25px; } }
-@media (max-width: 359px) { .doc-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (max-width:374px){.brand .brand-daily,.doc-brand .brand-daily{display:none}}

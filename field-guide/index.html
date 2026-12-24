@@ -725,13 +725,14 @@
 footer .wrap { border-top: 0; }
 #chat-words .chat-links a, .footer-links a { display: inline-block; padding-block: 11px; margin-block: -11px; }
 .footer-links a[data-i="support"] { padding-inline: 8px; margin-inline: -8px; }
+@media (max-width:374px){.brand .brand-daily,.doc-brand .brand-daily{display:none}}
 </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main" data-i="skipLink">跳到正文</a>
 <nav class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="/assets/icon-96-v1.webp" alt="" width="28" height="28"><span>Word Garden Daily</span></a>
+    <a class="brand" href="#top"><img src="/assets/icon-96-v1.webp" alt="" width="28" height="28"><span>Word Garden<span class="brand-daily"> Daily</span></span></a>
     <div class="nav-links">
       <a href="#film" data-i="navFilm">短片</a>
       <a href="#features" data-i="navFeatures">功能</a>
@@ -797,8 +798,8 @@ footer .wrap { border-top: 0; }
       <figure class="device-family">
         <div class="lineup-artwork">
           <picture>
-            <source media="(min-width:701px)" srcset="/assets/ecosystem-eight-mbp-desktop-1200.webp 1200w, /assets/ecosystem-eight-mbp-desktop-2400.webp 2400w" sizes="(max-width:1120px) calc(100vw - 48px), 1072px" width="2400" height="1100">
-            <img src="/assets/ecosystem-eight-aligned-mobile-800.webp" srcset="/assets/ecosystem-eight-aligned-mobile-800.webp 800w, /assets/ecosystem-eight-aligned-mobile-1600.webp 1600w" sizes="(max-width:508px) calc(100vw - 40px), 460px" width="1600" height="1800" data-alt-i="heroAlt" alt="单词花园在 iPad Pro、MacBook Pro、iPhone、展开的 iPhone Duo、两款 Apple Watch、AirPods 和 CarPlay 上。" loading="lazy" decoding="async">
+            <source media="(min-width:701px)" srcset="/assets/zh/ecosystem-eight-mbp-desktop-1200.webp 1200w, /assets/zh/ecosystem-eight-mbp-desktop-2400.webp 2400w" sizes="(max-width:1120px) calc(100vw - 48px), 1072px" width="2400" height="1100">
+            <img src="/assets/zh/ecosystem-eight-aligned-mobile-800.webp" srcset="/assets/zh/ecosystem-eight-aligned-mobile-800.webp 800w, /assets/zh/ecosystem-eight-aligned-mobile-1600.webp 1600w" sizes="(max-width:508px) calc(100vw - 40px), 460px" width="1600" height="1800" data-alt-i="heroAlt" alt="单词花园在 iPad Pro、MacBook Pro、iPhone、展开的 iPhone Duo、两款 Apple Watch、AirPods 和 CarPlay 上。" loading="lazy" decoding="async">
           </picture>
           <span class="lineup-carplay-bezel" aria-hidden="true"></span>
         </div>
@@ -967,10 +968,10 @@ footer .wrap { border-top: 0; }
     document.querySelectorAll('[data-lang-src]').forEach(function (el) {
       ['src', 'srcset'].forEach(function (a) { var v = el.getAttribute(a); if (v) el.setAttribute(a, v.replace(/\/assets\/(zh|en|nl|es)\//g, '/assets/' + lang + '/')); });
     });
-    var folder = lang === 'es' ? '/assets/es/' : '/assets/';
+    var folder = '/assets/' + lang + '/';
     document.querySelectorAll('.lineup-artwork picture source, .lineup-artwork picture img').forEach(function (el) {
-      el.setAttribute('srcset', el.getAttribute('srcset').replace(/\/assets\/(es\/)?/g, folder));
-      if (el.tagName === 'IMG') el.setAttribute('src', el.getAttribute('src').replace(/\/assets\/(es\/)?/g, folder));
+      el.setAttribute('srcset', el.getAttribute('srcset').replace(/\/assets\/((zh|en|nl|es)\/)?/g, folder));
+      if (el.tagName === 'IMG') el.setAttribute('src', el.getAttribute('src').replace(/\/assets\/((zh|en|nl|es)\/)?/g, folder));
     });
     var scene = t, phrase = scene.phrase;
     var term = document.getElementById('inbox-term'), line = document.getElementById('inbox-line');

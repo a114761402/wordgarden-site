@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import shutil, sys
 source, destination, public = map(Path, sys.argv[1:])
-runtime = ['press/index.html', 'privacy.html', 'support.html', 'open-data.html', '404.html',
+runtime = ['press/index.html', 'privacy.html', 'support.html', 'open-data.html', '404.html', 'favicon.ico',
            'light.css', 'responsive-v26.css', 'language.js', 'document-language.js',
            'language-menu.js', 'language-menu.css',
            'assets/carplay-film-v1.webp', 'assets/icon-96-v1.webp', 'assets/icon-216-v1.webp',

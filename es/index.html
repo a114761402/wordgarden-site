@@ -82,6 +82,8 @@ html{scroll-behavior:auto;}}
 nav .wrap{padding-inline:12px;gap:4px;}
 .brand img{width:24px;height:24px;}
 .btn-sm{font-size:13px;padding-inline:10px;}}
+@media (max-width:374px){
+.brand .brand-daily{display:none}}
 @media (max-width:700px){
 nav .wrap{min-height:58px;position:relative;gap:10px;padding-inline:20px;}
 .brand span{display:inline;font-size:16px;}
@@ -415,13 +417,15 @@ html:not([data-ui="zh"]) .fh h1{font-size:clamp(32px, 3.6vw, 40px);}
 footer .wrap{border-top:0;}
 #chat-words .chat-links a, .footer-links a{display:inline-block;padding-block:11px;margin-block:-11px;}
 .footer-links a[data-i="support"]{padding-inline:8px;margin-inline:-8px;}
+@media (max-width:374px){
+.brand .brand-daily{display:none}}
 </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main" data-i="skipLink">Ir al contenido</a>
 <nav class="site-header">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="/assets/icon-96-v1.webp" alt="" width="28" height="28"><span>Word Garden Daily</span></a>
+    <a class="brand" href="#top"><img src="/assets/icon-96-v1.webp" alt="" width="28" height="28"><span>Word Garden<span class="brand-daily"> Daily</span></span></a>
     <div class="nav-links">
       <a href="#film" data-i="navFilm">Vídeo</a>
       <a href="#features" data-i="navFeatures">Funciones</a>
@@ -796,10 +800,10 @@ footer .wrap{border-top:0;}
     document.querySelectorAll('[data-lang-src]').forEach(function (el) {
       ['src', 'srcset'].forEach(function (a) { var v = el.getAttribute(a); if (v) el.setAttribute(a, v.replace(/\/assets\/(zh|en|nl|es)\//g, '/assets/' + lang + '/')); });
     });
-    var folder = lang === 'es' ? '/assets/es/' : '/assets/';
+    var folder = '/assets/' + lang + '/';
     document.querySelectorAll('.lineup-artwork picture source, .lineup-artwork picture img').forEach(function (el) {
-      el.setAttribute('srcset', el.getAttribute('srcset').replace(/\/assets\/(es\/)?/g, folder));
-      if (el.tagName === 'IMG') el.setAttribute('src', el.getAttribute('src').replace(/\/assets\/(es\/)?/g, folder));
+      el.setAttribute('srcset', el.getAttribute('srcset').replace(/\/assets\/((zh|en|nl|es)\/)?/g, folder));
+      if (el.tagName === 'IMG') el.setAttribute('src', el.getAttribute('src').replace(/\/assets\/((zh|en|nl|es)\/)?/g, folder));
     });
     var scene = t, phrase = scene.phrase;
     var term = document.getElementById('inbox-term'), line = document.getElementById('inbox-line');

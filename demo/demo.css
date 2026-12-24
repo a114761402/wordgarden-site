@@ -106,7 +106,7 @@ button { font: inherit; }
   .term-row { margin-top: 18px; }
   .review-list li { gap: 8px; padding: 8px 0; }
 }
-@media (max-width: 380px) { .brand span { display: none; } }
+
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
 /* The garden above the card: the app's scene card, its plant growing with each remembered word. */
@@ -133,3 +133,5 @@ button { font: inherit; }
   .demo-head { padding: 12px 0 8px; }
   .term-row, .actions { margin-top: 12px; }
 }
+@media (max-width: 380px) { .brand span { display: none; } }
+@media (max-width:374px){.brand .brand-daily,.doc-brand .brand-daily{display:none}}
